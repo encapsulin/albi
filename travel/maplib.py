@@ -1,0 +1,196 @@
+import math
+import numpy
+
+def map_angle_from_to(
+    start,
+    end,
+    ref_vec=(-1.0, 0.0),
+    degrees=True,
+    normalize_360=True,
+    invert=True,
+):
+  """Вычисляет угол между опорным вектором ref_vec и вектором (end - start)."""
+  if start is None or end is None:
+    return None
+  if start[0] is None or start[1] is None or end[0] is None or end[1] is None:
+    return None
+
+  vx = float(end[0]) - float(start[0])
+  vy = float(end[1]) - float(start[1])
+
+  rx, ry = float(ref_vec[0]), float(ref_vec[1])
+  if math.hypot(vx, vy) == 0.0 or math.hypot(rx, ry) == 0.0:
+    return 0.0
+
+  dot = rx * vx + ry * vy
+  cross = rx * vy - ry * vx
+  angle = math.atan2(cross, dot)
+
+  if invert:
+    angle = -angle
+
+  if degrees:
+    angle = math.degrees(angle)
+    if normalize_360:
+      angle %= 360.0
+
+  print(f"Угол из {start} в {end}: {angle:.2f}°")
+  return angle
+
+def map_angle_from_to2(
+    start,
+    end):
+    x1,y1 = start
+    x2,y2 = end
+
+    dx = x2 - x1
+    dy = y2 - y1
+
+    angle_deg = math.degrees(math.atan2(dy, dx))  # -66.80...
+    angle_360 = angle_deg % 360  # 293.20...
+    azimuth_deg = math.degrees(math.atan2(dx, dy)) % 360  # 156.80...
+
+    print(f"map_angle_from_to({start},{end}): {angle_360}")
+    return angle_360
+
+def map_distance(mapgrid1, mapgrid2):
+    """Расстояние между двумя точками на сетке карты (в клетках).
+
+    Сетка квадратная, ромб на экране является её проекцией, поэтому
+    считаем евклидово расстояние по клеткам, а не по пикселям.
+    Возвращает None, если любая точка не задана.
+    """
+    if mapgrid1 is None or mapgrid2 is None:
+        return None
+    if any(v is None for v in (*mapgrid1, *mapgrid2)):
+        return None
+    result = math.hypot(mapgrid2[0] - mapgrid1[0], mapgrid2[1] - mapgrid1[1])
+    print(f"map_distance():{result}")
+    return result
+
+def map_to_px(grid_xy, corners, grid_size=100):
+  """Переводит координаты сетки (grid_x, grid_y) обратно в пиксели экрана (x, y).
+
+  corners: [top, right, bottom, left].
+  """
+  if corners is None:
+      return
+
+  _, right, bottom, left = [numpy.array(pt, dtype=float) for pt in corners]
+
+  alpha = grid_xy[0] / float(grid_size)
+  beta = grid_xy[1] / float(grid_size)
+
+  px = bottom + alpha * (right - bottom) + beta * (left - bottom)
+  return int(round(px[0])), int(round(px[1]))
+
+def px_to_map(cursor_xy, corners, grid_size=10, clamp=True):
+  """Переводит координаты курсора (x, y) в координаты сетки ромба (gx, gy).
+
+  corners: массив/список из 4 точек в порядке [top, right, bottom, left].
+  grid_size: количество ячеек по каждой оси (по умолчанию 10 -> от 0 до 9).
+  clamp: ограничивать ли значения рамками [0, grid_size - 1].
+  """
+  top, right, bottom, left = [numpy.array(pt, dtype=float) for pt in corners]
+  p = numpy.array(cursor_xy, dtype=float)
+
+  # Базисные векторы из нижнего угла: вправо (X) и влево-вверх (Y)
+  vx = right - bottom
+  vy = left - bottom
+  dp = p - bottom
+
+  # Решаем систему [vx, vy] * [alpha, beta]^T = dp
+  # Матрица столбцов [vx_x, vy_x; vx_y, vy_y]
+  basis = numpy.column_stack((vx, vy))
+  det = numpy.linalg.det(basis)
+  if abs(det) < 1e-6:
+    return None
+
+  alpha, beta = numpy.linalg.solve(basis, dp)
+
+  gx = alpha * grid_size
+  gy = beta * grid_size
+
+  if clamp:
+    gx = numpy.clip(gx, 0, grid_size - 1e-9)
+    gy = numpy.clip(gy, 0, grid_size - 1e-9)
+
+  return int(gx), int(gy)
+
+def get_diamond_corners_from_box(box):
+    x1, y1, x2, y2 = box
+
+    top_pt = ((x1 + x2) // 2, y1)
+    right_pt = (x2, (y1 + y2) // 2)
+    bottom_pt = ((x1 + x2) // 2, y2)
+    left_pt = (x1, (y1 + y2) // 2)
+
+    return numpy.array([top_pt, right_pt, bottom_pt, left_pt])
+
+
+import math
+
+
+def map_calc_ray_from_grid(point_character_map, angle, map_corners):
+    """
+    angle:
+        0°   = влево
+        90°  = вверх
+        180° = вправо
+        270° = вниз
+
+    Координаты карты: 0..100.
+    """
+
+    if angle is None:
+        return None
+
+    rad = math.radians(angle)
+
+    dx = -math.cos(rad)
+    dy = math.sin(rad)
+
+    distances = []
+    x, y = point_character_map
+
+    if dx > 0:
+        distances.append((100 - x) / dx)
+    elif dx < 0:
+        distances.append((0 - x) / dx)
+
+    if dy > 0:
+        distances.append((100 - y) / dy)
+    elif dy < 0:
+        distances.append((0 - y) / dy)
+
+    t = min(d for d in distances if d >= 0)
+
+    end_x = x + t * dx
+    end_y = y + t * dy
+
+    return [round(end_x, 3), round(end_y, 3)]
+
+def test():
+    map_angle_from_to([50, 50],[0, 50])
+    map_angle_from_to([50, 50],[50, 100])
+    map_angle_from_to([50, 50],[100, 100])
+    map_angle_from_to([50, 50],[100, 50])
+    map_angle_from_to([50, 50],[100, 0])
+    map_angle_from_to([50, 50],[50, 0])
+    map_angle_from_to([50, 50],[0, 0])
+
+    map_angle_from_to([68, 88],[68, 78])
+
+# console output:
+# Угол из [50, 50] в [0, 50]: 0.00°
+# Угол из [50, 50] в [50, 100]: 90.00°
+# Угол из [50, 50] в [100, 100]: 135.00°
+# Угол из [50, 50] в [100, 50]: 180.00°
+# Угол из [50, 50] в [100, 0]: 225.00°
+# Угол из [50, 50] в [50, 0]: 270.00°
+# Угол из [50, 50] в [0, 0]: 315.00°
+# Угол из [68, 88] в [68, 78]: 270.00°
+
+if __name__ == "__main__":
+    test()
+
