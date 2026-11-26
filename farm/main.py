@@ -2,6 +2,7 @@ import pyautogui
 
 from farm.my_mouse import my_mouse_move_to
 from farm.my_screen import my_screen_save_to
+from screenlib import grab_screenshot
 from farm.yolomain import main as get_coords
 import time
 
@@ -73,6 +74,14 @@ def go_home():
     time.sleep(5)
     pyautogui.press("r")
 
+def call_mount(count):
+    if count % 40 == 0:
+        pyautogui.press('a')
+        time.sleep(5)
+        pyautogui.press('a')
+
+    pyautogui.press('space')
+
 def main():
     time_start = time.time()
     result = None
@@ -81,9 +90,10 @@ def main():
 
     while count<500:
         count += 1
-        print(i)
+        print(count)
 
-        screen_file = my_screen_save_to("../log/")
+        # screen_file = my_screen_save_to("../log/")
+        screen_file = grab_screenshot("../log/")
         boxes = get_coords(screen_file)
         result = farm_sort_pine_nut_birch(boxes)
 
@@ -93,13 +103,7 @@ def main():
             if count % 2:
                 time.sleep(3)
 
-        pyautogui.press('space')
-        if count % 50 == 0:
-            pyautogui.press('a')
-            time.sleep(5)
-            pyautogui.press('a')
-        else:
-            pyautogui.press('space')
+        call_mount(count)
 
     go_home()
 

@@ -1,1 +1,4 @@
-/farm/*.pt
+*.pt
+runs
+log
+logs

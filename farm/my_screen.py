@@ -13,6 +13,7 @@ from PIL import Image
 # from lib.my_img import convert_to_N_color_palette
 
 def my_screen_save_to(dir="log"):
+    print(f"my_screen_save_to({dir})")
     """
     Сохраняет скриншот в формате 'log/ymd/screen_hms.png'
     с текущей датой и временем. Возвращает путь к сохраненному файлу.
