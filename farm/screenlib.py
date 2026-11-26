@@ -1,0 +1,89 @@
+import cv2
+import mss
+import os
+from datetime import datetime
+
+from maps.maplib import *
+
+
+def grab_screenshot(path_out="", path_in="", monitor_index=1):
+    print(f"grab_screenshot({path_out})")
+
+    """
+    Возвращает изображение BGR (как у cv2.imread).
+
+    path_out: папка для сохранения скриншота.
+             Если указана — сохраняет скриншот и возвращает путь к файлу.
+    path_in: путь к существующему изображению для чтения.
+    monitor_index: 1 = основной монитор, 0 = все мониторы вместе.
+    """
+
+    if path_in:
+        img = cv2.imread(path_in)
+        if img is None:
+            raise FileNotFoundError(f"Не удалось прочитать изображение: {path_in}")
+
+        return img
+
+    with mss.MSS() as sct:
+        shot = sct.grab(sct.monitors[monitor_index])
+
+    # BGRA -> BGR
+    img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
+
+    # Если указана папка для сохранения
+    if path_out:
+        os.makedirs(path_out, exist_ok=True)
+
+        filename = f"screenshot_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.png"
+        filepath = os.path.join(path_out, filename)
+
+        if not cv2.imwrite(filepath, img):
+            raise IOError(f"Не удалось сохранить скриншот: {filepath}")
+
+        return filepath
+
+    return img
+
+# Map: {'box': [781, 261, 1762, 970], 'center': [1271, 615], 'width': 980, 'height': 708}
+# Diamond corners [top, right, bottom, left]: [[1271  261]
+#  [1762  615]
+#  [1271  970]
+#  [ 781  615]]
+map_corners = [
+    [1271, 261],
+    [1762, 615],
+    [1271, 970],
+    [781, 615]]
+
+
+def test():
+    img = grab_screenshot("detected_result.jpg")
+    point1_map = [50,50]
+    point2_map = [0,50]
+
+    point1_px = map_to_px(point1_map, map_corners)
+    point2_px = map_to_px(point2_map, map_corners)
+    cv2.line(img, point1_px, point2_px, color=(0, 255, 0), thickness=2)
+
+    angle = map_angle_from_to(point1_map,point2_map)
+    print(angle)
+
+    point_character_map = [87,87]
+    point_ray_map = map_calc_ray_from_grid(point_character_map, angle, map_corners)
+    cv2.line(img,
+             map_to_px(point_character_map, map_corners),
+             map_to_px(point_ray_map, map_corners), color=(0, 0, 255), thickness=2)
+
+
+    cv2.imwrite("detected_result.out.jpg", img)
+    # Map: {'box': [781, 261, 1762, 970], 'center': [1271, 615], 'width': 980, 'height': 708}
+    # Diamond
+    # corners[top, right, bottom, left]: [[1271  261]
+    #                                     [1762  615]
+    # [1271
+    # 970]
+    # [781  615]]
+
+if __name__ == "__main__":
+    test()
