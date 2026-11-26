@@ -27,6 +27,7 @@ def refine_result(result, result_old=None):
     return result
 
 def my_mouse_move_to(result, result_old):
+    print(f"my_mouse_move_to{result}")
     if result is not None:
         x, y = result
 
@@ -34,14 +35,14 @@ def my_mouse_move_to(result, result_old):
             x_old, y_old = result_old
             if abs(x - x_old) < 10 and abs(y - y_old) <10:
                 print("stuck? move_random")
-                for _ in range(4):
+                for _ in range(3):
                     rand_x = 1200 + random.randint(-50, 50)
                     rand_y = 500 + random.randint(-50, 50)
                     pyautogui.moveTo(rand_x, rand_y, 0.5)
                     pyautogui.click()
 
-        pyautogui.moveTo(x, y - 5, 1)
+        pyautogui.moveTo(x, y - 5, 0.5)
         pyautogui.click()
-        time.sleep(5)
+        time.sleep(2)
 
     # time.sleep(1)

@@ -81,6 +81,7 @@ def main():
 
     while count<500:
         count += 1
+        print(i)
 
         screen_file = my_screen_save_to("../log/")
         boxes = get_coords(screen_file)
@@ -89,6 +90,8 @@ def main():
         if result is not None:
             my_mouse_move_to(result, result_old)
             result_old = result
+            if count % 2:
+                time.sleep(3)
 
         pyautogui.press('space')
         if count % 50 == 0:
