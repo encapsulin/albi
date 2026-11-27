@@ -1,12 +1,15 @@
 import pyautogui
-
 from farm.my_mouse import my_mouse_move_to
-from farm.my_screen import my_screen_save_to
-from screenlib import grab_screenshot
-from farm.yolomain import main as get_coords
+from libs.screenlib import grab_screenshot
+from libs.yolomain import main as get_coords
 import time
 
 # from lib.SAM.main import main as get_bottom_center
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 
 def get_bottom_center2(screen_file,boxes):
     if boxes is None or len(boxes)==0:
@@ -87,14 +90,15 @@ def main():
     result = None
     count = 0
     result_old = None
+    model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/farm/best.pt"
 
     while count<500:
         count += 1
         print(count)
 
-        # screen_file = my_screen_save_to("../log/")
-        screen_file = grab_screenshot("../log/")
-        boxes = get_coords(screen_file)
+        # screen_file = "sdgf.png"
+        screen_file = grab_screenshot()
+        boxes = get_coords(fn=screen_file,model=model)
         result = farm_sort_pine_nut_birch(boxes)
 
         if result is not None:

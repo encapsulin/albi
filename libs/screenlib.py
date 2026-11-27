@@ -25,7 +25,7 @@ def grab_screenshot(path_out="", path_in="", monitor_index=1):
 
         return img
 
-    with mss.MSS() as sct:
+    with mss.MSS(with_cursor=True) as sct:
         shot = sct.grab(sct.monitors[monitor_index])
 
     # BGRA -> BGR
@@ -58,12 +58,16 @@ map_corners = [
 
 
 def test():
-    img = grab_screenshot("detected_result.jpg")
+    # img = grab_screenshot(path_out="runs")
+    img = grab_screenshot(path_out="")
     point1_map = [50,50]
     point2_map = [0,50]
 
     point1_px = map_to_px(point1_map, map_corners)
     point2_px = map_to_px(point2_map, map_corners)
+
+    if isinstance(img, str):
+        img = cv2.imread(img)
     cv2.line(img, point1_px, point2_px, color=(0, 255, 0), thickness=2)
 
     angle = map_angle_from_to(point1_map,point2_map)
@@ -76,7 +80,7 @@ def test():
              map_to_px(point_ray_map, map_corners), color=(0, 0, 255), thickness=2)
 
 
-    cv2.imwrite("detected_result.out.jpg", img)
+    cv2.imwrite("../farm/detected_result.out.jpg", img)
     # Map: {'box': [781, 261, 1762, 970], 'center': [1271, 615], 'width': 980, 'height': 708}
     # Diamond
     # corners[top, right, bottom, left]: [[1271  261]
