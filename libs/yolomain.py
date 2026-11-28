@@ -79,15 +79,15 @@ def main_yolo(fn="", model="", imgsz=640):
 
 if __name__ == "__main__":
     cnt = 0
-    fn = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/data-cursor-axe/112928.811482.jpg"
+    fn = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/screen/birch/223400.097241.screen.jpg"
     # model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/app/maps/best.pt"
-    model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-12/weights/best.pt"
+    model = "/tmp/best.pt"
 
     while cnt < 1:
         cnt = cnt + 1
         #fn = grab_screenshot()
         # res = main_yolo(fn=fn, imgsz=640, model=model)
-        res = main_yolo(fn=fn, imgsz=1280, model=model)
+        res = main_yolo(fn=fn, imgsz=960, model=model)
         # res = main(fn="",imgsz=960,model=model_maps)
         print(res)
 

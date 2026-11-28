@@ -88,8 +88,18 @@ def mouse_move_to_result_coordinates(results, index=0):
     return target            # no click here anymore
 
 def wait_for_resource_depleted():
-    print("wait_for_resource_depleted**********")
-    time.sleep(8)
+    count = 8
+
+    while count > 0:
+        count -= 1
+        print(
+            f"wait_for_resource_depleted {'*' * count}",
+            end="\r",
+            flush=True
+        )
+        time.sleep(1)
+
+    print()
 
 def stuck_or_blocked(target_xy, target_xy_previous):
     x, y = target_xy
@@ -138,8 +148,6 @@ def main():
         pyautogui.press('space')
         if not results or len(results) == 1:  # nothing found: wait and retry
             continue
-
-
 
         target_xy = mouse_move_to_result_coordinates(results, 0)
 
