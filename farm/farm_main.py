@@ -88,14 +88,15 @@ def mouse_move_to_result_coordinates(results, index=0):
     return target            # no click here anymore
 
 def wait_for_resource_depleted():
-    time.sleep(10)
+    print("wait_for_resource_depleted**********")
+    time.sleep(8)
 
 def stuck_or_blocked(target_xy, target_xy_previous):
     x, y = target_xy
     x_old, y_old = target_xy_previous
     return abs(x - x_old) < 10 and abs(y - y_old) < 10
 
-YOLO_MODEL = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/farm/best.pt"
+YOLO_MODEL = "/tmp/best.pt"
 
 def mouse_cursor_is_changed_in_position():
     x, y = my_mouse_xy()
@@ -130,7 +131,7 @@ def main():
     target_xy_previous = None
 
     while count < 10:
-
+        count += 1
         screen_file = grab_screenshot()  # real screenshot
         boxes = main_yolo(fn=screen_file, model=YOLO_MODEL,imgsz=960)
         results = farm_sort_pine_nut_birch(boxes)
@@ -138,7 +139,7 @@ def main():
         if not results or len(results) == 1:  # nothing found: wait and retry
             continue
 
-        count += 1
+
 
         target_xy = mouse_move_to_result_coordinates(results, 0)
 

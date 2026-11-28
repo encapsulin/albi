@@ -40,7 +40,7 @@ def main_yolo(fn="", model="", imgsz=640):
         day = datetime.now().strftime("%Y%m%d")
         time = datetime.now().strftime("%H%M%S.%f")
         time_H = datetime.now().strftime("%H")
-        output_path = f"log/detect/screen_{day}/{time_H}/{time}.jpg"
+        output_path = f"log/{day}/{time_H}/{time}.predict.jpg"
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
         result_img = results[0].plot()
         cv2.imwrite(output_path, result_img)
