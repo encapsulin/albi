@@ -129,15 +129,16 @@ def main():
     target_xy = None
     target_xy_previous = None
 
-    while count < 5:
-        count += 1
+    while count < 10:
 
         screen_file = grab_screenshot()  # real screenshot
-        boxes = main_yolo(fn=screen_file, model=YOLO_MODEL,imgsz=1280)
+        boxes = main_yolo(fn=screen_file, model=YOLO_MODEL,imgsz=960)
         results = farm_sort_pine_nut_birch(boxes)
-        if not results:  # nothing found: wait and retry
-            time.sleep(1)
+        pyautogui.press('space')
+        if not results or len(results) == 1:  # nothing found: wait and retry
             continue
+
+        count += 1
 
         target_xy = mouse_move_to_result_coordinates(results, 0)
 
@@ -152,10 +153,9 @@ def main():
         my_mouse_click()  # single click
         if hover_ok:
             wait_for_resource_depleted()
-        else:
-            time.sleep(1)
 
         target_xy_previous = target_xy
+
         call_mount_if_count_huge(count)
 
     go_home()

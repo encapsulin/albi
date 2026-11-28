@@ -49,7 +49,9 @@ def my_mouse_move_to(result, result_old):
     # time.sleep(1)
 
 def my_mouse_click():
+    print("my_mouse_click()#############################", flush=True)
     pyautogui.click()
+    time.sleep(2)
 
 def my_mouse_move(x,y):
     pyautogui.moveTo(x,y,1)
