@@ -31,9 +31,7 @@ def main_yolo(fn="", model="", imgsz=640):
     # Запускаем предсказание на новом изображении
 
     model = load_model(model)
-    # if not fn:
-    #     results = model(grab_screenshot(), imgsz=imgsz, conf=0.5, verbose=False,save=False, exist_ok=True)
-    # else:
+
     results = model(fn, imgsz=imgsz, conf=0.5, verbose=False,save=False, exist_ok=True)
 
     if DEBUG:
