@@ -8,23 +8,23 @@ from datetime import datetime
 import pyautogui
 from PIL import Image
 
-def refine_result(result, result_old=None):
-    if result is None:
-        return None
-
-    if result_old is None:
-        return result
-
-    result_x, result_y = result
-    result_old_x, result_old_y = result_old
-
-    if abs(result_x - result_old_x) < 50 and abs(result_y - result_old_y) < 50:
-        result = (
-            512 + random.randint(-200, 200),
-            384 + random.randint(-200, 200)
-        )
-
-    return result
+# def refine_result(result, result_old=None):
+    # if result is None:
+    #     return None
+    #
+    # if result_old is None:
+    #     return result
+    #
+    # result_x, result_y = result
+    # result_old_x, result_old_y = result_old
+    #
+    # if abs(result_x - result_old_x) < 50 and abs(result_y - result_old_y) < 50:
+    #     result = (
+    #         512 + random.randint(-200, 200),
+    #         384 + random.randint(-200, 200)
+    #     )
+    #
+    # return result
 
 def my_mouse_move_to(result, result_old):
     print(f"my_mouse_move_to{result}")
@@ -47,3 +47,13 @@ def my_mouse_move_to(result, result_old):
         time.sleep(2)
 
     # time.sleep(1)
+
+def my_mouse_click():
+    pyautogui.click()
+
+def my_mouse_move(x,y):
+    pyautogui.moveTo(x,y,1)
+
+def my_mouse_xy():
+    x,y = pyautogui.position()
+    return x,y

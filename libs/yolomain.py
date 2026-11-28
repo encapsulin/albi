@@ -26,7 +26,7 @@ def load_model(path):
     return YOLO(path)
 
 from datetime import datetime
-def main(fn="",model="",imgsz=640):
+def main_yolo(fn="", model="", imgsz=640):
     print(f"main(model={model})")
     # Запускаем предсказание на новом изображении
 
@@ -86,7 +86,7 @@ if __name__ == "__main__":
     while cnt < 1:
         cnt = cnt + 1
         #fn = grab_screenshot()
-        res = main(fn=fn,imgsz=640,model=model_trees)
+        res = main_yolo(fn=fn, imgsz=640, model=model_trees)
         # res = main(fn="",imgsz=960,model=model_maps)
         print(res)
 

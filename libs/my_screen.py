@@ -95,5 +95,24 @@ def test():
     # 970]
     # [781  615]]
 
+def grab_screen_part(x,y,w,h):
+    def grab_screen_part(x, y, w, h):
+        with mss.MSS(with_cursor=True) as sct:
+            monitor = {
+                "left": x,
+                "top": y,
+                "width": w,
+                "height": h
+            }
+
+            shot = sct.grab(monitor)
+
+        # BGRA -> BGR
+        img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
+
+        return img
+
+    # BGRA -> BGR
+    img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
 if __name__ == "__main__":
     test()
