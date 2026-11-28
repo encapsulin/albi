@@ -27,7 +27,7 @@ def load_model(path):
 
 from datetime import datetime
 def main_yolo(fn="", model="", imgsz=640):
-    print(f"main(model={model})")
+    print(f"main_yolo(model={model})")
     # Запускаем предсказание на новом изображении
 
     model = load_model(model)
@@ -44,7 +44,7 @@ def main_yolo(fn="", model="", imgsz=640):
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
         result_img = results[0].plot()
         cv2.imwrite(output_path, result_img)
-        print(f"Результат: {output_path}")
+        print(f"Predict: {output_path}")
 
     detections = []  # Список для хранения объектов в формате JSON-массива
 
@@ -79,14 +79,15 @@ def main_yolo(fn="", model="", imgsz=640):
 
 if __name__ == "__main__":
     cnt = 0
-    fn = "/home/user/Pictures/Screenshots/Screenshot from 2026-11-26 22-28-22.png"
-    model_maps = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/app/maps/best.pt"
-    model_trees = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/farm/best.pt"
+    fn = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/data-cursor-axe/112928.811482.jpg"
+    # model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/app/maps/best.pt"
+    model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-12/weights/best.pt"
 
     while cnt < 1:
         cnt = cnt + 1
         #fn = grab_screenshot()
-        res = main_yolo(fn=fn, imgsz=640, model=model_trees)
+        # res = main_yolo(fn=fn, imgsz=640, model=model)
+        res = main_yolo(fn=fn, imgsz=1280, model=model)
         # res = main(fn="",imgsz=960,model=model_maps)
         print(res)
 

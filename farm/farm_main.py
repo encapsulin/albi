@@ -79,26 +79,48 @@ def cursor_is_target():
 
 
 def mouse_move_to_result_coordinates(results, index=0):
+    if index >= len(results) :
+        return
+
     x, y, x2, y2 = results[index]['box']
-    target = (int((x + x2) / 2), int(y2) - 20)
+    target = [int((x + x2) / 2), int(y2) - 30]
     my_mouse_move(*target)
     return target            # no click here anymore
 
 def wait_for_resource_depleted():
-    time.sleep(6)
+    time.sleep(10)
 
 def stuck_or_blocked(target_xy, target_xy_previous):
     x, y = target_xy
     x_old, y_old = target_xy_previous
     return abs(x - x_old) < 10 and abs(y - y_old) < 10
 
-YOLO_MODEL = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/farm/best-bnpmm.pt"
+YOLO_MODEL = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/farm/best.pt"
 
 def mouse_cursor_is_changed_in_position():
     x, y = my_mouse_xy()
-    img = grab_screen_part(max(0, x - 50), max(0, y - 50), 50, 50)
+    time = datetime.now().strftime("%H%M%S")
+    fn=f"./log/mouse/{time}.png"
+    print(fn)
+    img = my_screen_grab_part(max(0, x - 50), max(0, y - 50), 100, 100, fn)
     boxes = main_yolo(fn=img, model=YOLO_MODEL)
     return boxes is not None and len(boxes) > 0
+
+
+def is_target_behind_menu_then_adjust_y(target_xy, results):
+    target_x, target_y = target_xy
+
+    for detection in results:
+        if detection["class"] != "menu":
+            continue
+
+        x1, menu_y1, x2, menu_y2 = detection["box"]
+
+        if x1 <= target_x <= x2 and menu_y1 <= target_y <= menu_y2:
+            target_xy[1] = menu_y1 - 10
+            return True
+
+    return False
 
 
 def main():
@@ -107,11 +129,11 @@ def main():
     target_xy = None
     target_xy_previous = None
 
-    while count < 500:
+    while count < 5:
         count += 1
 
         screen_file = grab_screenshot()  # real screenshot
-        boxes = main_yolo(fn=screen_file, model=YOLO_MODEL)
+        boxes = main_yolo(fn=screen_file, model=YOLO_MODEL,imgsz=1280)
         results = farm_sort_pine_nut_birch(boxes)
         if not results:  # nothing found: wait and retry
             time.sleep(1)
@@ -122,6 +144,9 @@ def main():
         if (target_xy_previous and len(results) > 1
                 and stuck_or_blocked(target_xy, target_xy_previous)):
             target_xy = mouse_move_to_result_coordinates(results, 1)
+
+        if is_target_behind_menu_then_adjust_y(target_xy, results):
+            my_mouse_move_click(target_xy)
 
         hover_ok = mouse_cursor_is_changed_in_position()  # check before clicking
         my_mouse_click()  # single click

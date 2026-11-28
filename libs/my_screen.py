@@ -95,22 +95,24 @@ def test():
     # 970]
     # [781  615]]
 
-def grab_screen_part(x,y,w,h):
-    def grab_screen_part(x, y, w, h):
-        with mss.MSS(with_cursor=True) as sct:
-            monitor = {
-                "left": x,
-                "top": y,
-                "width": w,
-                "height": h
-            }
+def my_screen_grab_part(x, y, w, h, path_out=""):
+    with mss.MSS(with_cursor=True) as sct:
+        monitor = {
+            "left": x,
+            "top": y,
+            "width": w,
+            "height": h
+        }
 
-            shot = sct.grab(monitor)
+        shot = sct.grab(monitor)
 
-        # BGRA -> BGR
-        img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
+    img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
 
-        return img
+    if path_out:
+        os.makedirs(os.path.dirname(path_out) or ".", exist_ok=True)
+        cv2.imwrite(path_out, img)
+
+    return img
 
     # BGRA -> BGR
     img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)

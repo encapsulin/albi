@@ -54,6 +54,9 @@ def my_mouse_click():
 def my_mouse_move(x,y):
     pyautogui.moveTo(x,y,1)
 
+def my_mouse_move_click(xy):
+    pyautogui.moveTo(xy[0],xy[1],1)
+
 def my_mouse_xy():
     x,y = pyautogui.position()
     return x,y
