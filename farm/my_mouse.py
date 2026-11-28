@@ -34,7 +34,8 @@ def my_mouse_move_to(result, result_old):
         if result_old is not None:
             x_old, y_old = result_old
             if abs(x - x_old) < 10 and abs(y - y_old) <10:
-                print("stuck? move_random")
+                #TODO: stuck? move to another tree
+                print("stuck? move_")
                 for _ in range(3):
                     rand_x = 1200 + random.randint(-50, 50)
                     rand_y = 500 + random.randint(-50, 50)

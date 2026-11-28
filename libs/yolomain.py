@@ -37,8 +37,10 @@ def main(fn="",model="",imgsz=640):
     results = model(fn, imgsz=imgsz, conf=0.5, verbose=False,save=False, exist_ok=True)
 
     if DEBUG:
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-        output_path = f"log/detect/screen_{timestamp}.jpg"
+        day = datetime.now().strftime("%Y%m%d")
+        time = datetime.now().strftime("%H%M%S.%f")
+        time_H = datetime.now().strftime("%H")
+        output_path = f"log/detect/screen_{day}/{time_H}/{time}.jpg"
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
         result_img = results[0].plot()
         cv2.imwrite(output_path, result_img)

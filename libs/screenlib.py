@@ -4,9 +4,9 @@ import os
 from datetime import datetime
 
 from maps.maplib import *
+DEBUG=True
 
-
-def grab_screenshot(path_out="", path_in="", monitor_index=1):
+def grab_screenshot(path_out="./logs/", path_in="", monitor_index=1):
     print(f"grab_screenshot({path_out})")
 
     """
@@ -32,14 +32,20 @@ def grab_screenshot(path_out="", path_in="", monitor_index=1):
     img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
 
     # Если указана папка для сохранения
-    if path_out:
+    if DEBUG:
+        day = datetime.now().strftime("%Y%m%d")
+        time = datetime.now().strftime("%H%M%S.%f")
+        time_H = datetime.now().strftime("%H")
+        path_out = f"log/screen/{day}/{time_H}/"
         os.makedirs(path_out, exist_ok=True)
 
-        filename = f"screenshot_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.png"
+        filename = f"{time}.jpg"
         filepath = os.path.join(path_out, filename)
 
         if not cv2.imwrite(filepath, img):
-            raise IOError(f"Не удалось сохранить скриншот: {filepath}")
+            raise IOError(f"Не удалось: {filepath}")
+
+        print(filepath)
 
         return filepath
 

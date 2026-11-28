@@ -85,6 +85,9 @@ def call_mount(count):
 
     pyautogui.press('space')
 
+def cursor_is_target():
+    pass
+
 def main():
     time_start = time.time()
     result = None
@@ -104,8 +107,8 @@ def main():
         if result is not None:
             my_mouse_move_to(result, result_old)
             result_old = result
-            if count % 2:
-                time.sleep(3)
+            if cursor_is_target():
+                time.sleep(6)
 
         call_mount(count)
 
