@@ -1,3 +1,10 @@
+import sys
+from pathlib import Path
+# sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
 import pyautogui
 from farm.my_mouse import *
 from libs.my_screen import *
@@ -5,11 +12,6 @@ from libs.yolomain import main_yolo
 import time
 
 # from lib.SAM.main import main as get_bottom_center
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
 
 def get_bottom_center2(screen_file,boxes):
     if boxes is None or len(boxes)==0:
@@ -60,11 +62,6 @@ boxes = [
     {'class': 'nut', 'confidence': 0.95, 'box': [711, 71, 951, 440]}
 ]
 
-def go_home():
-    time.sleep(2)
-    pyautogui.press("a")
-    time.sleep(5)
-    pyautogui.press("r")
 
 def call_mount_if_count_huge(count):
     if count % 40 == 0:
@@ -168,7 +165,7 @@ def main():
 
         call_mount_if_count_huge(count)
 
-    # go_home()
+
 
     print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
 

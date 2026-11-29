@@ -8,3 +8,7 @@ else
     echo "New updates available"
     git pull
 fi
+
+python3 -m farm.farm_main
+
+python3 -m libs.go_home
