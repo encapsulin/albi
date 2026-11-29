@@ -269,11 +269,10 @@ def test_go():
 
 from libs.yolomain import main_yolo
 YOLO_MODEL = "/opt/albi/best.travel.pt"
-def testX():
-    fn = f"/home/user/Pictures/Screenshots/Screenshot from 2026-11-29 21-23-21.png"
-    print(fn)
-    # img = my_screen_grab_part(max(0, x - 50), max(0, y - 50), 100, 100, fn)
-    results = main_yolo(img=fn, model=YOLO_MODEL ,imgsz=960)
+def main_pointer_coordinates_on_map():
+    # img = f"/home/user/Pictures/Screenshots/Screenshot from 2026-11-29 21-23-21.png"
+    img = grab_screenshot()
+    results = main_yolo(img=img, model=YOLO_MODEL ,imgsz=960)
 
     map_data = get_box_coordinates(results, "map")
     pointer_data = get_box_coordinates(results, "pointer")
@@ -284,9 +283,11 @@ def testX():
         map_corners = get_diamond_corners_from_box(map_data["box"])
 
         # pointer_data={'class': 'pointer', 'confidence': 0.69, 'box': [1273, 386, 1295, 404]}
-        xy = px_to_map(pointer_data["box"][:2], map_corners, grid_size=10)
+        xy = px_to_map(pointer_data["box"][:2], map_corners, grid_size=100)
         print(xy)
+        return xy
 
 ##########################
 if __name__ == "__main__":
-    testX()
+    while True:
+        main_pointer_coordinates_on_map()
