@@ -5,7 +5,7 @@ echo $SHA_LOCAL
 if [ "$SHA_LOCAL" = "$SHA_REMOTE" ]; then
     echo "Repository is up to date"
 else
-    echo "New updates available"
+    echo "NEW UPDATES available"
     git pull
 fi
 
