@@ -97,6 +97,7 @@ def wait_for_resource_depleted():
             end="\r",
             flush=True
         )
+        pyautogui.press('space')
         time.sleep(1)
 
     print()
