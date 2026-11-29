@@ -141,7 +141,7 @@ def main():
     target_xy = None
     target_xy_previous = None
 
-    while count < 10:
+    while count < 100:
         count += 1
         screen_file = grab_screenshot()  # real screenshot
         boxes = main_yolo(fn=screen_file, model=YOLO_MODEL,imgsz=960)
@@ -168,7 +168,7 @@ def main():
 
         call_mount_if_count_huge(count)
 
-    # go_home()
+    go_home()
 
     print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
 
