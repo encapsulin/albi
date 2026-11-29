@@ -116,5 +116,12 @@ def my_screen_grab_part(x, y, w, h, path_out=""):
 
     # BGRA -> BGR
     img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
+
+import time
+def test_screen():
+    while True:
+        grab_screenshot()
+        time.sleep(2)
+
 if __name__ == "__main__":
     test()
