@@ -269,7 +269,7 @@ def test_go():
 
 from libs.yolomain import main_yolo
 YOLO_MODEL = "/opt/albi/best.travel.pt"
-def main_pointer_coordinates_on_map():
+def map_get_pointer_coordinates():
     # img = f"/home/user/Pictures/Screenshots/Screenshot from 2026-11-29 21-23-21.png"
     img = grab_screenshot()
     results = main_yolo(img=img, model=YOLO_MODEL ,imgsz=960)
@@ -290,4 +290,4 @@ def main_pointer_coordinates_on_map():
 ##########################
 if __name__ == "__main__":
     while True:
-        main_pointer_coordinates_on_map()
+        map_get_pointer_coordinates()
