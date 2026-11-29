@@ -3,6 +3,8 @@ import mss
 import os
 from datetime import datetime
 
+import pyautogui
+
 from maps.maplib import *
 DEBUG=True
 
@@ -119,9 +121,11 @@ def my_screen_grab_part(x, y, w, h, path_out=""):
 
 import time
 def test_screen():
+    pyautogui.moveTo(100, 100, 1)
     while True:
         grab_screenshot()
+        pyautogui.moveRel(100, 100,1)
         time.sleep(2)
 
 if __name__ == "__main__":
-    test()
+    test_screen()

@@ -106,7 +106,7 @@ def stuck_or_blocked(target_xy, target_xy_previous):
     x_old, y_old = target_xy_previous
     return abs(x - x_old) < 10 and abs(y - y_old) < 10
 
-YOLO_MODEL = "/tmp/best.pt"
+YOLO_MODEL = "/opt/albi/best.pt"
 
 def mouse_cursor_is_changed_in_position():
     x, y = my_mouse_xy()
