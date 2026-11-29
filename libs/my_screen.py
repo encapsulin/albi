@@ -5,7 +5,7 @@ from datetime import datetime
 
 import pyautogui
 
-from maps.maplib import *
+from travel.maplib import *
 DEBUG=True
 
 def grab_screenshot(path_out="./logs/", path_in="", monitor_index=1):
@@ -88,7 +88,7 @@ def test():
              map_to_px(point_ray_map, map_corners), color=(0, 0, 255), thickness=2)
 
 
-    cv2.imwrite("../farm/detected_result.out.jpg", img)
+    cv2.imwrite("log/detected_result.out.jpg", img)
     # Map: {'box': [781, 261, 1762, 970], 'center': [1271, 615], 'width': 980, 'height': 708}
     # Diamond
     # corners[top, right, bottom, left]: [[1271  261]
