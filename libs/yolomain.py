@@ -26,13 +26,13 @@ def load_model(path):
     return YOLO(path)
 
 from datetime import datetime
-def main_yolo(fn="", model="", imgsz=640):
+def main_yolo(img="", model="", imgsz=640):
     print(f"main_yolo(model={model})")
     # Запускаем предсказание на новом изображении
 
     model = load_model(model)
 
-    results = model(fn, imgsz=imgsz, conf=0.5, verbose=False,save=False, exist_ok=True)
+    results = model(img, imgsz=imgsz, conf=0.5, verbose=False, save=False, exist_ok=True)
 
     if DEBUG:
         day = datetime.now().strftime("%Y%m%d")
@@ -85,7 +85,7 @@ if __name__ == "__main__":
         cnt = cnt + 1
         #fn = grab_screenshot()
         # res = main_yolo(fn=fn, imgsz=640, model=model)
-        res = main_yolo(fn=fn, imgsz=960, model=model)
+        res = main_yolo(img=fn, imgsz=960, model=model)
         # res = main(fn="",imgsz=960,model=model_maps)
         print(res)
 

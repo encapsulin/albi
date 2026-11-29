@@ -124,7 +124,7 @@ def test_screen():
     pyautogui.moveTo(100, 100, 1)
     while True:
         grab_screenshot()
-        pyautogui.moveRel(100, 100,1)
+        # pyautogui.moveRel(100, 100,1)
         time.sleep(2)
 
 if __name__ == "__main__":

@@ -112,7 +112,7 @@ def mouse_cursor_is_changed_in_position():
     fn=f"./log/mouse/{time}.png"
     print(fn)
     img = my_screen_grab_part(max(0, x - 50), max(0, y - 50), 100, 100, fn)
-    boxes = main_yolo(fn=img, model=YOLO_MODEL)
+    boxes = main_yolo(img=img, model=YOLO_MODEL)
     return boxes is not None and len(boxes) > 0
 
 
@@ -141,7 +141,7 @@ def main():
     while count < 100:
         count += 1
         screen_file = grab_screenshot()  # real screenshot
-        boxes = main_yolo(fn=screen_file, model=YOLO_MODEL,imgsz=960)
+        boxes = main_yolo(img=screen_file, model=YOLO_MODEL, imgsz=960)
         results = farm_sort_pine_nut_birch(boxes)
         pyautogui.press('space')
         if not results or len(results) == 1:  # nothing found: wait and retry
