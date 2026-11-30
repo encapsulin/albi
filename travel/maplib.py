@@ -191,6 +191,72 @@ def test():
 # Угол из [50, 50] в [0, 0]: 315.00°
 # Угол из [68, 88] в [68, 78]: 270.00°
 
+def point_in_polygon(point, polygon):
+    x, y = point
+    inside = False
+
+    for i in range(len(polygon)):
+        x1, y1 = polygon[i]
+        x2, y2 = polygon[(i + 1) % len(polygon)]
+
+        if (y1 > y) != (y2 > y):
+            cross_x = (x2 - x1) * (y - y1) / (y2 - y1) + x1
+
+            if x < cross_x:
+                inside = not inside
+
+    return inside
+
+# road — упорядоченный список точек маршрута [(x, y),()...].
+# current_point — текущее положение объекта на карте (x, y).
+# Объект может появиться в любой точке маршрута.
+# Движение всегда происходит вперёд по маршруту.
+# Предыдущего индекса нет.
+def map_find_next_checkpoint(
+    road=None,
+    current_point=None,
+    final_diff=5.0
+):
+    if not road or current_point is None:
+        return None
+
+    # Объект уже достиг конечной точки
+    if math.dist(current_point, road[-1]) < final_diff:
+        return None
+
+    if len(road) == 1:
+        return None
+
+    px, py = current_point
+
+    def distance_to_segment(a, b):
+        ax, ay = a
+        bx, by = b
+
+        dx = bx - ax
+        dy = by - ay
+
+        length_sq = dx * dx + dy * dy
+
+        if length_sq == 0:
+            return math.dist(current_point, a)
+
+        t = ((px - ax) * dx + (py - ay) * dy) / length_sq
+        t = max(0.0, min(1.0, t))
+
+        projection = (ax + t * dx, ay + t * dy)
+
+        return math.dist(current_point, projection)
+
+    nearest_segment_index = min(
+        range(len(road) - 1),
+        key=lambda i: distance_to_segment(road[i], road[i + 1])
+    )
+
+    next_index = nearest_segment_index + 1
+
+    return road[next_index]
+
 if __name__ == "__main__":
     test()
 
