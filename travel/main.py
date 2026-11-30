@@ -270,8 +270,8 @@ def test_go():
 from libs.yolomain import main_yolo
 YOLO_MODEL = "/opt/albi/best.travel.pt"
 def map_get_pointer_coordinates():
-    # img = f"/home/user/Pictures/Screenshots/Screenshot from 2026-11-29 21-23-21.png"
-    img = grab_screenshot()
+    img = f"/home/user/Pictures/Screenshots/Screenshot from 2026-11-29 21-23-21.png"
+    # img = grab_screenshot()
     results = main_yolo(img=img, model=YOLO_MODEL ,imgsz=960)
 
     map_data = get_box_coordinates(results, "map")
@@ -279,13 +279,13 @@ def map_get_pointer_coordinates():
 
     if map_data and pointer_data:
         print("Map:", map_data)
-        map_center = map_data["center"]
+        map_center_in_pixels = map_data["center"]
         map_corners = get_diamond_corners_from_box(map_data["box"])
 
         # pointer_data={'class': 'pointer', 'confidence': 0.69, 'box': [1273, 386, 1295, 404]}
-        xy = px_to_map(pointer_data["box"][:2], map_corners, grid_size=100)
-        print(xy)
-        return xy
+        pointer_coordinates_on_map = px_to_map(pointer_data["box"][:2], map_corners, grid_size=100)
+        print(pointer_coordinates_on_map,map_center_in_pixels)
+        return pointer_coordinates_on_map,map_center_in_pixels
 
 ##########################
 if __name__ == "__main__":
