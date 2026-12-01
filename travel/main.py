@@ -84,7 +84,7 @@ from libs.my_screen import grab_screenshot
 from libs.yolomain import main_yolo
 YOLO_MODEL = "/opt/albi/best.travel.pt"
 def map_get_all_details():
-    # img = "/home/user/Pictures/Screenshots/Screenshot from 2026-11-29 21-23-21.png"
+    # img = "./Screenshot from 2026-11-29 21-23-21.png"
     img = grab_screenshot()
 
     results = main_yolo(
@@ -131,7 +131,7 @@ def map_get_all_details():
     return None
 
 
-def map_travel(road):
+def map_travel(road,map_corners):
     checkpoint = road[0]
     while checkpoint is not None:
         map_details = map_get_all_details()
@@ -140,24 +140,22 @@ def map_travel(road):
 
         checkpoint = map_find_next_checkpoint(road, map_details['pointer'])
         ang = map_angle_from_to( map_details['pointer'], checkpoint)
-        mouse_map = map_calc_ray_from_grid([50, 50], ang,  map_details['map']['corners'])
-        mouse_px = map_to_px(mouse_map, map_details['map']['corners'])
+        mouse_map = map_calc_ray_from_grid([50, 50], ang,  map_corners)
+        mouse_px = map_to_px(mouse_map, map_corners)
         print(f"Mouse:{mouse_map};{mouse_px}")
         pyautogui.moveTo(mouse_px[0],mouse_px[1],1)
         pyautogui.click()
         time.sleep(2)
 
-def test_travel():
-    road = [[67,79],[63,79],[63,71],[74,69],]
-    road_lymhurst = [[59,55],[50,50],]
-    map_travel(road_lymhurst)
 
 def test():
     # while True:
-    #   map = map_get_all_details()
-    #print(map)
+    screen = map_get_all_details()
+    print(screen)
 
-    test_travel()
+    road = [[67, 79], [63, 79], [63, 71], [74, 69], ]
+    road_lymhurst = [(59, 55), (59, 53), (52, 52), (53, 57)]
+    map_travel(road_lymhurst,screen["map"]['corners'])
 
 ##########################
 if __name__ == "__main__":
