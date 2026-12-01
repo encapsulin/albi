@@ -93,69 +93,66 @@ def map_get_all_details():
         imgsz=960
     )
 
-    map_data = get_box_coordinates(results, "map")
-    pointer_data = get_box_coordinates(results, "pointer")
+    # {
+    #     "map": {
+    #         "class": "map",
+    #         "confidence": 0.95,
+    #         "box": [...],
+    #         "center": [...],
+    #         "corners": [...]
+    #     },
+    #     "pointer": [x, y]
+    # }
+    result = {"map":{},"pointer":{}}
 
-    if map_data and pointer_data:
-        print("Map:", map_data)
+    result["map"] = get_box_coordinates(results, "map")
+    if result["map"]:
+        # print("Map:", map_data)
+        map_corners = get_diamond_corners_from_box(result["map"]["box"])
+        result["map"]["corners"] = map_corners
 
-        map_center_in_pixels = map_data["center"]
-        map_corners = get_diamond_corners_from_box(map_data["box"])
+    result["pointer"] = get_box_coordinates(results, "pointer")
 
-        pointer_coordinates_on_map = px_to_map(
-            pointer_data["box"][:2],
-            map_corners,
+    if result["map"] and result["pointer"]:
+        result["pointer"]["xy"] = px_to_map(
+            result["pointer"]["box"][:2],
+            result["map"]["corners"],
             grid_size=100
         )
 
-        print(pointer_coordinates_on_map, map_center_in_pixels)
+    print(result["map"])
+    print(result["pointer"])
+    return result
 
-        # {
-        #     "map": {
-        #         "class": "map",
-        #         "confidence": 0.95,
-        #         "box": [...],
-        #         "center": [...],
-        #         "corners": [...]
-        #     },
-        #     "pointer": [x, y]
-        # }
-        return {
-            "map": {
-                **map_data,
-                "corners": map_corners,
-            },
-            "pointer": pointer_coordinates_on_map,
-        }
-
-    return None
-
-
-def map_travel(road,map_corners):
+def map_travel(road):
     checkpoint = road[0]
     while checkpoint is not None:
         map_details = map_get_all_details()
-        if map_details is None:
-            next()
+        if not map_details["pointer"] :
+            next
 
-        checkpoint = map_find_next_checkpoint(road, map_details['pointer'])
-        ang = map_angle_from_to( map_details['pointer'], checkpoint)
-        mouse_map = map_calc_ray_from_grid([50, 50], ang,  map_corners)
-        mouse_px = map_to_px(mouse_map, map_corners)
+        checkpoint = map_find_next_checkpoint(road, map_details["pointer"]["xy"])
+        if not checkpoint:
+            return
+
+        ang = map_angle_from_to( map_details["pointer"]["xy"], checkpoint)
+        mouse_map = map_calc_ray_from_grid([50, 50], ang,  map_details["map"]["corners"])
+        mouse_px = map_to_px(mouse_map, map_details["map"]["corners"])
         print(f"Mouse:{mouse_map};{mouse_px}")
         pyautogui.moveTo(mouse_px[0],mouse_px[1],1)
         pyautogui.click()
-        time.sleep(2)
 
 
 def test():
     # while True:
     screen = map_get_all_details()
-    print(screen)
+    #     time.sleep(1)
 
     road = [[67, 79], [63, 79], [63, 71], [74, 69], ]
-    road_lymhurst = [(59, 55), (59, 53), (52, 52), (53, 57)]
-    map_travel(road_lymhurst,screen["map"]['corners'])
+
+    road_lymhurst_to_market = [(58, 52),  (56, 51), (54, 51), (54, 52)]
+    # road_lymhurst_to_market.reverse()
+    map_travel(road_lymhurst_to_market)
 
 ##########################
 if __name__ == "__main__":

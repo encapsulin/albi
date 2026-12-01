@@ -69,20 +69,21 @@ def map_distance(mapgrid1, mapgrid2):
     return result
 
 def map_to_px(grid_xy, corners, grid_size=100):
-  """Переводит координаты сетки (grid_x, grid_y) обратно в пиксели экрана (x, y).
-
-  corners: [top, right, bottom, left].
-  """
-  if corners is None:
+    print(f"map_to_px({grid_xy})")
+    """Переводит координаты сетки (grid_x, grid_y) обратно в пиксели экрана (x, y).
+    
+    corners: [top, right, bottom, left].
+    """
+    if corners is None:
       return
 
-  _, right, bottom, left = [numpy.array(pt, dtype=float) for pt in corners]
+    _, right, bottom, left = [numpy.array(pt, dtype=float) for pt in corners]
 
-  alpha = grid_xy[0] / float(grid_size)
-  beta = grid_xy[1] / float(grid_size)
+    alpha = grid_xy[0] / float(grid_size)
+    beta = grid_xy[1] / float(grid_size)
 
-  px = bottom + alpha * (right - bottom) + beta * (left - bottom)
-  return int(round(px[0])), int(round(px[1]))
+    px = bottom + alpha * (right - bottom) + beta * (left - bottom)
+    return int(round(px[0])), int(round(px[1]))
 
 def px_to_map(cursor_xy, corners, grid_size=10, clamp=True):
   """Переводит координаты курсора (x, y) в координаты сетки ромба (gx, gy).
@@ -125,13 +126,15 @@ def get_diamond_corners_from_box(box):
     bottom_pt = ((x1 + x2) // 2, y2)
     left_pt = (x1, (y1 + y2) // 2)
 
-    return numpy.array([top_pt, right_pt, bottom_pt, left_pt])
+    # return numpy.array([top_pt, right_pt, bottom_pt, left_pt])
+    return [top_pt, right_pt, bottom_pt, left_pt]
 
 
 import math
 
 
 def map_calc_ray_from_grid(point_character_map, angle, map_corners):
+    print(f"map_calc_ray_from_grid({point_character_map},{angle})")
     """
     angle:
         0°   = влево
@@ -170,7 +173,7 @@ def map_calc_ray_from_grid(point_character_map, angle, map_corners):
 
     return [round(end_x, 3), round(end_y, 3)]
 
-def test():
+def test1():
     map_angle_from_to([50, 50],[0, 50])
     map_angle_from_to([50, 50],[50, 100])
     map_angle_from_to([50, 50],[100, 100])
@@ -207,6 +210,7 @@ def point_in_polygon(point, polygon):
 
     return inside
 
+
 # road — упорядоченный список точек маршрута [(x, y),()...].
 # current_point — текущее положение объекта на карте (x, y).
 # Объект может появиться в любой точке маршрута.
@@ -215,13 +219,16 @@ def point_in_polygon(point, polygon):
 def map_find_next_checkpoint(
     road=None,
     current_point=None,
-    final_diff=5.0
+    final_diff=1.0,
+    reach_radius=1.0,
 ):
+    print(f"road:{road}")
+    print(f"current_point:{current_point}")
     if not road or current_point is None:
         return None
 
     # Объект уже достиг конечной точки
-    if math.dist(current_point, road[-1]) < final_diff:
+    if math.dist(current_point, road[-1]) <= final_diff:
         return None
 
     if len(road) == 1:
@@ -237,7 +244,6 @@ def map_find_next_checkpoint(
         dy = by - ay
 
         length_sq = dx * dx + dy * dy
-
         if length_sq == 0:
             return math.dist(current_point, a)
 
@@ -245,17 +251,33 @@ def map_find_next_checkpoint(
         t = max(0.0, min(1.0, t))
 
         projection = (ax + t * dx, ay + t * dy)
-
         return math.dist(current_point, projection)
 
     nearest_segment_index = min(
         range(len(road) - 1),
-        key=lambda i: distance_to_segment(road[i], road[i + 1])
+        key=lambda i: (distance_to_segment(road[i], road[i + 1]), -i),
     )
 
     next_index = nearest_segment_index + 1
 
-    return road[next_index]
+    # Пропускаем все точки, которые уже находятся в пределах reach_radius
+    while next_index < len(road) - 1 and math.dist(current_point, road[next_index]) <= reach_radius:
+        next_index += 1
+
+    # Если даже последняя точка попала в reach_radius / final_diff — маршрут завершён
+    if next_index == len(road) - 1 and math.dist(current_point, road[next_index]) <= max(reach_radius, final_diff):
+        return None
+
+    next_pt = road[next_index]
+    print(f"next checkpoint:{next_pt}")
+    return next_pt
+
+def test():
+    road = [(58, 52), (56, 51), (54, 51), (54, 52)]
+
+    current = (58,51)
+
+    map_find_next_checkpoint(road, current)
 
 if __name__ == "__main__":
     test()
