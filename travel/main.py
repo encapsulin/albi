@@ -80,12 +80,12 @@ def map_random(map_corners):
 
 import pyautogui
 
-
+from libs.my_screen import grab_screenshot
 from libs.yolomain import main_yolo
 YOLO_MODEL = "/opt/albi/best.travel.pt"
 def map_get_all_details():
-    img = "/home/user/Pictures/Screenshots/Screenshot from 2026-11-29 21-23-21.png"
-    # img = grab_screenshot()
+    # img = "/home/user/Pictures/Screenshots/Screenshot from 2026-11-29 21-23-21.png"
+    img = grab_screenshot()
 
     results = main_yolo(
         img=img,
@@ -135,6 +135,9 @@ def map_travel(road):
     checkpoint = road[0]
     while checkpoint is not None:
         map_details = map_get_all_details()
+        if map_details is None:
+            next()
+
         checkpoint = map_find_next_checkpoint(road, map_details['pointer'])
         ang = map_angle_from_to( map_details['pointer'], checkpoint)
         mouse_map = map_calc_ray_from_grid([50, 50], ang,  map_details['map']['corners'])
@@ -145,18 +148,15 @@ def map_travel(road):
         time.sleep(2)
 
 def test_travel():
-    road = [
-        [67,79],
-        [63,79],
-        [63,71],
-        [74,69],
-    ]
-    map_travel(road)
+    road = [[67,79],[63,79],[63,71],[74,69],]
+    road_lymhurst = [[59,55],[50,50],]
+    map_travel(road_lymhurst)
 
 def test():
     # while True:
     #   map = map_get_all_details()
-    # print(map)
+    #print(map)
+
     test_travel()
 
 ##########################
