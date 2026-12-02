@@ -133,7 +133,8 @@ def get_diamond_corners_from_box(box):
 import math
 
 
-def map_calc_ray_from_grid(point_character_map, angle, map_corners):
+def map_calc_ray_from_grid1(angle, map_size=100):
+    point_character_map = (map_size/2,map_size/2)
     print(f"map_calc_ray_from_grid({point_character_map},{angle})")
     """
     angle:
@@ -141,8 +142,6 @@ def map_calc_ray_from_grid(point_character_map, angle, map_corners):
         90°  = вверх
         180° = вправо
         270° = вниз
-
-    Координаты карты: 0..100.
     """
 
     if angle is None:
@@ -157,12 +156,12 @@ def map_calc_ray_from_grid(point_character_map, angle, map_corners):
     x, y = point_character_map
 
     if dx > 0:
-        distances.append((100 - x) / dx)
+        distances.append((map_size - x) / dx)
     elif dx < 0:
         distances.append((0 - x) / dx)
 
     if dy > 0:
-        distances.append((100 - y) / dy)
+        distances.append((map_size - y) / dy)
     elif dy < 0:
         distances.append((0 - y) / dy)
 
@@ -172,6 +171,61 @@ def map_calc_ray_from_grid(point_character_map, angle, map_corners):
     end_y = y + t * dy
 
     return [round(end_x, 3), round(end_y, 3)]
+
+def map_calc_ray_from_grid(
+    angle,
+    center=(50.0, 50.0),
+    radius=50.0,
+):
+    print(f"map_calc_ray_from_grid({angle})")
+    """
+    Находит точку пересечения луча из point_character_map под углом angle
+    с окружностью (center, radius).
+
+    angle:
+        0°   = влево
+        90°  = вверх
+        180° = вправо
+        270° = вниз
+    """
+    point_character_map = center
+    if angle is None or point_character_map is None:
+        return None
+
+    rad = math.radians(angle)
+    dx = -math.cos(rad)
+    dy = math.sin(rad)
+
+    x0, y0 = float(point_character_map[0]), float(point_character_map[1])
+    cx, cy = float(center[0]), float(center[1])
+    r = float(radius)
+
+    fx = x0 - cx
+    fy = y0 - cy
+
+    b = fx * dx + fy * dy
+    c = (fx * fx + fy * fy) - r * r
+
+    discriminant = b * b - c
+    if discriminant < 0:
+        return None
+
+    sqrt_d = math.sqrt(discriminant)
+    t1 = -b - sqrt_d
+    t2 = -b + sqrt_d
+
+    # Выбираем ближайшее пересечение в направлении луча (t >= 0)
+    candidates = [t for t in (t1, t2) if t >= 0.0]
+    if not candidates:
+        return None
+
+    t = min(candidates)
+    end_x = x0 + t * dx
+    end_y = y0 + t * dy
+
+    result = [round(end_x, 3), round(end_y, 3)]
+    print(result)
+    return result
 
 def test1():
     map_angle_from_to([50, 50],[0, 50])
@@ -274,11 +328,17 @@ def map_find_next_checkpoint(
 
 def test():
     road = [(58, 52), (56, 51), (54, 51), (54, 52)]
-
     current = (58,51)
-
     map_find_next_checkpoint(road, current)
 
+def test2():
+    map_calc_ray_from_grid(0)
+    map_calc_ray_from_grid(45)
+    map_calc_ray_from_grid(90)
+    map_calc_ray_from_grid(180)
+    # map_calc_ray_from_grid(270)
+
+
 if __name__ == "__main__":
-    test()
+    test2()
 

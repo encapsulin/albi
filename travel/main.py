@@ -90,7 +90,7 @@ def map_get_all_details():
     results = main_yolo(
         img=img,
         model=YOLO_MODEL,
-        imgsz=960
+        imgsz=1280
     )
 
     # {
@@ -128,15 +128,22 @@ def map_travel(road):
     checkpoint = road[0]
     while checkpoint is not None:
         map_details = map_get_all_details()
-        if not map_details["pointer"] :
-            next
+        if map_details["pointer"] is None:
+            time.sleep(0.1)
+            continue
 
         checkpoint = map_find_next_checkpoint(road, map_details["pointer"]["xy"])
         if not checkpoint:
             return
 
         ang = map_angle_from_to( map_details["pointer"]["xy"], checkpoint)
-        mouse_map = map_calc_ray_from_grid([50, 50], ang,  map_details["map"]["corners"])
+        mouse_map = map_calc_ray_from_grid(ang)
+
+        if map_distance(map_details["pointer"]["xy"], checkpoint) <= 3:
+            p = map_details["pointer"]["xy"]
+            e = map_calc_ray_from_grid(ang)
+            mouse_map = ((p[0] + e[0]) / 2, (p[1] + e[1]) / 2)
+
         mouse_px = map_to_px(mouse_map, map_details["map"]["corners"])
         print(f"Mouse:{mouse_map};{mouse_px}")
         pyautogui.moveTo(mouse_px[0],mouse_px[1],1)
@@ -150,8 +157,8 @@ def test():
 
     road = [[67, 79], [63, 79], [63, 71], [74, 69], ]
 
-    road_lymhurst_to_market = [(58, 52),  (56, 51), (54, 51), (54, 52)]
-    # road_lymhurst_to_market.reverse()
+    road_lymhurst_to_market = [(58, 52),  (56, 51), (54, 51), (55, 53)]
+    road_lymhurst_to_market.reverse()
     map_travel(road_lymhurst_to_market)
 
 ##########################
