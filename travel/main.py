@@ -90,7 +90,7 @@ def map_get_all_details():
     results = main_yolo(
         img=img,
         model=YOLO_MODEL,
-        imgsz=1280
+        imgsz=960
     )
 
     # {
@@ -124,7 +124,7 @@ def map_get_all_details():
     print(result["pointer"])
     return result
 
-def map_travel(road):
+def map_travel2(road):
     checkpoint = road[0]
     while checkpoint is not None:
         map_details = map_get_all_details()
@@ -149,17 +149,64 @@ def map_travel(road):
         pyautogui.moveTo(mouse_px[0],mouse_px[1],1)
         pyautogui.click()
 
+def get_screen_center(img):
+    height, width = img.shape[:2]
+    return (width // 2, height // 2)
+
+def get_mouse_angle(center_x, center_y, mouse_x, mouse_y):
+    dx = mouse_x - center_x
+    dy = mouse_y - center_y
+
+    angle = round(math.degrees(math.atan2(dx, -dy))) %360
+    print(angle, flush=True)
+    return angle
+
+def get_screen_mouse_angle_dist():
+    img = grab_screenshot()
+    center_x, center_y = get_screen_center(img)
+    mouse_x, mouse_y = pyautogui.position()
+    angle = get_mouse_angle(
+        center_x, center_y,
+        mouse_x, mouse_y
+    )
+    distance = round(math.hypot(mouse_x - center_x, mouse_y - center_y))
+    print(f"({angle}, {distance})", flush=True)
+    return (angle, distance)
+
+def set_screen_mouse_angle_dist(angle_dist, duration=0.0):
+    if angle_dist is None:
+        return None
+
+    img = grab_screenshot()
+    center_x, center_y = get_screen_center(img)
+    angle, distance = angle_dist
+
+    rad = math.radians(angle % 360)
+    dx = distance * math.sin(rad)
+    dy = -distance * math.cos(rad)
+
+    mouse_x = int(round(center_x + dx))
+    mouse_y = int(round(center_y + dy))
+
+    if duration > 0:
+        pyautogui.moveTo(mouse_x, mouse_y, duration=duration)
+    else:
+        pyautogui.moveTo(mouse_x, mouse_y)
+
+    print(f"({angle % 360}, {distance}) -> mouse({mouse_x}, {mouse_y})", flush=True)
+    return mouse_x, mouse_y
 
 def test():
-    # while True:
-    screen = map_get_all_details()
-    #     time.sleep(1)
+    angle, distance = get_screen_mouse_angle_dist()
+    count = 30
+    while count >0:
+        count = count - 1
+        # angle,distance = get_screen_mouse_angle_dist()
+        # time.sleep(1)
+        angle = angle+10
+        set_screen_mouse_angle_dist((angle+180,distance/1))
+        # time.sleep(0.1)
 
-    road = [[67, 79], [63, 79], [63, 71], [74, 69], ]
-
-    road_lymhurst_to_market = [(58, 52),  (56, 51), (54, 51), (55, 53)]
-    road_lymhurst_to_market.reverse()
-    map_travel(road_lymhurst_to_market)
 
 ##########################
 if __name__ == "__main__":

@@ -6,10 +6,10 @@ from datetime import datetime
 import pyautogui
 
 from travel.maplib import *
-DEBUG=True
+DEBUG=False
 
 def grab_screenshot(path_out="./logs/", path_in="", monitor_index=1):
-    print(f"grab_screenshot({path_out})##################################")
+    print(f"grab_screenshot({path_out})")
 
     """
     Возвращает изображение BGR (как у cv2.imread).
@@ -49,7 +49,7 @@ def grab_screenshot(path_out="./logs/", path_in="", monitor_index=1):
 
         print(filepath)
 
-        return filepath
+        # return filepath
 
     return img
 
