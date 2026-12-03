@@ -9,7 +9,7 @@ from travel.maplib import *
 DEBUG=True
 
 def grab_screenshot(path_out="./logs/", path_in="", monitor_index=1):
-    print(f"grab_screenshot({path_out})##################################")
+    print(f"grab_screenshot({path_out})")
 
     """
     Возвращает изображение BGR (как у cv2.imread).
@@ -49,7 +49,7 @@ def grab_screenshot(path_out="./logs/", path_in="", monitor_index=1):
 
         print(filepath)
 
-        return filepath
+        # return filepath
 
     return img
 
@@ -124,7 +124,7 @@ def test_screen():
     pyautogui.moveTo(100, 100, 1)
     while True:
         grab_screenshot()
-        pyautogui.moveRel(100, 100,1)
+        # pyautogui.moveRel(100, 100,1)
         time.sleep(2)
 
 if __name__ == "__main__":

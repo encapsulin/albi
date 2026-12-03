@@ -1,18 +1,13 @@
+from pathlib import Path
+import sys
+PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 import pyautogui
-from ultralytics import YOLO
-from functools import lru_cache
-from maps.maplib import *
-from maps.screenlib import *
+from travel.maplib import *
 
-@lru_cache(maxsize=1)
-def load_model(path="/home/user/Desktop/dev/workspace.py/PythonProject3/find/app/maps/best.pt"):
-    """Модель грузится один раз, а не на каждом кадре."""
-    return YOLO(path)
-
-
-
-def get_box_coordinates(result, key):
+def get_box_coordinates_old(result, key):
   for i, box in enumerate(result.boxes):
     cls_id = int(box.cls[0])
     label = result.names[cls_id]
@@ -30,34 +25,67 @@ def get_box_coordinates(result, key):
 
   return None
 
+# result = [
+#     {'class': 'map', 'confidence': 0.93, 'box': [761, 78, 1756, 765]},
+#     {'class': 'pointer', 'confidence': 0.69, 'box': [1273, 386, 1295, 404]}
+# ]
 
-def map_get(fn=""):
-    results = load_model()(grab_screenshot(fn), imgsz=960, conf=0.5, verbose=False)
-    r = results[0]
+def get_box_coordinates(result, key):
+    for detection in result:
+        if detection['class'] == key:
+            x1, y1, x2, y2 = detection['box']
 
-    # Получаем изображение с нарисованными детекциями
-    annotated_img = r.plot()
-    # Сохраняем изображение
-    cv2.imwrite("detected_result.jpg", annotated_img)
+            width = x2 - x1
+            height = y2 - y1
 
-    map_data = get_box_coordinates(r, "map")
-    pointer_data = get_box_coordinates(r, "pointer")
+            center_x = (x1 + x2) // 2
+            center_y = (y1 + y2) // 2
 
-    if map_data and pointer_data:
-        print("Map:", map_data)
-        map_center = map_data["center"]
-        map_corners = get_diamond_corners_from_box(map_data["box"])
-        print(f"Diamond corners [top, right, bottom, left]: {map_corners}")
+            return {
+                "box": [x1, y1, x2, y2],
+                "center": [center_x, center_y],
+                "width": width,
+                "height": height,
+                "confidence": detection['confidence']
+            }
 
-        # print("Pointer:", pointer_data)
-        pointer = pointer_data["center"]
-
-        cell = px_to_map(pointer, map_corners, grid_size=100)
-        print(f"pointer: [{cell}]")
-        # print(f"Координаты map: [{map_corners}]")
-        return cell,map_corners, annotated_img
-
-    return None, None,None
+    return None
+# DEBUG=True
+# from datetime import datetime
+# import os
+# def map_load_and_return_results(fn=""):
+#     results = load_model()(grab_screenshot(fn), imgsz=960, conf=0.5, verbose=False)
+#     r = results[0]
+#
+#     # Получаем изображение с нарисованными детекциями
+#     annotated_img = r.plot()
+#     # Сохраняем изображение
+#     if DEBUG:
+#         day = datetime.now().strftime("%Y%m%d")
+#         time_H = datetime.now().strftime("%H")
+#         time = datetime.now().strftime("%H%M%S.%f")
+#         path_out = f"log/{day}/{time_H}/"
+#         os.makedirs(path_out, exist_ok=True)
+#         cv2.imwrite(f"{path_out}/detected_result.jpg", annotated_img)
+#
+#     map_data = get_box_coordinates(r, "map")
+#     pointer_data = get_box_coordinates(r, "pointer")
+#
+#     if map_data and pointer_data:
+#         print("Map:", map_data)
+#         map_center = map_data["center"]
+#         map_corners = get_diamond_corners_from_box(map_data["box"])
+#         print(f"Diamond corners [top, right, bottom, left]: {map_corners}")
+#
+#         # print("Pointer:", pointer_data)
+#         pointer = pointer_data["center"]
+#
+#         cell = px_to_map(pointer, map_corners, grid_size=100)
+#         print(f"pointer: [{cell}]")
+#         # print(f"Координаты map: [{map_corners}]")
+#         return cell,map_corners, annotated_img
+#
+#     return None, None,None
 
 
 def test(mapcell1=None,mapcell2=None):
@@ -86,29 +114,12 @@ def map_random(map_corners):
         if point_in_polygon((x, y), map_corners):
             return x, y
 
-
-def point_in_polygon(point, polygon):
-    x, y = point
-    inside = False
-
-    for i in range(len(polygon)):
-        x1, y1 = polygon[i]
-        x2, y2 = polygon[(i + 1) % len(polygon)]
-
-        if (y1 > y) != (y2 > y):
-            cross_x = (x2 - x1) * (y - y1) / (y2 - y1) + x1
-
-            if x < cross_x:
-                inside = not inside
-
-    return inside
-
 fn = None
 # fn = "./images/Screenshot from 2026-11-19 12-22-22.png"
 
 def map_step(new_coord,random=None):
 
-    pointer_coord, map_corners, annotated_img = map_get(fn)
+    pointer_coord, map_corners, annotated_img = map_load_and_return_results(fn)
 
     # pointer_coord = [68,88]
     # new_coord = [68, 78]
@@ -130,19 +141,6 @@ def map_step(new_coord,random=None):
     pyautogui.click()
 
     return pointer_coord
-
-import math
-
-def map_find_nearest_checkpoint_index(road=None, current_point=None):
-    if not road or current_point is None:
-        return None
-
-    i = min(
-        range(len(road)),
-        key=lambda i: math.dist(road[i], current_point)
-    )
-
-    return i
 
 def map_steps1(road=None):
     distance_old = 0
@@ -179,7 +177,7 @@ def map_steps1(road=None):
 import pyautogui
 
 
-def map_steps(road=None, stuck_limit=3, eps=0.5):
+def map_steps2(road=None, stuck_limit=3, eps=0.5):
     if not road:
         return
 
@@ -226,12 +224,45 @@ def map_steps(road=None, stuck_limit=3, eps=0.5):
 
         distance_old = distance
         pyautogui.press("space")
+
+
+
+from libs.yolomain import main_yolo
+YOLO_MODEL = "/opt/albi/best.travel.pt"
+def get_pointer_coordinates_on_map():
+    img = f"/home/user/Pictures/Screenshots/Screenshot from 2026-11-29 21-23-21.png"
+    # img = grab_screenshot()
+    results = main_yolo(img=img, model=YOLO_MODEL ,imgsz=960)
+
+    map_data = get_box_coordinates(results, "map")
+    pointer_data = get_box_coordinates(results, "pointer")
+
+    if map_data and pointer_data:
+        print("Map:", map_data)
+        map_center_in_pixels = map_data["center"]
+        map_corners = get_diamond_corners_from_box(map_data["box"])
+
+        # pointer_data={'class': 'pointer', 'confidence': 0.69, 'box': [1273, 386, 1295, 404]}
+        pointer_coordinates_on_map = px_to_map(pointer_data["box"][:2], map_corners, grid_size=100)
+        print(pointer_coordinates_on_map,map_center_in_pixels)
+        return pointer_coordinates_on_map,map_center_in_pixels
+
+def map_travel(road):
+    checkpoint = road[0]
+    while checkpoint is not None:
+        current_coord = get_pointer_coordinates_on_map()
+        checkpoint = map_find_next_checkpoint(road, current_coord)
+
+# def test_go():
+#     road = [
+#         [67,79],
+#         [63,79],
+#         [63,71],
+#         [74,69],
+#     ]
+#     next_point_map = map_steps(road)
+
 ##########################
 if __name__ == "__main__":
-    road = [
-        [67,79],
-        [63,79],
-        [63,71],
-        [74,69],
-    ]
-    map_steps(road)
+    while True:
+        get_pointer_coordinates_on_map()

@@ -2,25 +2,26 @@ import cv2
 import mss
 import numpy
 
-from maps.maplib import *
+from travel.maplib import *
+from libs.my_screen import *
 
 
-def grab_screenshot(fn="", monitor_index=1):
-    """Возвращает изображение в формате BGR (как у cv2.imread).
-
-    fn: путь к файлу. Если пустой или None, делается скриншот через mss.
-    monitor_index: 1 = основной монитор, 0 = все мониторы вместе.
-    """
-    if fn:
-        img = cv2.imread(fn)
-        if img is None:
-            raise FileNotFoundError(f"Не удалось прочитать изображение: {fn}")
-        return img
-
-    with mss.MSS() as sct:
-        shot = sct.grab(sct.monitors[monitor_index])
-    # mss отдаёт BGRA, а модели и cv2 нужен BGR без альфа-канала
-    return cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
+# def grab_screenshot(fn="", monitor_index=1):
+#     """Возвращает изображение в формате BGR (как у cv2.imread).
+#
+#     fn: путь к файлу. Если пустой или None, делается скриншот через mss.
+#     monitor_index: 1 = основной монитор, 0 = все мониторы вместе.
+#     """
+#     if fn:
+#         img = cv2.imread(fn)
+#         if img is None:
+#             raise FileNotFoundError(f"Не удалось прочитать изображение: {fn}")
+#         return img
+#
+#     with mss.MSS() as sct:
+#         shot = sct.grab(sct.monitors[monitor_index])
+#     # mss отдаёт BGRA, а модели и cv2 нужен BGR без альфа-канала
+#     return cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
 
 # Map: {'box': [781, 261, 1762, 970], 'center': [1271, 615], 'width': 980, 'height': 708}
 # Diamond corners [top, right, bottom, left]: [[1271  261]
