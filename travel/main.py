@@ -158,56 +158,107 @@ def get_mouse_angle(center_x, center_y, mouse_x, mouse_y):
     dy = mouse_y - center_y
 
     angle = round(math.degrees(math.atan2(dx, -dy))) %360
-    print(angle, flush=True)
+    # print(angle, flush=True)
     return angle
 
 def get_screen_mouse_angle_dist():
     img = grab_screenshot()
     center_x, center_y = get_screen_center(img)
+
     mouse_x, mouse_y = pyautogui.position()
+
     angle = get_mouse_angle(
         center_x, center_y,
         mouse_x, mouse_y
     )
-    distance = round(math.hypot(mouse_x - center_x, mouse_y - center_y))
-    print(f"({angle}, {distance})", flush=True)
+
+    distance = math.hypot(
+        mouse_x - center_x,
+        mouse_y - center_y
+    ) / center_y
+
+    distance = round(distance, 3)
+
+    print(f"({angle}, {distance}),", flush=True)
     return (angle, distance)
 
-def set_screen_mouse_angle_dist(angle_dist, duration=0.0):
+def set_screen_mouse_angle_dist(angle_dist, duration=1.0):
     if angle_dist is None:
         return None
 
     img = grab_screenshot()
+    height, width = img.shape[:2]
+
     center_x, center_y = get_screen_center(img)
     angle, distance = angle_dist
 
-    rad = math.radians(angle % 360)
-    dx = distance * math.sin(rad)
-    dy = -distance * math.cos(rad)
+    # Convert normalized distance to pixels
+    distance_px = distance * (height / 2)
 
+    # Convert angle to radians (0 = North, clockwise)
+    rad = math.radians(angle % 360)
+
+    dx = distance_px * math.sin(rad)
+    dy = -distance_px * math.cos(rad)
+
+    # Calculate target coordinates
     mouse_x = int(round(center_x + dx))
     mouse_y = int(round(center_y + dy))
 
+    # Clamp coordinates to screen boundaries
+    mouse_x = max(0, min(mouse_x, width - 1))
+    mouse_y = max(0, min(mouse_y, height - 1))
+
+    # Move mouse
     if duration > 0:
         pyautogui.moveTo(mouse_x, mouse_y, duration=duration)
     else:
         pyautogui.moveTo(mouse_x, mouse_y)
 
-    print(f"({angle % 360}, {distance}) -> mouse({mouse_x}, {mouse_y})", flush=True)
+    print(
+        f"({angle % 360}, {distance}) -> "
+        f"mouse({mouse_x}, {mouse_y})",
+        flush=True
+    )
+
     return mouse_x, mouse_y
 
-def test():
+def test_get():
     angle, distance = get_screen_mouse_angle_dist()
     count = 30
     while count >0:
         count = count - 1
-        # angle,distance = get_screen_mouse_angle_dist()
-        # time.sleep(1)
-        angle = angle+10
-        set_screen_mouse_angle_dist((angle+180,distance/1))
-        # time.sleep(0.1)
+        get_screen_mouse_angle_dist()
+        time.sleep(3)
 
+
+# def test_set():
+#     angle, distance = get_screen_mouse_angle_dist()
+#     count = 30
+#     while count >0:
+#         count = count - 1
+#         # angle,distance = get_screen_mouse_angle_dist()
+#         # time.sleep(1)
+#         angle = angle+10
+#         set_screen_mouse_angle_dist((angle+180,distance))
+#         # time.sleep(0.1)
+
+def travel(road):
+     for angle,distance in road:
+        set_screen_mouse_angle_dist((angle,distance))
+        pyautogui.rightClick()
+        time.sleep(2)
+
+def test_travel():
+    while True:
+        road_travelagency_market = [(170, 0.6), (241, 1.289), (248, 1.287), (342, 1), (0, 0), (97, 1.245), (97, 1), ]
+        travel(road_travelagency_market)
+        time.sleep(3)
+        road_market_travelagency = [(295, 1.2), (314, 1.201), (0, 0), (135, 1), (50, 1), (25, 0.9)]
+        travel(road_market_travelagency)
+        time.sleep(4)
 
 ##########################
 if __name__ == "__main__":
-    test()
+    # test_get()
+    test_travel()
