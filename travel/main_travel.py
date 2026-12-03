@@ -251,14 +251,24 @@ def travel(road):
 
 def test_travel():
     while True:
-        road_travelagency_market = [(170, 0.6), (241, 1.289), (248, 1.287), (342, 1), (0, 0), (97, 1.245), (97, 1), ]
+        print("road_travelagency_market")
+        road_travelagency_market = [(170, 0.6), (241, 1.289), (248, 1.287), (342, 1), (0, 0), (97, 1.245), ]
         travel(road_travelagency_market)
         time.sleep(3)
+        print("road_market_travelagency")
         road_market_travelagency = [(295, 1.2), (314, 1.201), (0, 0), (135, 1), (50, 1), (25, 0.9)]
         travel(road_market_travelagency)
         time.sleep(4)
 
+def go_market():
+    print("road_travelagency_market")
+    road_travelagency_market = [(170, 0.6), (241, 1.289), (248, 1.287), (342, 1), (0, 0), (97, 1.245), ]
+    travel(road_travelagency_market)
+
 ##########################
 if __name__ == "__main__":
-    # test_get()
-    test_travel()
+    if len(sys.argv) > 1:
+        globals()[sys.argv[1]]()
+    else:
+        # test_get()
+        test_travel()

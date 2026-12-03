@@ -71,6 +71,11 @@ def call_mount_if_count_huge(count):
 
     pyautogui.press('space')
 
+def go_home():
+    pyautogui.press('a')
+    time.sleep(15)
+    pyautogui.press('r')
+
 def cursor_is_target():
     pass
 
@@ -138,7 +143,7 @@ def main():
     target_xy = None
     target_xy_previous = None
 
-    while count < 100:
+    while count < 10:
         count += 1
         screen_file = grab_screenshot()  # real screenshot
         boxes = main_yolo(img=screen_file, model=YOLO_MODEL, imgsz=960)
@@ -165,7 +170,7 @@ def main():
 
         call_mount_if_count_huge(count)
 
-
+    go_home()
 
     print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
 

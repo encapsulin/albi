@@ -1,14 +1,7 @@
-SHA_REMOTE=$(curl -s https://api.github.com/repos/encapsulin/albi/commits |  jq -r '.[0].sha')
-echo $SHA_REMOTE
-SHA_LOCAL=$(git rev-parse HEAD)
-echo $SHA_LOCAL
-if [ "$SHA_LOCAL" = "$SHA_REMOTE" ]; then
-    echo "Repository is up to date"
-else
-    echo "NEW UPDATES available"
-    git pull
-fi
+git pull
 
 python3 -m farm.farm_main
 
 python3 -m libs.go_home
+
+python3 -m travel.main_travel go_market
