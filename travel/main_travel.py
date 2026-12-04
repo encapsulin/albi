@@ -223,15 +223,6 @@ def set_screen_mouse_angle_dist(angle_dist, duration=1.0):
 
     return mouse_x, mouse_y
 
-def test_get():
-    angle, distance = get_screen_mouse_angle_dist()
-    count = 30
-    while count >0:
-        count = count - 1
-        get_screen_mouse_angle_dist()
-        time.sleep(3)
-
-
 # def test_set():
 #     angle, distance = get_screen_mouse_angle_dist()
 #     count = 30
@@ -247,23 +238,45 @@ def travel(road):
      for angle,distance in road:
         set_screen_mouse_angle_dist((angle,distance))
         pyautogui.rightClick()
-        time.sleep(2)
+        time.sleep(1)
 
-def test_travel():
+# def test_travel():
+#     while True:
+#         print("road_travelagency_market")
+#         road_travelagency_market = [(175, 0.6), (245, 1.289), (255, 1.287), (270, 0.5), (342, 1), (0, 0), (97, 1.245), ]
+#         travel(road_travelagency_market)
+#         time.sleep(3)
+#         print("road_market_travelagency")
+#         road_market_travelagency = [(295, 1.2), (314, 1.201), (0, 0), (135, 1), (50, 1), (25, 0.9)]
+#         travel(road_market_travelagency)
+#         time.sleep(4)
+
+
+def go_farm_point():
+    print("go_farm_point")
+    road = [
+        # (121, 0.811), (52, 1),(52, 1),(52, 1),#(51, 0.898),(0,0)#exit from lymhurst
+             (51, 0.884),(62, 0.958),(45, 0.943),(74, 1.465),(94, 1.233),(125, 1),(125, 1),(125, 1),(125, 1),(125, 1),
+        ]
+    travel(road)
+
+def go_market_in():
+    print("go_market_in")
+    road = [(250, 0.6), (245, 1.289), (248, 1.287), (315, 0.25), (0, 1), (0, 0),# (97, 1.245),
+            ]
+    travel(road)
+
+def go_market_out():
+    print("go_market_out")
+    road = [(300, 1), (300,1), (300,1),(0, 0),
+            #(97, 1.245),
+            ]
+    travel(road)
+
+def test_get():
     while True:
-        print("road_travelagency_market")
-        road_travelagency_market = [(170, 0.6), (241, 1.289), (248, 1.287), (342, 1), (0, 0), (97, 1.245), ]
-        travel(road_travelagency_market)
+        get_screen_mouse_angle_dist()
         time.sleep(3)
-        print("road_market_travelagency")
-        road_market_travelagency = [(295, 1.2), (314, 1.201), (0, 0), (135, 1), (50, 1), (25, 0.9)]
-        travel(road_market_travelagency)
-        time.sleep(4)
-
-def go_market():
-    print("road_travelagency_market")
-    road_travelagency_market = [(170, 0.6), (241, 1.289), (248, 1.287), (342, 1), (0, 0), (97, 1.245), ]
-    travel(road_travelagency_market)
 
 ##########################
 if __name__ == "__main__":
@@ -271,4 +284,6 @@ if __name__ == "__main__":
         globals()[sys.argv[1]]()
     else:
         # test_get()
-        test_travel()
+        # go_farm_point()
+        # go_market_in()
+        go_market_out()

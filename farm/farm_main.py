@@ -143,7 +143,7 @@ def main():
     target_xy = None
     target_xy_previous = None
 
-    while count < 100:
+    while count < 10:
         count += 1
         screen_file = grab_screenshot()  # real screenshot
         boxes = main_yolo(img=screen_file, model=YOLO_MODEL, imgsz=960)
