@@ -137,14 +137,14 @@ def is_target_behind_menu_then_adjust_y(target_xy, results):
     return False
 
 
-def main():
+def main(count=10):
     time_start = time.time()
-    count = 0
+
     target_xy = None
     target_xy_previous = None
 
-    while count < 10:
-        count += 1
+    while count > 0:
+        count -= 1
         screen_file = grab_screenshot()  # real screenshot
         boxes = main_yolo(img=screen_file, model=YOLO_MODEL, imgsz=960)
         results = farm_sort_pine_nut_birch(boxes)
@@ -176,3 +176,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # go_home()
