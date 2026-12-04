@@ -251,12 +251,17 @@ def travel(road):
 #         travel(road_market_travelagency)
 #         time.sleep(4)
 
+def go_birchcopse():
+    print("go_farm_point")
+    road = [
+        (121, 0.811), (52, 1), (52, 1),(52, 1),(52, 1),(0,0)#exit from lymhurst
+        ]
+    travel(road)
 
 def go_farm_point():
     print("go_farm_point")
     road = [
-        # (121, 0.811), (52, 1),(52, 1),(52, 1),#(51, 0.898),(0,0)#exit from lymhurst
-             (51, 0.884),(62, 0.958),(45, 0.943),(74, 1.465),(94, 1.233),(125, 1),(125, 1),(125, 1),(125, 1),(125, 1),
+             (51, 0.884),(62, 0.958),(45, 0.943),(74, 1.465),(94, 1.233),(125, 1),(125, 1),(125, 1),(125, 1),(125, 1),(125, 1),(125, 1),
         ]
     travel(road)
 
@@ -268,6 +273,8 @@ def go_market_in():
 
 def go_market_out():
     print("go_market_out")
+    pyautogui.press('a')
+    time.sleep(3)
     road = [(300, 1), (300,1), (300,1),(0, 0),
             #(97, 1.245),
             ]
@@ -284,6 +291,8 @@ if __name__ == "__main__":
         globals()[sys.argv[1]]()
     else:
         # test_get()
-        # go_farm_point()
         # go_market_in()
-        go_market_out()
+        # go_market_out()
+        # go_birchcopse()
+        go_farm_point()
+
