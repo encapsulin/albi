@@ -175,5 +175,7 @@ def main(count=10):
     print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
 
 if __name__ == "__main__":
-    main()
+    count = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+    main(count)
+
     # go_home()
