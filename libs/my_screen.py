@@ -60,6 +60,7 @@ def grab_screenshot(path_out="./logs/", path_in="", monitor_index=1):
 
         # return filepath
 
+    #img: ndarray:
     img, params = cut_window(img)
     params['center'] = calc_center_xywh(params)
     return img,params
@@ -134,8 +135,8 @@ import time
 def test_screen():
     pyautogui.moveTo(100, 100, 1)
     while True:
-        grab_screenshot()
-        # pyautogui.moveRel(100, 100,1)
+        r  = grab_screenshot()
+        print(r)
         time.sleep(2)
 
 if __name__ == "__main__":

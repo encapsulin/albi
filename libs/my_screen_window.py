@@ -42,6 +42,7 @@ def crop_game_window(
     image_source: путь к файлу (str / Path) или объект PIL.Image.Image.
     exclude_titlebar: если True, обрезает верхнюю полосу заголовка окна.
     """
+    #image_source: ndarray
     if isinstance(image_source, Image.Image):
         img = image_source.convert("RGB")
     else:

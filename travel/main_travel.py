@@ -236,21 +236,11 @@ def set_screen_mouse_angle_dist(angle_dist, duration=1.0):
 #         # time.sleep(0.1)
 
 def travel(road):
-     for angle,distance in road:
-        set_screen_mouse_angle_dist((angle,distance))
+    img,params = grab_screenshot()
+    for angle,distance in road:
+        set_screen_mouse_angle_dist(angle,distance,params)
         pyautogui.rightClick()
         time.sleep(1)
-
-# def test_travel():
-#     while True:
-#         print("road_travelagency_market")
-#         road_travelagency_market = [(175, 0.6), (245, 1.289), (255, 1.287), (270, 0.5), (342, 1), (0, 0), (97, 1.245), ]
-#         travel(road_travelagency_market)
-#         time.sleep(3)
-#         print("road_market_travelagency")
-#         road_market_travelagency = [(295, 1.2), (314, 1.201), (0, 0), (135, 1), (50, 1), (25, 0.9)]
-#         travel(road_market_travelagency)
-#         time.sleep(4)
 
 def go_birchcopse():
     print("go_birchcopse")
