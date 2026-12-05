@@ -14,8 +14,7 @@ def calc_center_x1y1x2y2(box):
     return (round((x1 + x2) / 2), round((y1 + y2) / 2))
 
 def calc_center_xywh(box):
-    x1, y1, w, h = box
-    return (round(x1 + w / 2), round(y1 + h / 2))
+    return (round(box['x'] + box['w'] / 2), round(box['y'] + box['h'] / 2))
 
 def grab_screenshot(path_out="./logs/", path_in="", monitor_index=1):
     print(f"grab_screenshot({path_out})")
@@ -61,8 +60,10 @@ def grab_screenshot(path_out="./logs/", path_in="", monitor_index=1):
         # return filepath
 
     #img: ndarray:
-    img, params = cut_window(img)
-    params['center'] = calc_center_xywh(params)
+    img, xywh = cut_window(img)
+    params = {}
+    params['xywh'] = xywh
+    params['center'] = calc_center_xywh(xywh)
     return img,params
 
 # Map: {'box': [781, 261, 1762, 970], 'center': [1271, 615], 'width': 980, 'height': 708}
@@ -133,7 +134,6 @@ def my_screen_grab_part(x, y, w, h, path_out=""):
 
 import time
 def test_screen():
-    pyautogui.moveTo(100, 100, 1)
     while True:
         r  = grab_screenshot()
         print(r)

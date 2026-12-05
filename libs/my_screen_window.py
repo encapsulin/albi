@@ -1,7 +1,19 @@
+import time
+from pathlib import Path
+import sys
+
+PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
 import re
 import numpy as np
 from PIL import Image
 from rapidocr_onnxruntime import RapidOCR
+
+from libs.my_screen_capture import my_screen_capture
+
+# from libs.my_screen import grab_screenshot
 
 _OCR_ENGINE = None
 
@@ -28,7 +40,7 @@ def _find_edge_1d(
 
 def crop_game_window(
     image_source,
-    target_text: str = "Albion Online Client",
+    target_text: str = "Albion *Online *Client",
     jump_threshold: float = 25.0,
     min_ocr_score: float = 0.6,
     exclude_titlebar: bool = False,
@@ -45,6 +57,8 @@ def crop_game_window(
     #image_source: ndarray
     if isinstance(image_source, Image.Image):
         img = image_source.convert("RGB")
+    elif isinstance(image_source, np.ndarray):
+        img = Image.fromarray(image_source).convert("RGB")
     else:
         img = Image.open(image_source).convert("RGB")
 
@@ -59,7 +73,8 @@ def crop_game_window(
     if not ocr_result:
         return None, None
 
-    pattern = re.compile(re.escape(target_text), re.IGNORECASE)
+
+    pattern = re.compile(target_text, re.IGNORECASE)
     title_box = None
     best_score = -1.0
 
@@ -105,27 +120,27 @@ def crop_game_window(
 
     # 3. Нижний край окна: ищем снизу вверх первый сильный перепад
     # ниже минимально разумной высоты окна
+    # 3. Нижний край окна: ожидаем 16:9 (клиент Albion), уточняем перепадом рядом с ожидаемым местом
     win_w = max(1, right - left)
     margin_x = max(5, int(win_w * 0.05))
     inner_x0 = min(w_img - 1, left + margin_x)
     inner_x1 = max(inner_x0 + 1, right - margin_x)
     win_row_prof = gray[:, inner_x0:inner_x1].mean(axis=1)
-
-    min_reasonable_h = max(120, int(win_w * 0.4))
-    min_bottom_y = min(h_img - 2, top + min_reasonable_h)
-    search_start_y = min(h_img - 2, bar_y1 + max(10, bar_y1 - bar_y0))
-
     diffs = np.abs(np.diff(win_row_prof))
-    bottom = None
 
-    if h_img - 2 >= min_bottom_y:
-        for y in range(h_img - 2, min_bottom_y - 1, -1):
-            if diffs[y] >= jump_threshold:
-                bottom = y + 1
-                break
+    expected_h = int(win_w * 9 / 16)  # 16:9 окно
+    tol = max(20, int(expected_h * 0.05))  # допуск ±5%
+    lo = min(h_img - 2, top + expected_h - tol)
+    hi = min(h_img - 2, top + expected_h + tol)
+
+    bottom = None
+    for y in range(lo, hi + 1):  # сверху вниз, ближайший к ожидаемому
+        if diffs[y] >= jump_threshold:
+            bottom = y + 1
+            break
 
     if bottom is None:
-        bottom = min(h_img, max(search_start_y + 120, top + int(win_w * fallback_aspect)))
+        bottom = min(h_img, top + expected_h)  # если перепада нет — берём пропорцию
 
     # 4. При необходимости отрезаем полосу заголовка
     if exclude_titlebar:
@@ -169,16 +184,19 @@ def save(rect_data, out_path="/tmp/screen.json"):
     )
     return str(target)
 
-def main(screen):
+def main(screen=None):
     crop_img, rect = crop_game_window(screen, exclude_titlebar=True)
     if crop_img is not None:
         print("Найдено окно:", rect)
-        crop_img.save("/tmp/screen.png")
+        #crop_img.save("/tmp/screen.png")
         return crop_img, rect
     else:
         print("Окно не найдено")
     return None
 
+import libs.my_screen_capture
 screen = "/home/user/Pictures/Screenshots/Screenshot from 2026-11-29 01-16-47.png"
+screen = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/libs/log/200513.329803.screen.jpg"
 if __name__ == "__main__":
+    # screen = my_screen_capture()
     main(screen)
