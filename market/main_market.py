@@ -125,14 +125,17 @@ def test():
     print(btn_sell)
 
 def go_market_out(center_xy):
-    pyautogui.press('a')
-    time.sleep(5)
-    pyautogui.moveTo(100,center_xy[1]-50,1)
+    pyautogui.moveTo(100,center_xy[1],1)
     pyautogui.rightClick()
     time.sleep(2)
-    pyautogui.moveTo(center_xy[0]/2,1,1)
+    pyautogui.moveTo(center_xy[0]-300,1,1)
+    pyautogui.rightClick()
+    time.sleep(2)
+    pyautogui.moveTo(center_xy[0]-300,1,1)
     pyautogui.rightClick()
     time.sleep(7)
+    pyautogui.press('a')
+    time.sleep(5)
 
 
 def main():
