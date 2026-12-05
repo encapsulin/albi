@@ -71,10 +71,11 @@ def call_mount_if_count_huge(count):
 
     pyautogui.press('space')
 
-def go_home():
+def  go_home():
     pyautogui.press('a')
-    time.sleep(15)
+    time.sleep( 5)
     pyautogui.press('r')
+    time.sleep(15)
 
 def cursor_is_target():
     pass
@@ -131,20 +132,21 @@ def is_target_behind_menu_then_adjust_y(target_xy, results):
         x1, menu_y1, x2, menu_y2 = detection["box"]
 
         if x1 <= target_x <= x2 and menu_y1 <= target_y <= menu_y2:
-            target_xy[1] = menu_y1 - 10
+            target_xy[1] = menu_y1 -  20
             return True
 
     return False
 
 
-def main():
+def main(count=10):
     time_start = time.time()
-    count = 0
+
     target_xy = None
     target_xy_previous = None
 
-    while count < 100:
-        count += 1
+    count = int(count)
+    while count > 0:
+        count -= 1
         screen_file = grab_screenshot()  # real screenshot
         boxes = main_yolo(img=screen_file, model=YOLO_MODEL, imgsz=960)
         results = farm_sort_pine_nut_birch(boxes)
@@ -175,4 +177,14 @@ def main():
     print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1:
+        func = globals()[sys.argv[1]]
+
+        if len(sys.argv) > 2:
+            func(sys.argv[2])
+        else:
+            func()
+    else:
+        main(10)
+
+    # go_home()
