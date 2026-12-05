@@ -43,11 +43,11 @@ def click_btn_grey(boxes):
     return 1
 
 def go_market_in(center_xy):
-    pyautogui.moveTo(center_xy[0]+100,center_xy[1]-200,1)
+    pyautogui.moveTo(center_xy[0]+100,center_xy[1]-300,1)
     pyautogui.rightClick()
-    time.sleep(3)
+    time.sleep(7)
 
-    pyautogui.moveTo(center_xy[0]+ center_xy[0]/2,center_xy[1],1)
+    pyautogui.moveTo(center_xy[0]+ center_xy[0],center_xy[1],1)
     pyautogui.rightClick()
     time.sleep(1)
 
@@ -124,10 +124,11 @@ def test():
 def go_market_out(center_xy):
     pyautogui.press('a')
     time.sleep(5)
-    pyautogui.moveTo(center_xy[0]/1.5,center_xy[1],1)
-    pyautogui.click()
-    pyautogui.moveTo(center_xy[0]/2,1,1)
-    pyautogui.click()
+    pyautogui.moveTo(100,center_xy[1]-50,1)
+    pyautogui.rightClick()
+    time.sleep(2)
+    pyautogui.moveTo(center_xy[0]/2+100,1,1)
+    pyautogui.rightClick()
     time.sleep(5)
 
 
