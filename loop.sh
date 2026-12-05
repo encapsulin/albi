@@ -1,14 +1,19 @@
-if pgrep -f "loop.sh" > /dev/null; then
-    echo "Script is already running. Exiting."
+#!/bin/bash
+
+LOCK_FILE="/tmp/loop.sh.lock"
+
+exec 200>"$LOCK_FILE"
+
+if ! flock -n 200; then
+    echo "loop is already running. Exiting."
     exit 1
 fi
 
-git pull
+echo "loop started..."
 
-python3 -m travel.main_travel go_birchcopse
-python3 -m travel.main_travel go_farm_point
-
-python3 -m farm.main_farm main 100
-
-python3 -m travel.main_travel go_market
+#git pull
+#python3 -m travel.main_travel go_birchcopse
+#python3 -m travel.main_travel go_farm_point
+#python3 -m farm.main_farm main 100
+#python3 -m travel.main_travel go_market
 python3 -m market.main_market main
