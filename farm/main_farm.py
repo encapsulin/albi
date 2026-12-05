@@ -144,6 +144,7 @@ def main(count=10):
     target_xy = None
     target_xy_previous = None
 
+    count = int(count)
     while count > 0:
         count -= 1
         screen_file = grab_screenshot()  # real screenshot
