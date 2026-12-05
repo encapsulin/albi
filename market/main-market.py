@@ -127,9 +127,9 @@ def go_market_out(center_xy):
     pyautogui.moveTo(100,center_xy[1]-50,1)
     pyautogui.rightClick()
     time.sleep(2)
-    pyautogui.moveTo(center_xy[0]/2+100,1,1)
+    pyautogui.moveTo(center_xy[0]/2,1,1)
     pyautogui.rightClick()
-    time.sleep(5)
+    time.sleep(7)
 
 
 def main():
@@ -137,10 +137,10 @@ def main():
     center_x, center_y = get_screen_params(img)
 
     go_market_in((center_x, center_y))
-    # select_sell_section()
-    # click_repair_if_any()
-    # while sell_logs():
-    #     pass
+    select_sell_section()
+    click_repair_if_any()
+    while sell_logs():
+        pass
     go_market_out((center_x, center_y))
 
 if __name__ == "__main__":
