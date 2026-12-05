@@ -25,6 +25,14 @@ def load_model(path):
     """Модель грузится один раз, а не на каждом кадре."""
     return YOLO(path)
 
+def calc_center_x1y1x2y2(box):
+    x1, y1, x2, y2 = box
+    return (round((x1 + x2) / 2), round((y1 + y2) / 2))
+
+def calc_center_xywh(box):
+    x1, y1, w, h = box
+    return (round(x1 + w / 2), round(y1 + h / 2))
+
 from datetime import datetime
 def main_yolo(img="", model="", imgsz=640):
     print(f"main_yolo(model={model})")
@@ -65,7 +73,8 @@ def main_yolo(img="", model="", imgsz=640):
             detections.append({
                 "class": class_name,
                 "confidence": round(conf, 2),
-                "box": box_coords
+                "box": box_coords,
+                "center": calc_center_x1y1x2y2(box_coords)
             })
 
     if not detections:
