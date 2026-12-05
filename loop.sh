@@ -11,9 +11,9 @@ fi
 
 echo "loop started..."
 
-#git pull
-#python3 -m travel.main_travel go_birchcopse
-#python3 -m travel.main_travel go_farm_point
-#python3 -m farm.main_farm main 100
-#python3 -m travel.main_travel go_market
+git pull
+python3 -m travel.main_travel go_birchcopse
+python3 -m travel.main_travel go_farm_point
+python3 -m farm.main_farm main 100
+python3 -m travel.main_travel go_market
 python3 -m market.main_market main
