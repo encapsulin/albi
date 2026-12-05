@@ -25,12 +25,6 @@ def calc_center(box):
 def select_class(items, class_name):
     return next((item for item in items if item["class"] == class_name), None)
 
-# def click_btn_sellsect(boxes):
-#     btn = select_class(boxes,"btn_sellsection")
-#     xy = calc_center(btn['box'])
-#     pyautogui.moveTo(xy[0],xy[1],1)
-#     pyautogui.click()
-
 def get_screen_params(img):
     height, width = img.shape[:2]
     return (width // 2, height // 2)
@@ -59,7 +53,7 @@ def go_market_in(center_xy):
     time.sleep(1)
 
 def select_sell_section():
-    img = grab_screenshot()  # real screenshot
+    img,img_params = grab_screenshot()  # real screenshot
     boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
     btn = select_class(boxes, "btn_sellsection")
     xy = calc_center(btn['box'])
@@ -83,13 +77,6 @@ def find_a_line(boxes, box, threshold=20):
         if abs((item["box"][1] + item["box"][3]) / 2 - target_y) <= threshold
     ]
 
-    # return min(
-    #     candidates,
-    #     key=lambda item: abs(
-    #         (item["box"][1] + item["box"][3]) / 2 - target_y
-    #     ),
-    #     default=None
-    # )
     return candidates
 
 def sell_logs():
@@ -103,7 +90,7 @@ def sell_logs():
     btn_sell = select_class(results, "btn_red")
     if btn_sell is None:
         return
-    xy = calc_center(btn_sell['box'])
+    xy = btn_sell['center']
     pyautogui.moveTo(xy[0],xy[1],1)
     pyautogui.click()
     time.sleep(1)

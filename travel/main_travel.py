@@ -253,7 +253,7 @@ def travel(road):
 #         time.sleep(4)
 
 def go_birchcopse():
-    print("go_farm_point")
+    print("go_birchcopse")
     road = [
         (121, 0.811), (52, 0.9), (55, 0.9),(55, 0.9),(55, 0.9),(0,0)#exit from lymhurst
         ]

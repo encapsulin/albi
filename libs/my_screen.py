@@ -7,6 +7,15 @@ import pyautogui
 
 from travel.maplib import *
 DEBUG=True
+from libs.my_screen_window import main as cut_window
+
+def calc_center_x1y1x2y2(box):
+    x1, y1, x2, y2 = box
+    return (round((x1 + x2) / 2), round((y1 + y2) / 2))
+
+def calc_center_xywh(box):
+    x1, y1, w, h = box
+    return (round(x1 + w / 2), round(y1 + h / 2))
 
 def grab_screenshot(path_out="./logs/", path_in="", monitor_index=1):
     print(f"grab_screenshot({path_out})")
@@ -51,7 +60,9 @@ def grab_screenshot(path_out="./logs/", path_in="", monitor_index=1):
 
         # return filepath
 
-    return img
+    img, params = cut_window(img)
+    params['center'] = calc_center_xywh(params)
+    return img,params
 
 # Map: {'box': [781, 261, 1762, 970], 'center': [1271, 615], 'width': 980, 'height': 708}
 # Diamond corners [top, right, bottom, left]: [[1271  261]
