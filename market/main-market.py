@@ -28,7 +28,7 @@ def select_class(items, class_name):
 #     pyautogui.moveTo(xy[0],xy[1],1)
 #     pyautogui.click()
 
-def get_screen_center(img):
+def get_screen_params(img):
     height, width = img.shape[:2]
     return (width // 2, height // 2)
 
@@ -42,10 +42,16 @@ def click_btn_grey(boxes):
     time.sleep(1)
     return 1
 
-def open_market_window():
-    img = grab_screenshot()  # real screenshot
-    center_x, center_y = get_screen_center(img)
-    pyautogui.moveTo(center_x + center_x / 2,center_y - center_y/2,1)
+def go_market_in(center_xy):
+    pyautogui.moveTo(center_xy[0]+100,center_xy[1]-200,1)
+    pyautogui.rightClick()
+    time.sleep(3)
+
+    pyautogui.moveTo(center_xy[0]+ center_xy[0]/2,center_xy[1],1)
+    pyautogui.rightClick()
+    time.sleep(1)
+
+    pyautogui.moveTo(center_xy[0]+ center_xy[0]/2,center_xy[1],1)
     pyautogui.click()
     time.sleep(1)
 
@@ -106,6 +112,7 @@ def sell_logs():
     pyautogui.moveTo(xy[0],xy[1],1)
     pyautogui.click()
     time.sleep(1)
+    return 1
 
 def test():
     boxes = [{'class': 'btn_logs', 'confidence': 0.88, 'box': [575, 660, 660, 738]}, {'class': 'btn_red', 'confidence': 0.78, 'box': [1200, 683, 1308, 725]}, {'class': 'btn_red', 'confidence': 0.76, 'box': [1201, 592, 1310, 637]}, {'class': 'btn_red', 'confidence': 0.75, 'box': [1201, 412, 1310, 457]}, {'class': 'btn_red', 'confidence': 0.75, 'box': [1200, 502, 1309, 546]}, {'class': 'btn_sellsection', 'confidence': 0.73, 'box': [1358, 383, 1421, 454]}]
@@ -114,12 +121,35 @@ def test():
     btn_sell = select_class(results,"btn_red")
     print(btn_sell)
 
+def go_market_out(center_xy):
+    pyautogui.press('a')
+    time.sleep(5)
+    pyautogui.moveTo(center_xy[0]/1.5,center_xy[1],1)
+    pyautogui.click()
+    pyautogui.moveTo(center_xy[0]/2,1,1)
+    pyautogui.click()
+    time.sleep(5)
+
+
 def main():
-    open_market_window()
-    select_sell_section()
-    click_repair_if_any()
-    sell_logs()
+    img = grab_screenshot()  # real screenshot
+    center_x, center_y = get_screen_params(img)
+
+    go_market_in((center_x, center_y))
+    # select_sell_section()
+    # click_repair_if_any()
+    # while sell_logs():
+    #     pass
+    go_market_out((center_x, center_y))
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1:
+        func = globals()[sys.argv[1]]
+
+        if len(sys.argv) > 2:
+            func(sys.argv[2])
+        else:
+            func()
+    else:
+        main()
     #test()
