@@ -236,7 +236,7 @@ def travel(road):
 def go_birchcopse():
     print("go_birchcopse")
     road = [
-        (121, 0.9), (60, 0.9), (60, 0.9),(55, 0.9),(55, 0.9),(0,0)#exit from lymhurst
+        (121, 1), (60, 0.9), (60, 0.9),(50, 0.9),(55, 0.9),(0,0)#exit from lymhurst
         ]
     travel(road)
     # time.sleep(6)
@@ -277,8 +277,8 @@ if __name__ == "__main__":
         globals()[sys.argv[1]]()
     else:
         # test_get()
-        # go_birchcopse()
-        go_farm_point()
+        go_birchcopse()
+        # go_farm_point()
         # go_market()
 
 
