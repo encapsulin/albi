@@ -295,8 +295,8 @@ if __name__ == "__main__":
         globals()[sys.argv[1]]()
     else:
         # test_get()
-        go_birchcopse()
-        go_farm_point()
-        # go_market()
+        # go_birchcopse()
+        # go_farm_point()
+        go_market()
 
 
