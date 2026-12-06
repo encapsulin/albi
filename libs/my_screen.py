@@ -3,8 +3,14 @@ import mss
 import os
 from datetime import datetime
 
-import pyautogui
+import sys
+from pathlib import Path
+# sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
+# from libs import my_screen_capture
 from travel.maplib import *
 DEBUG=True
 from libs.my_screen_window import main as cut_window
@@ -15,6 +21,9 @@ def calc_center_x1y1x2y2(box):
 
 def calc_center_xywh(box):
     return (round(box['x'] + box['w'] / 2), round(box['y'] + box['h'] / 2))
+
+
+from libs.my_screen_capture import my_screen_capture
 
 def grab_screenshot(path_out="./logs/", path_in="", monitor_index=1):
     print(f"grab_screenshot({path_out})")
@@ -27,19 +36,15 @@ def grab_screenshot(path_out="./logs/", path_in="", monitor_index=1):
     path_in: путь к существующему изображению для чтения.
     monitor_index: 1 = основной монитор, 0 = все мониторы вместе.
     """
-
+    img = None
     if path_in:
         img = cv2.imread(path_in)
         if img is None:
             raise FileNotFoundError(f"Не удалось прочитать изображение: {path_in}")
 
         return img
-
-    with mss.MSS(with_cursor=True) as sct:
-        shot = sct.grab(sct.monitors[monitor_index])
-
-    # BGRA -> BGR
-    img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
+    else:
+        img = my_screen_capture()
 
     # Если указана папка для сохранения
     if DEBUG:

@@ -25,16 +25,16 @@ def calc_center(box):
 def select_class(items, class_name):
     return next((item for item in items if item["class"] == class_name), None)
 
-def get_screen_params(img):
-    height, width = img.shape[:2]
-    return (width // 2, height // 2)
+# def get_screen_params(img):
+#     height, width = img.shape[:2]
+#     return (width // 2, height // 2)
 
-def click_btn_grey(boxes):
+def click_btn_grey(boxes,params):
     btn = select_class(boxes,"btm_grey")
     if btn is None:
         return
-    xy = calc_center(btn['box'])
-    pyautogui.moveTo(xy[0],xy[1],1)
+    xy = btn['center']
+    pyautogui.moveTo(params['xywh']['x']+xy[0],params['xywh']['y']+xy[1],1)
     pyautogui.click()
     time.sleep(1)
     return 1
@@ -53,26 +53,26 @@ def go_market_in(params):
     pyautogui.rightClick()
     time.sleep(1)
 
-    pyautogui.moveTo(center_xy[0]+w/2,center_xy[1],1)
+    pyautogui.moveTo(center_xy[0]+w/4,center_xy[1],1)
     pyautogui.click()
     time.sleep(1)
 
 def select_sell_section():
-    img,img_params = grab_screenshot()  # real screenshot
+    img,params = grab_screenshot()  # real screenshot
     boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
     btn = select_class(boxes, "btn_sellsection")
     xy = calc_center(btn['box'])
-    pyautogui.moveTo(xy[0], xy[1], 1)
+    pyautogui.moveTo(params['xywh']['x']+xy[0], params['xywh']['y']+xy[1], 1)
     pyautogui.click()
     time.sleep(1)
 
 def click_repair_if_any():
-    img = grab_screenshot()  # real screenshot
+    img,params = grab_screenshot()  # real screenshot
     boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
-    if click_btn_grey(boxes):
-        img = grab_screenshot()  # real screenshot
+    if click_btn_grey(boxes,params):
+        img,params = grab_screenshot()  # real screenshot
         boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
-        click_btn_grey(boxes)
+        click_btn_grey(boxes,params)
 
 def find_a_line(boxes, box, threshold=20):
     target_y = (box[1] + box[3]) / 2
@@ -85,7 +85,7 @@ def find_a_line(boxes, box, threshold=20):
     return candidates
 
 def sell_logs():
-    img = grab_screenshot()  # real screenshot
+    img,params = grab_screenshot()  # real screenshot
     boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
     # print(boxes)
     btn_logs = select_class(boxes,"btn_logs")
@@ -96,43 +96,47 @@ def sell_logs():
     if btn_sell is None:
         return
     xy = btn_sell['center']
-    pyautogui.moveTo(xy[0],xy[1],1)
+    pyautogui.moveTo(params['xywh']['x'] + xy[0],params['xywh']['y'] +xy[1],1)
     pyautogui.click()
     time.sleep(1)
 
-    img = grab_screenshot()  # real screenshot
+    img,params = grab_screenshot()  # real screenshot
     boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
     btn_sell = select_class(boxes, "btn_red")
     xy = calc_center(btn_sell['box'])
-    pyautogui.moveTo(xy[0],xy[1],1)
+    pyautogui.moveTo(params['xywh']['x'] +xy[0],params['xywh']['y'] +xy[1],1)
     pyautogui.click()
     time.sleep(1)
     return 1
 
-def test():
-    boxes = [{'class': 'btn_logs', 'confidence': 0.88, 'box': [575, 660, 660, 738]}, {'class': 'btn_red', 'confidence': 0.78, 'box': [1200, 683, 1308, 725]}, {'class': 'btn_red', 'confidence': 0.76, 'box': [1201, 592, 1310, 637]}, {'class': 'btn_red', 'confidence': 0.75, 'box': [1201, 412, 1310, 457]}, {'class': 'btn_red', 'confidence': 0.75, 'box': [1200, 502, 1309, 546]}, {'class': 'btn_sellsection', 'confidence': 0.73, 'box': [1358, 383, 1421, 454]}]
-    btn_logs = select_class(boxes,"btn_logs")
-    results = find_a_line(boxes, btn_logs['box'])
-    btn_sell = select_class(results,"btn_red")
-    print(btn_sell)
-
-def go_market_out(center_xy):
-    pyautogui.moveTo(100,center_xy[1],1)
+def go_market_out(params):
+    center_xy = params['center']
+    center_abs_x = params['center'][0]
+    center_abs_y = params['center'][1]
+    top_y = params['xywh']['y']+10
+    pyautogui.moveTo(center_abs_x-300,center_abs_y,1)
     pyautogui.rightClick()
     time.sleep(2)
-    pyautogui.moveTo(center_xy[0]-300,1,1)
+    pyautogui.moveTo(center_abs_x-400 ,top_y,1)
     pyautogui.rightClick()
     time.sleep(2)
-    pyautogui.moveTo(center_xy[0]-300,1,1)
+    pyautogui.moveTo(center_abs_x-400 ,top_y,1)
     pyautogui.rightClick()
     time.sleep(7)
     pyautogui.press('a')
     time.sleep(5)
 
+def test():
+    img, params = grab_screenshot()  # real screenshot
+    go_market_in(params)
+    select_sell_section()
+    click_repair_if_any()
+    while sell_logs():
+        pass
+    go_market_out(params)
 
 def main():
     img,params = grab_screenshot()  # real screenshot
-    # center_x, center_y = get_screen_params(img)
     go_market_in(params)
     select_sell_section()
     click_repair_if_any()
@@ -150,4 +154,4 @@ if __name__ == "__main__":
             func()
     else:
         main()
-    #test()
+        # test()
