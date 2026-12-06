@@ -49,13 +49,13 @@ def go_market_in(params):
     pyautogui.rightClick()
     time.sleep(7)
 
-    pyautogui.moveTo(center_xy[0]+ w,center_xy[1],1)
+    pyautogui.moveTo(center_xy[0]+ w/2,center_xy[1],1)
     pyautogui.rightClick()
     time.sleep(1)
 
     pyautogui.moveTo(center_xy[0]+w/4,center_xy[1],1)
     pyautogui.click()
-    time.sleep(1)
+    time.sleep(2)
 
 def select_sell_section():
     img,params = grab_screenshot()  # real screenshot
