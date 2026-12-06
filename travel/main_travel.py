@@ -239,9 +239,9 @@ def go_birchcopse():
         (121, 1), (60, 0.9), (55, 0.9),(50, 0.9),(55, 0.9),(0,0)#exit from lymhurst
         ]
     travel(road)
-    # time.sleep(6)
+    time.sleep(6)
 
-def go_farm_point():
+def go_farm_point1():
     print("go_farm_point")
     road = [
         (51, 0.884),(62, 0.958),(50, 0.943),(74, 1.465),(94, 1.233),(125, 1),(145, 1), (145, 1),(145, 1),(145, 1),
@@ -264,7 +264,7 @@ def go_farm_point2_3():
     ]
     travel(road)
 
-def go_market():
+def go_market_in():
     print("go_market_in")
     road = [(250, 0.6), (245, 1.289), (248, 1.287), (315, 0.25), (0, 0.6), (0, 0.6), #(0, 0),# (97, 1.245),
             ]
@@ -279,12 +279,19 @@ def go_market_out():
     time.sleep(4)
     road = [ (300,1), (300,1),(0, 0),]
     travel(road)
-    # time.sleep(4)
+    time.sleep(6)
 
-def test_get():
-    while True:
-        get_screen_mouse_angle_dist()
-        time.sleep(3)
+def go_farm_point():
+    go_market_out()
+    go_birchcopse()
+    go_farm_point1()
+    # go_farm_point1_2()
+    # go_farm_point2_3()
+
+# def test_get():
+#     while True:
+#         get_screen_mouse_angle_dist()
+#         time.sleep(3)
 
 ##########################
 if __name__ == "__main__":
@@ -292,10 +299,10 @@ if __name__ == "__main__":
         globals()[sys.argv[1]]()
     else:
         # test_get()
-        go_birchcopse()
+        # go_birchcopse()
         go_farm_point()
-        go_farm_point1_2()
-        go_farm_point2_3()
+        # go_farm_point1_2()
+        # go_farm_point2_3()
         # go_market()
 
 
