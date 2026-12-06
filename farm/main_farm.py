@@ -176,6 +176,10 @@ def main(count=10):
 
     print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
 
+def test():
+    screen, params = grab_screenshot()  # real screenshot
+    boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
+
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         func = globals()[sys.argv[1]]
@@ -185,6 +189,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(10)
-
+        # main(10)
+        test()
     # go_home()
