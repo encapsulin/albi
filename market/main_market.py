@@ -45,9 +45,9 @@ def go_market_in(params):
     w = params['xywh']['w']
     h = params['xywh']['h']
 
-    pyautogui.moveTo(center_xy[0]+100,center_xy[1]-300,1)
-    pyautogui.rightClick()
-    time.sleep(7)
+    # pyautogui.moveTo(center_xy[0]+100,center_xy[1]-300,1)
+    # pyautogui.rightClick()
+    # time.sleep(7)
 
     pyautogui.moveTo(center_xy[0]+ w/2,center_xy[1],1)
     pyautogui.rightClick()
