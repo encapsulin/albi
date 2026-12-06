@@ -87,7 +87,7 @@ def mouse_move_to_result_coordinates(results, index=0,params= None):
 
     x, y, x2, y2 = results[index]['box']
     target = [int((x + x2) / 2), int(y2) - 30]
-    my_mouse_move((target[0]+params['xywh'][x],target[1]+params['xywh'][y]))
+    my_mouse_move(target[0]+params['xywh']['x'],target[1]+params['xywh']['y' ])
     return target            # no click here anymore
 
 def wait_for_resource_depleted():
@@ -161,7 +161,8 @@ def  main(count=10):
             target_xy = mouse_move_to_result_coordinates(results, 1,params)
 
         if is_target_behind_menu_then_adjust_y(target_xy, results):
-            my_mouse_move_click(target_xy)
+            my_mouse_move(target_xy[0] + params['xywh']['x'], target_xy[1] + params['xywh']['y'])
+            my_mouse_click()
 
         hover_ok = mouse_cursor_is_changed_in_position()  # check before clicking
         my_mouse_click()  # single click
