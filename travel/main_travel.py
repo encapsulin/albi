@@ -266,10 +266,10 @@ def go_farm_point2_3():
 
 def go_market_in():
     print("go_market_in")
-    road = [(250, 0.6), (245, 1.289), (248, 1.287), (315, 0.25), (0, 0.6), (0, 0.6), #(0, 0),# (97, 1.245),
+    road = [(250, 0.6), (245, 1.289), (248, 1.287), (315, 0.25), (0, 0.6), (0, 0.6), (0, 0),# (97, 1.245),
             ]
     travel(road)
-    # time.sleep(7)
+    time.sleep(6)
 
 def go_market_out():
     print("go_market_out")
