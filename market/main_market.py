@@ -39,16 +39,21 @@ def click_btn_grey(boxes):
     time.sleep(1)
     return 1
 
-def go_market_in(center_xy):
+#params = {'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
+def go_market_in(params):
+    center_xy = params['center']
+    w = params['xywh']['w']
+    h = params['xywh']['h']
+
     pyautogui.moveTo(center_xy[0]+100,center_xy[1]-300,1)
     pyautogui.rightClick()
     time.sleep(7)
 
-    pyautogui.moveTo(center_xy[0]+ center_xy[0],center_xy[1],1)
+    pyautogui.moveTo(center_xy[0]+ w,center_xy[1],1)
     pyautogui.rightClick()
     time.sleep(1)
 
-    pyautogui.moveTo(center_xy[0]+ center_xy[0]/2,center_xy[1],1)
+    pyautogui.moveTo(center_xy[0]+w/2,center_xy[1],1)
     pyautogui.click()
     time.sleep(1)
 
@@ -126,15 +131,14 @@ def go_market_out(center_xy):
 
 
 def main():
-    img = grab_screenshot()  # real screenshot
-    center_x, center_y = get_screen_params(img)
-
-    go_market_in((center_x, center_y))
+    img,params = grab_screenshot()  # real screenshot
+    # center_x, center_y = get_screen_params(img)
+    go_market_in(params)
     select_sell_section()
     click_repair_if_any()
     while sell_logs():
         pass
-    go_market_out((center_x, center_y))
+    go_market_out(params)
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:

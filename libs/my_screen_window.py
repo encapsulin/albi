@@ -227,7 +227,7 @@ def main(screen=None):
     crop_img, rect = crop_game_window(screen, exclude_titlebar=True)
     if crop_img is not None:
         print("Найдено окно:", rect)
-        crop_img.save("log/screen.png")
+        # crop_img.save("log/screen.png")
         return crop_img, rect
     else:
         print("Окно не найдено")
