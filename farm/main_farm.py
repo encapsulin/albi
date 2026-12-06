@@ -149,6 +149,7 @@ def  main(count=10):
     params = None
     count = int(count)
     while count > 0:
+        print(f"count:{count}")
         count -= 1
         screen,params = grab_screenshot()  # real screenshot
         boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
@@ -193,6 +194,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(1)
+        main(10 )
         # test()
     # go_home()
