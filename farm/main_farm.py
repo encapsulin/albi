@@ -63,15 +63,18 @@ boxes = [
 ]
 
 
-def call_mount_if_count_huge(count):
-    if count % 40 == 0:
+def  call_mount_if_count_huge(count, huge=50):
+    if count != 0 and count % huge == 0:
         pyautogui.press('a')
         time.sleep(5)
         pyautogui.press('a')
 
     pyautogui.press('space')
 
-def  go_home():
+def   go_home(center):
+    print("go_home()")
+    pyautogui.moveTo(center[0],center[1],1)
+    pyautogui.rightClick()
     pyautogui.press('a')
     time.sleep(5)
     pyautogui.press('r')
@@ -143,7 +146,7 @@ def  main(count=10):
 
     target_xy = None
     target_xy_previous = None
-
+    params = None
     count = int(count)
     while count > 0:
         count -= 1
@@ -171,9 +174,9 @@ def  main(count=10):
 
         target_xy_previous = target_xy
 
-        call_mount_if_count_huge(count)
+        call_mount_if_count_huge(count,50)
 
-    go_home()
+    go_home(params['center'])
 
     print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
 
@@ -190,6 +193,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(10)
+        main(1)
         # test()
     # go_home()

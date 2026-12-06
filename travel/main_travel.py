@@ -245,27 +245,35 @@ def go_farm_point():
     print("go_farm_point")
     road = [
              (51, 0.884),(62, 0.958),(50, 0.943),(74, 1.465),(94, 1.233),(125, 1),(145, 1), (145, 1),(145, 1),(145, 1),
-        ( 135 , 1),(140, 1),(160, 1)
-        # (190,1)
+        ( 135 , 1),(140, 1),(160, 1),(225, 1)
 
         ]
     travel(road)
 
-def go_market():
-    print("go_market_in")
-    road = [(250, 0.6), (245, 1.289), (248, 1.287), (315, 0.25), (0, 0.6), #(0, 0),# (97, 1.245),
-            ]
+def go_farm_point2():
+    print("go_farm_point2")
+    road = [
+        (51, 0.884),(62, 0.958),(50, 0.943),(74, 1.465),(94, 1.233),(125, 1),(145, 1), (145, 1),(145, 1),(145, 1),
+        ( 135 , 1),(140, 1),(160, 1),(160, 1),(160, 1),(160, 1),(160, 1),(160, 1),(160, 1)
+    ]
     travel(road)
 
-def go_market_out():
-    road = [(300, 1), (300,1), (300,1),(0, 0),
-            #(97, 1.245),
+def go_market():
+    print("go_market_in")
+    road = [(250, 0.6), (245, 1.289), (248, 1.287), (315, 0.25), (0, 0.6), (0, 0.6), #(0, 0),# (97, 1.245),
             ]
     travel(road)
-    time.sleep(4)
+    # time.sleep(7)
+
+def go_market_out():
     print("go_market_out")
+    road = [(300, 1)]
+    travel(road)
     pyautogui.press('a')
     time.sleep(4)
+    road = [ (300,1), (300,1),(0, 0),]
+    travel(road)
+    # time.sleep(4)
 
 def test_get():
     while True:
@@ -280,6 +288,7 @@ if __name__ == "__main__":
         # test_get()
         # go_birchcopse()
         # go_farm_point()
-        go_market()
+        go_farm_point2()
+        # go_market()
 
 
