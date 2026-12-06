@@ -38,6 +38,65 @@ def _find_edge_1d(
     return idx
 
 
+
+# def prepare_source(image_source):
+#     if isinstance(image_source, Image.Image):
+#         img = _to_rgb_pil(image_source, array_is_bgr=False)
+#         w_img, h_img = img.size
+#         # Для cv2.imwrite нужен BGR numpy-массив
+#         bgr = cv2.cvtColor(np.asarray(img), cv2.COLOR_RGB2BGR)
+#         cv2.imwrite("log/screen-ok.png", bgr)
+#         return img, w_img, h_img
+#
+#     if isinstance(image_source, np.ndarray):
+#         # Если массив пришёл из OpenCV / my_screen_capture() (BGR/BGRA)
+#         arr = image_source
+#         if arr.ndim == 3 and arr.shape[2] == 4:
+#             cv2.imwrite("log/screen-ok.png", arr)
+#             img = _to_rgb_pil(arr, array_is_bgr=True)
+#         elif arr.ndim == 3 and arr.shape[2] == 3:
+#             cv2.imwrite("log/screen-ok.png", arr)
+#             img = _to_rgb_pil(arr, array_is_bgr=True)
+#         else:
+#             img = _to_rgb_pil(arr, array_is_bgr=False)
+#             cv2.imwrite("log/screen-ok.png", cv2.cvtColor(np.asarray(img), cv2.COLOR_RGB2BGR))
+#
+#         w_img, h_img = img.size
+#         return img, w_img, h_img
+
+def prepare_source(image_source, save_debug: bool = False):
+    array_is_bgr = isinstance(image_source, np.ndarray)
+    img = _to_rgb_pil(image_source, array_is_bgr=array_is_bgr)
+    w_img, h_img = img.size
+
+    if save_debug:
+        bgr = cv2.cvtColor(np.asarray(img), cv2.COLOR_RGB2BGR)
+        cv2.imwrite("log/screen-ok.png", bgr)
+
+    return img, w_img, h_img
+
+import cv2
+import mss
+import numpy as np
+from PIL import Image
+
+def my_screen_capture():
+    with mss.MSS(with_cursor=True) as sct:
+        shot = sct.grab(sct.monitors[1])
+
+    # BGRA -> BGR
+    img = cv2.cvtColor(np.array(shot), cv2.COLOR_BGRA2BGR)
+    cv2.imwrite("log/screen1.png", img)
+    return img
+
+    # """Находит игровое окно по заголовку (OCR) при любом разрешении,
+    #
+    # уточняет его границы через NumPy и возвращает кортеж:
+    # (cropped_pil_image, window_rect_dict) или (None, None), если окно не найдено.
+    #
+    # image_source: путь к файлу (str / Path) или объект PIL.Image.Image.
+    # exclude_titlebar: если True, обрезает верхнюю полосу заголовка окна.
+    # """
 def crop_game_window(
     image_source,
     target_text: str = "Albion *Online *Client",
@@ -46,27 +105,11 @@ def crop_game_window(
     exclude_titlebar: bool = False,
     fallback_aspect: float = 0.75,
 ):
-    """Находит игровое окно по заголовку (OCR) при любом разрешении,
-
-    уточняет его границы через NumPy и возвращает кортеж:
-    (cropped_pil_image, window_rect_dict) или (None, None), если окно не найдено.
-
-    image_source: путь к файлу (str / Path) или объект PIL.Image.Image.
-    exclude_titlebar: если True, обрезает верхнюю полосу заголовка окна.
-    """
-    #image_source: ndarray
-    if isinstance(image_source, Image.Image):
-        img = image_source.convert("RGB")
-    elif isinstance(image_source, np.ndarray):
-        img = Image.fromarray(image_source).convert("RGB")
-    else:
-        img = Image.open(image_source).convert("RGB")
-
-    w_img, h_img = img.size
+    img, w_img, h_img = prepare_source(image_source, save_debug=False)
 
     # 1. Ищем заголовок в верхних 25% экрана
-    top_scan_h = max(80, int(h_img * 0.25))
-    top_crop = np.array(img.crop((0, 0, w_img, top_scan_h)))
+    top_scan_h = min(h_img, max(80, int(h_img * 0.25)))
+    top_crop = np.asarray(img.crop((0, 0, w_img, top_scan_h)))
 
     ocr = _get_ocr()
     ocr_result, _ = ocr(top_crop)
@@ -167,36 +210,50 @@ import ast
 import json
 from pathlib import Path
 
-
-def save(rect_data, out_path="/tmp/screen.json"):
-    if isinstance(rect_data, str):
-        # Поддерживаем и JSON-строку, и строку с одинарными кавычками вида "{'x': 610, ...}"
-        try:
-            rect_data = json.loads(rect_data)
-        except json.JSONDecodeError:
-            rect_data = ast.literal_eval(rect_data)
-
-    target = Path(out_path)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(
-        json.dumps(rect_data, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    return str(target)
-
 def main(screen=None):
     crop_img, rect = crop_game_window(screen, exclude_titlebar=True)
     if crop_img is not None:
         print("Найдено окно:", rect)
-        #crop_img.save("/tmp/screen.png")
+        crop_img.save("log/screen.png")
         return crop_img, rect
     else:
         print("Окно не найдено")
     return None
 
-import libs.my_screen_capture
-screen = "/home/user/Pictures/Screenshots/Screenshot from 2026-11-29 01-16-47.png"
-screen = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/libs/log/200513.329803.screen.jpg"
+
+
+
+def _to_rgb_pil(image_source, array_is_bgr: bool = False) -> Image.Image:
+    if isinstance(image_source, Image.Image):
+        im = image_source.copy()
+        im.info.pop("icc_profile", None)
+        return im.convert("RGB")
+
+    if isinstance(image_source, np.ndarray):
+        arr = image_source
+        if arr.ndim == 3 and arr.shape[2] >= 3 and array_is_bgr:
+            # Меняем B и R местами (BGR -> RGB или BGRA -> RGBA)
+            arr = arr.copy()
+            arr[..., :3] = arr[..., 2::-1]
+        if arr.ndim == 3 and arr.shape[2] == 4:
+            return Image.fromarray(arr, mode="RGBA").convert("RGB")
+        return Image.fromarray(arr).convert("RGB")
+
+    with Image.open(image_source) as im:
+        im.info.pop("icc_profile", None)
+        return im.convert("RGB")
+
+
+def test(image_source):
+    img = _to_rgb_pil(image_source, array_is_bgr=True)
+    img.save("log/screen2.png")
+    return img
+
+# import libs.my_screen_capture
+# screen = "/home/user/Pictures/Screenshots/Screenshot from 2026-11-29 01-16-47.png"
+# screen = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/libs/log/200513.329803.screen.jpg"
+screen ="/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/market/log/20261206/15/150707.847864.screen.jpg"
 if __name__ == "__main__":
     # screen = my_screen_capture()
     main(screen)
+    # test(screen)

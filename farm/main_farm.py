@@ -73,7 +73,7 @@ def call_mount_if_count_huge(count):
 
 def  go_home():
     pyautogui.press('a')
-    time.sleep( 5)
+    time.sleep(5)
     pyautogui.press('r')
     time.sleep(15)
 
@@ -81,13 +81,13 @@ def cursor_is_target():
     pass
 
 
-def mouse_move_to_result_coordinates(results, index=0):
+def mouse_move_to_result_coordinates(results, index=0,params= None):
     if index >= len(results) :
         return
 
     x, y, x2, y2 = results[index]['box']
     target = [int((x + x2) / 2), int(y2) - 30]
-    my_mouse_move(*target)
+    my_mouse_move(target[0]+params['xywh']['x'],target[1]+params['xywh']['y' ])
     return target            # no click here anymore
 
 def wait_for_resource_depleted():
@@ -138,7 +138,7 @@ def is_target_behind_menu_then_adjust_y(target_xy, results):
     return False
 
 
-def main(count=10):
+def  main(count=10):
     time_start = time.time()
 
     target_xy = None
@@ -147,21 +147,22 @@ def main(count=10):
     count = int(count)
     while count > 0:
         count -= 1
-        screen_file = grab_screenshot()  # real screenshot
-        boxes = main_yolo(img=screen_file, model=YOLO_MODEL, imgsz=960)
+        screen,params = grab_screenshot()  # real screenshot
+        boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
         results = farm_sort_pine_nut_birch(boxes)
         pyautogui.press('space')
-        if not results or len(results) == 1:  # nothing found: wait and retry
+        if not results or len(results) == 1:
             continue
 
-        target_xy = mouse_move_to_result_coordinates(results, 0)
+        target_xy = mouse_move_to_result_coordinates(results, 0,params)
 
         if (target_xy_previous and len(results) > 1
                 and stuck_or_blocked(target_xy, target_xy_previous)):
-            target_xy = mouse_move_to_result_coordinates(results, 1)
+            target_xy = mouse_move_to_result_coordinates(results, 1,params)
 
         if is_target_behind_menu_then_adjust_y(target_xy, results):
-            my_mouse_move_click(target_xy)
+            my_mouse_move(target_xy[0] + params['xywh']['x'], target_xy[1] + params['xywh']['y'])
+            my_mouse_click()
 
         hover_ok = mouse_cursor_is_changed_in_position()  # check before clicking
         my_mouse_click()  # single click
@@ -176,6 +177,10 @@ def main(count=10):
 
     print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
 
+def test():
+    screen, params = grab_screenshot()  # real screenshot
+    boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
+
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         func = globals()[sys.argv[1]]
@@ -186,5 +191,5 @@ if __name__ == "__main__":
             func()
     else:
         main(10)
-
+        # test()
     # go_home()
