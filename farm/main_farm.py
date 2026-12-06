@@ -73,7 +73,7 @@ def call_mount_if_count_huge(count):
 
 def  go_home():
     pyautogui.press('a')
-    time.sleep( 5)
+    time.sleep(5)
     pyautogui.press('r')
     time.sleep(15)
 
