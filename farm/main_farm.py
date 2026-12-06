@@ -147,8 +147,8 @@ def main(count=10):
     count = int(count)
     while count > 0:
         count -= 1
-        screen_file = grab_screenshot()  # real screenshot
-        boxes = main_yolo(img=screen_file, model=YOLO_MODEL, imgsz=960)
+        screen,params = grab_screenshot()  # real screenshot
+        boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
         results = farm_sort_pine_nut_birch(boxes)
         pyautogui.press('space')
         if not results or len(results) == 1:  # nothing found: wait and retry
