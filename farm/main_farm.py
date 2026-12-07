@@ -123,13 +123,9 @@ YOLO_MODEL = "/opt/albi/best.pt"
 
 def mouse_cursor_is_changed_in_position():
     x, y = my_mouse_xy()
-    time = datetime.now().strftime("%H%M%S")
-    fn=f"./log/mouse/{time}.png"
-    print(fn)
-    img = my_screen_grab_part(max(0, x - 50), max(0, y - 50), 100, 100, fn)
+    img = my_screen_grab_part(max(0, x - 50), max(0, y - 50), 100, 100)
     boxes = main_yolo(img=img, model=YOLO_MODEL)
     return boxes is not None and len(boxes) > 0
-
 
 def is_target_behind_menu_then_adjust_y(target_xy, results):
     if target_xy is None:
@@ -148,18 +144,25 @@ def is_target_behind_menu_then_adjust_y(target_xy, results):
 
     return False
 
+from libs.my_screen_capture import my_screen_capture
 
-def  main(count=10):
+def main(count=10):
     time_start = time.time()
 
     target_xy = None
     target_xy_previous = None
     params = None
     count = int(count)
+
+    img, xywh = cut_window(my_screen_capture())
+    params = {}
+    params['xywh'] = xywh #{'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
+    params['center'] = calc_center_xywh(xywh)
+
     while count > 0:
         print(f"count:{count}")
         count -= 1
-        screen,params = grab_screenshot()  # real screenshot
+        screen,params = grab_screenshot(params=params)  # real screenshot
         boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
         results = farm_sort_pine_nut_birch(boxes)
         pyautogui.press('space')
