@@ -244,8 +244,8 @@ def go_birchcopse():
 def go_farm_point1():
     print("go_farm_point1")
     road = [
-        (51, 0.884),(62, 0.958),(50, 0.943),
-        (75, 0.5),
+        (51, 0.9),(62, 0.9),(55, 0.9),(55, 0.9),
+        (75, 0.75),
         (120, 1),(125, 1), (125, 1),(125, 1),(125, 1),(125 , 1),(125, 1)
         ]
     travel(road)
@@ -275,13 +275,13 @@ def go_market_in():
 
 def go_market_out():
     print("go_market_out")
-    road = [(300, 1)]
+    # road = [(300, 1)]
+    # travel(road)
+    # pyautogui.press('a')
+    # time.sleep(4)
+    road = [ (300, 1),(300,1), (300,1),(0, 0),]
     travel(road)
-    pyautogui.press('a')
-    time.sleep(4)
-    road = [ (300,1), (300,1),(0, 0),]
-    travel(road)
-    time.sleep(6)
+    time.sleep(3)
 
 def go_farm_point():
     go_market_out()
@@ -299,7 +299,7 @@ if __name__ == "__main__":
         # go_market_out()
         # go_birchcopse()
         go_farm_point1()
-        go_farm_point1_2()
+        # go_farm_point1_2()
         # go_farm_point2_3()
         # go_market_in()
 
