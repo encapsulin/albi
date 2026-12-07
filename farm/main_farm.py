@@ -139,7 +139,7 @@ def is_target_behind_menu_then_adjust_y(target_xy, results):
         x1, menu_y1, x2, menu_y2 = detection["box"]
 
         if x1 <= target_x <= x2 and menu_y1 <= target_y <= menu_y2:
-            target_xy[1] = menu_y1 -  20
+            target_xy[1] = menu_y1 -  50
             return True
 
     return False
