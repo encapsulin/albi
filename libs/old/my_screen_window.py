@@ -210,16 +210,19 @@ def crop_game_window(
 import ast
 import json
 from pathlib import Path
+from libs.my_img import my_img_crop
 
 def main(screen=None):
-    crop_img, rect = crop_game_window(screen, exclude_titlebar=True)
-    if crop_img is not None:
-        print("Window:", rect)
-        crop_img.save("log/screen.png")
-        return crop_img, rect
-    else:
-        print("Окно не найдено")
-    return None
+    # crop_img, rect = crop_game_window(screen, exclude_titlebar=True)
+    crop_img, rect = my_img_crop(screen)
+    img_save(crop_img,"crop.jpg")
+    # if crop_img is not None:
+    #     print("Window:", rect)
+    #     crop_img.save("log/screen.png")
+    #     return crop_img, rect
+    # else:
+    #     print("Окно не найдено")
+    # return None
 
 
 

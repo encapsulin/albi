@@ -241,7 +241,7 @@ def go_birchcopse():
         (125, 1), (60, 0.9), (55, 0.9),(50, 0.9),(55, 0.9),(0,0)#exit from lymhurst
         ]
     travel(road)
-    #time.sleep(6)
+    time.sleep(6)
 
 def go_farm_point1():
     print("go_farm_point1")
@@ -281,7 +281,8 @@ def go_home(center):
 def go_market_in():
     print("go_market_in")
     go_home((1200,400))
-    road = [(250, 0.6), (245, 1.289), (248, 1.287), (315, 0.25), (0, 0.6), (0, 0.6), (0, 0),# (97, 1.245),
+    time.sleep(6)
+    road = [(250, 0.6), (245, 1.289), (248, 1.287), (315, 0.25), (5, 0.6), (5, 0.6), (0, 0),# (97, 1.245),
             ]
     travel(road)
     time.sleep(6)
@@ -311,9 +312,9 @@ if __name__ == "__main__":
         # go_farm_point()
         # go_market_out()
         # go_birchcopse()
-        go_farm_point1()
-        go_farm_point1_2()
-        # go_ farm_point2_3()
-        # go_market_in()
+        # go_farm_point1()
+        # go_farm_point1_2()
+        # go_ farm_p oint2_3()
+        go_market_in()
 
 
