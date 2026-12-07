@@ -280,8 +280,8 @@ def go_home(center):
 
 def go_market():
     print("go_market_in")
-    # go_home((1200,400))
-    # time.sleep(6)
+    go_home((1200,400))
+    time.sleep(6)
     road = [(250, 0.6), (245, 1), (248, 1 ), (315, 0.25), (355, 0.6), (355, 0.6), (0, 0)]
     travel(road)
     time.sleep(6)
@@ -300,7 +300,7 @@ def go_farm_point():
     # go_market_out()
     go_birchcopse()
     go_farm_point1()
-    # go_farm_point1_2()
+    go_farm_point1_2()
     # go_farm_point2_3()
 
 ##########################
