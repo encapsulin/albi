@@ -312,10 +312,10 @@ if __name__ == "__main__":
         # go_farm_point()
         # go_market_out()
         # go_birchcopse()
-        go_home((1200,400))
-        go_farm_point1()
+        # go_home((1200,400))
+        # go_farm_point1()
         # go_farm_point1_2()
         # go_farm_point2_3()
-        # go_market_in()
+        go_market_in()
 
 
