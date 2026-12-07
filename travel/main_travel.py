@@ -265,7 +265,7 @@ def go_farm_point1_2():
 def go_farm_point2_3():
     print("go_farm_point3")
     road = [
-        (90, 0.9),(90, 0.9),(90, 0.9),(90, 0.9),(90, 0.9),
+        (95, 0.9),(95, 0.9),(95, 0.9),(80, 0.9),(80, 0.9),
     ]
     travel(road)
 
@@ -290,25 +290,19 @@ def go_farm_point():
     go_market_out()
     go_birchcopse()
     go_farm_point1()
-    # go_farm_point1_2()
-    # go_farm_point2_3()
-
-# def test_get():
-#     while True:
-#         get_screen_mouse_angle_dist()
-#         time.sleep(3)
+    go_farm_point1_2()
+    go_farm_point2_3()
 
 ##########################
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         globals()[sys.argv[1]]()
     else:
-        # test_get()
         # go_birchcopse()
         # go_farm_point()
-        go_farm_point1()
+        # go_farm_point1()
         # go_farm_point1_2()
         # go_farm_point2_3()
-        # go_market()
+        go_market_in()
 
 
