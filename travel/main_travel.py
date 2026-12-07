@@ -296,7 +296,7 @@ def go_market_out():
     #time.sleep(3)
 
 def go_farm_point():
-    go_market_out()
+    # go_market_out()
     go_birchcopse()
     go_farm_point1()
     go_farm_point1_2()

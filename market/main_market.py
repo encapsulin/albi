@@ -139,7 +139,7 @@ def main():
     click_repair_if_any()
     while sell_logs():
         pass
-    # go_market_out(params)
+    go_market_out(params)
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
