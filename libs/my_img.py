@@ -55,3 +55,26 @@ def img_save(img, fn):
 
     print(filepath)
     return filepath
+
+import json
+from pathlib import Path
+
+def my_img_crop(img):
+    window_file = Path("window.json")
+    if not window_file.exists():
+        window_file = Path("../window.json")
+
+    with window_file.open("r") as f:
+        rect = json.load(f)
+
+    x = int(rect["x"])
+    y = int(rect["y"])
+    w = int(rect["w"])
+    h = int(rect["h"])
+
+    if isinstance(img, np.ndarray): #numpy.ndarray (OpenCV)
+        cropped = img[y:y+h, x:x+w].copy()
+    else:#PIL.Image.Image (Pillow)
+        cropped = img.crop((x, y, x+w, y+h))
+
+    return cropped, rect

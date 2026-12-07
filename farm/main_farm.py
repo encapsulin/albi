@@ -63,7 +63,7 @@ boxes = [
 ]
 
 
-def  call_mount_if_count_huge(count, huge=50):
+def call_mount_if_count_huge(count, huge=50):
     if count != 0 and count % huge == 0:
         pyautogui.press('a')
         time.sleep(5)
@@ -144,7 +144,6 @@ def is_target_behind_menu_then_adjust_y(target_xy, results):
 
     return False
 
-from libs.my_screen_capture import my_screen_capture
 from libs.my_screen import find_B
 def unstuck(target_xy,params):
     x,y = find_B(params,target_xy)
@@ -163,7 +162,7 @@ def main(count=10):
     params = None
     count = int(count)
 
-    img, xywh = cut_window(my_screen_capture())
+    img, xywh = grab_screenshot()
     params = {}
     params['xywh'] = xywh #{'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
     params['center'] = calc_center_xywh(xywh)
@@ -171,7 +170,7 @@ def main(count=10):
     while count > 0:
         print(f"count:{count}")
         count -= 1
-        screen,params = grab_screenshot(params=params)  # real screenshot
+        screen,params = grab_screenshot()  # real screenshot
         boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
         results = farm_sort_pine_nut_birch(boxes)
         pyautogui.press('space')

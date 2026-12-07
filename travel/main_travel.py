@@ -226,7 +226,7 @@ def set_screen_mouse_angle_dist(angle_dist, params_screen):
     return mouse_x, mouse_y
 
 
-def travel(road):
+def  travel(road):
     pyautogui.press('space')
     img,params = grab_screenshot()
     for angle,distance in road:
@@ -238,16 +238,16 @@ def travel(road):
 def go_birchcopse():
     print("go_birchcopse")
     road = [
-        (125, 1), (60, 0.9), (55, 0.9),(50, 0.9),(55, 0.9),(0,0)#exit from lymhurst
+        (125, 1), (60, 0.9), (45, 0.9),(50 , 0.9),(45 , 0.9),(0,0)#exit from lymhurst
         ]
     travel(road)
-    #time.sleep(6)
+    time.sleep(6)
 
 def go_farm_point1():
     print("go_farm_point1")
     road = [
-        (51, 0.9),(62, 0.9),(55, 0.9),(55, 0.9),
-        (75, 0.75),
+        (51, 0.8),(62, 0.8),(55, 0.8),(60, 0.8 ),
+        (80, 0.75),
         (135, 1),(135, 1), (135, 1),(135, 1),(135, 1),(135 , 1),(135, 1)
         ]
     travel(road)
@@ -276,12 +276,13 @@ def go_home(center):
     pyautogui.press('a')
     time.sleep(5)
     pyautogui.press('r')
-    time.sleep(15)
+    time.sleep(20)
 
 def go_market_in():
     print("go_market_in")
     go_home((1200,400))
-    road = [(250, 0.6), (245, 1.289), (248, 1.287), (315, 0.25), (0, 0.6), (0, 0.6), (0, 0),# (97, 1.245),
+    time.sleep(6)
+    road = [(250, 0.6), (245, 1.289), (248, 1.287), (315, 0.25), (5, 0.6), (5, 0.6), (0, 0),# (97, 1.245),
             ]
     travel(road)
     time.sleep(6)
@@ -311,9 +312,10 @@ if __name__ == "__main__":
         # go_farm_point()
         # go_market_out()
         # go_birchcopse()
+        go_home((1200,400))
         go_farm_point1()
-        go_farm_point1_2()
-        # go_ farm_point2_3()
+        # go_farm_point1_2()
+        # go_farm_point2_3()
         # go_market_in()
 
 
