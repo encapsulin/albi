@@ -258,7 +258,8 @@ def go_farm_point1_2():
     print("go_farm_point2")
     road = [
         (160, 0.9),(160, 0.9),(160, 0.9),(160, 0.9),(160, 0.9),(135, 0.9),(160, 0.9),
-        (160, 0.9),(160, 0.9),(160, 0.9),(160, 0.9),(160, 0.9),(135, 0.9),(90, 0.9)
+        (160, 0.9),(160, 0.9),(160, 0.9),(160, 0.9),(160, 0.9),
+        (135, 0.9),(90, 0.9)
     ]
     travel(road)
 
@@ -290,8 +291,8 @@ def go_farm_point():
     go_market_out()
     go_birchcopse()
     go_farm_point1()
-    go_farm_point1_2()
-    go_farm_point2_3()
+    # go_farm_point1_2()
+    # go_farm_point2_3()
 
 ##########################
 if __name__ == "__main__":
@@ -300,9 +301,9 @@ if __name__ == "__main__":
     else:
         # go_birchcopse()
         # go_farm_point()
-        # go_farm_point1()
-        # go_farm_point1_2()
+        go_farm_point1()
+        go_farm_point1_2()
         # go_farm_point2_3()
-        go_market_in()
+        # go_market_in()
 
 
