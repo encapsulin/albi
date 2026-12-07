@@ -71,14 +71,14 @@ def  call_mount_if_count_huge(count, huge=50):
 
     pyautogui.press('space')
 
-def   go_home(center):
-    print("go_home()")
-    pyautogui.moveTo(center[0],center[1],1)
-    pyautogui.rightClick()
-    pyautogui.press('a')
-    time.sleep(5)
-    pyautogui.press('r')
-    time.sleep(15)
+# def go_home(center):
+#     print("go_home()")
+#     pyautogui.moveTo(center[0],center[1],1)
+#     pyautogui.rightClick()
+#     pyautogui.press('a')
+#     time.sleep(5)
+#     pyautogui.press('r')
+#     time.sleep(15)
 
 def cursor_is_target():
     pass
@@ -112,7 +112,7 @@ def wait_for_resource_depleted():
     print()
 
 def stuck_or_blocked(target_xy, target_xy_previous):
-    if target_xy is None:
+    if target_xy is None or target_xy_previous is None:
         return
 
     x, y = target_xy
@@ -145,6 +145,15 @@ def is_target_behind_menu_then_adjust_y(target_xy, results):
     return False
 
 from libs.my_screen_capture import my_screen_capture
+from libs.my_screen import find_B
+def unstuck(target_xy,params):
+    x,y = find_B(params,target_xy)
+    pyautogui.moveTo(x,y)
+    pyautogui.rightClick()
+    x,y = find_B2(params,target_xy)
+    pyautogui.moveTo(x,y)
+    pyautogui.rightClick()
+    pass
 
 def main(count=10):
     time_start = time.time()
@@ -169,10 +178,11 @@ def main(count=10):
         if not results or len(results) == 1:
             continue
 
-        target_xy =  mouse_move_to_result_coordinates(results, 0,params)
+        target_xy = mouse_move_to_result_coordinates(results, 0,params)
 
-        if (target_xy_previous and len(results) > 1
+        if (len(results) > 1
                 and stuck_or_blocked(target_xy, target_xy_previous)):
+            unstuck(target_xy,params)
             target_xy = mouse_move_to_result_coordinates(results, 1,params)
 
         if is_target_behind_menu_then_adjust_y(target_xy, results):
@@ -188,7 +198,7 @@ def main(count=10):
 
         call_mount_if_count_huge(count,50)
 
-    go_home(params['center'])
+    # go_home(params['center'])
 
     print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
 

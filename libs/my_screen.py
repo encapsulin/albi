@@ -133,5 +133,49 @@ def test_screen():
         print(r)
         time.sleep(2)
 
+import math
+def find_B(params, x2y2):
+    x, y = params['center']
+    x2, y2 = x2y2
+
+    dx = x2 - x
+    dy = y2 - y
+
+    length = math.sqrt(dx**2 + dy**2)
+
+    if length == 0:
+        raise ValueError("Точки C и T совпадают")
+
+    bx = x - 100 * dx / length
+    by = y - 100 * dy / length
+
+    return bx, by
+
+# {'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
+def find_B2(params, txty):
+    bx,by = params['center']
+    tx,ty = txty
+    tx = tx + params['xywh']['x']
+    ty = ty + params['xywh']['y']
+
+    dx = tx - bx
+    dy = ty - by
+
+    length = math.hypot(dx, dy)
+
+    if length == 0:
+        raise ValueError("Точки B и T совпадают")
+
+    # Перпендикулярный вектор
+    px = -dy / length
+    py = dx / length
+
+    # Смещение на 100 пикселей
+    b2x = bx + px * 100
+    b2y = by + py * 100
+
+    return b2x, b2y
+
 if __name__ == "__main__":
-    test_screen()
+    # test_screen()
+    pass
