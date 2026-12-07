@@ -88,6 +88,9 @@ def mouse_move_to_result_coordinates(results, index=0,params= None):
     if index >= len(results) :
         return
 
+    if results[index]['class'] == "menu":
+        return
+
     x, y, x2, y2 = results[index]['box']
     target = [int((x + x2) / 2), int(y2) - 30]
     my_mouse_move(target[0]+params['xywh']['x'],target[1]+params['xywh']['y' ])
@@ -109,6 +112,9 @@ def wait_for_resource_depleted():
     print()
 
 def stuck_or_blocked(target_xy, target_xy_previous):
+    if target_xy is None:
+        return
+
     x, y = target_xy
     x_old, y_old = target_xy_previous
     return abs(x - x_old) < 10 and abs(y - y_old) < 10
@@ -117,15 +123,13 @@ YOLO_MODEL = "/opt/albi/best.pt"
 
 def mouse_cursor_is_changed_in_position():
     x, y = my_mouse_xy()
-    time = datetime.now().strftime("%H%M%S")
-    fn=f"./log/mouse/{time}.png"
-    print(fn)
-    img = my_screen_grab_part(max(0, x - 50), max(0, y - 50), 100, 100, fn)
+    img = my_screen_grab_part(max(0, x - 50), max(0, y - 50), 100, 100)
     boxes = main_yolo(img=img, model=YOLO_MODEL)
     return boxes is not None and len(boxes) > 0
 
-
 def is_target_behind_menu_then_adjust_y(target_xy, results):
+    if target_xy is None:
+        return
     target_x, target_y = target_xy
 
     for detection in results:
@@ -140,25 +144,32 @@ def is_target_behind_menu_then_adjust_y(target_xy, results):
 
     return False
 
+from libs.my_screen_capture import my_screen_capture
 
-def  main(count=10):
+def main(count=10):
     time_start = time.time()
 
     target_xy = None
     target_xy_previous = None
     params = None
     count = int(count)
+
+    img, xywh = cut_window(my_screen_capture())
+    params = {}
+    params['xywh'] = xywh #{'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
+    params['center'] = calc_center_xywh(xywh)
+
     while count > 0:
         print(f"count:{count}")
         count -= 1
-        screen,params = grab_screenshot()  # real screenshot
+        screen,params = grab_screenshot(params=params)  # real screenshot
         boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
         results = farm_sort_pine_nut_birch(boxes)
         pyautogui.press('space')
         if not results or len(results) == 1:
             continue
 
-        target_xy = mouse_move_to_result_coordinates(results, 0,params)
+        target_xy =  mouse_move_to_result_coordinates(results, 0,params)
 
         if (target_xy_previous and len(results) > 1
                 and stuck_or_blocked(target_xy, target_xy_previous)):

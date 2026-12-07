@@ -105,6 +105,7 @@ def crop_game_window(
     exclude_titlebar: bool = False,
     fallback_aspect: float = 0.75,
 ):
+    print("crop_game_window()", flush=True)
     img, w_img, h_img = prepare_source(image_source, save_debug=False)
 
     # 1. Ищем заголовок в верхних 25% экрана
@@ -213,7 +214,7 @@ from pathlib import Path
 def main(screen=None):
     crop_img, rect = crop_game_window(screen, exclude_titlebar=True)
     if crop_img is not None:
-        print("Найдено окно:", rect)
+        print("Window:", rect)
         crop_img.save("log/screen.png")
         return crop_img, rect
     else:
