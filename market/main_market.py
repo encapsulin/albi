@@ -42,7 +42,7 @@ def click_btn_grey(boxes,params):
 #params = {'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
 def go_market_in(params):
     center_xy = params['center']
-    w = params['xywh']['w']
+    w = params['xywh']['w']-10
     h = params['xywh']['h']
 
     pyautogui.moveTo(center_xy[0]+ w/2,center_xy[1],1)
@@ -109,7 +109,7 @@ def go_market_out(params):
     center_xy = params['center']
     center_abs_x = params['center'][0]
     center_abs_y = params['center'][1]
-    top_y = params['xywh']['y']+10
+    top_y = params['xywh']['y']+100
     w = params['xywh']['w']
 
     pyautogui.moveTo(center_abs_x - w / 4 - 50, center_abs_y, 1)
@@ -119,7 +119,7 @@ def go_market_out(params):
     count = 0
     while count <=4:
         count = count + 1
-        pyautogui.moveTo(center_abs_x-w/4-50,top_y,1)
+        pyautogui.moveTo(center_abs_x-w/4,top_y,1)
         pyautogui.rightClick()
         time.sleep(1)
 
@@ -154,5 +154,5 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        # main()
-        test()
+        main()
+        # test()
