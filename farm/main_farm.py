@@ -88,6 +88,9 @@ def mouse_move_to_result_coordinates(results, index=0,params= None):
     if index >= len(results) :
         return
 
+    if results[index]['class'] == "menu":
+        return
+
     x, y, x2, y2 = results[index]['box']
     target = [int((x + x2) / 2), int(y2) - 30]
     my_mouse_move(target[0]+params['xywh']['x'],target[1]+params['xywh']['y' ])
@@ -109,6 +112,9 @@ def wait_for_resource_depleted():
     print()
 
 def stuck_or_blocked(target_xy, target_xy_previous):
+    if target_xy is None:
+        return
+
     x, y = target_xy
     x_old, y_old = target_xy_previous
     return abs(x - x_old) < 10 and abs(y - y_old) < 10
@@ -126,6 +132,8 @@ def mouse_cursor_is_changed_in_position():
 
 
 def is_target_behind_menu_then_adjust_y(target_xy, results):
+    if target_xy is None:
+        return
     target_x, target_y = target_xy
 
     for detection in results:
@@ -158,7 +166,7 @@ def  main(count=10):
         if not results or len(results) == 1:
             continue
 
-        target_xy = mouse_move_to_result_coordinates(results, 0,params)
+        target_xy =  mouse_move_to_result_coordinates(results, 0,params)
 
         if (target_xy_previous and len(results) > 1
                 and stuck_or_blocked(target_xy, target_xy_previous)):
