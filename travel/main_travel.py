@@ -258,7 +258,7 @@ def go_farm_point1_2():
     #     (165, 0.8),(165, 0.8),(165, 0.8),(165, 0.8),(165, 0.8),(140, 0.8),(140, 0.8),(150, 0.5)
     # ]
     road = [
-        (180,0.7),(180,0.7),(225,0.8)
+        (180,0.7),(180,0.7),(225,0.8),(225,0.8),(225,0.8)
     ]
     travel(road)
 
@@ -296,7 +296,7 @@ def go_market_out():
     travel(road)
     #time.sleep(3)
 
-def go_farm_point():
+def  go_farm_point():
     # go_market_out()
     go_birchcopse()
     go_farm_point1()
@@ -308,7 +308,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         globals()[sys.argv[1]]()
     else:
-        # go_farm_point()
+        go_farm_point()
         # go_market_out()
         # go_birchcopse()
         # go_home((1200,400))
@@ -317,6 +317,6 @@ if __name__ == "__main__":
         # go_farm_point2_3()
         # go_birchcopse()
         # time.sleep(10 )
-        go_market()
+        # go_market()
 
 
