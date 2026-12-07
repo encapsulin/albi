@@ -162,10 +162,10 @@ def main(count=10):
     params = None
     count = int(count)
 
-    img, xywh = grab_screenshot()
-    params = {}
-    params['xywh'] = xywh #{'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
-    params['center'] = calc_center_xywh(xywh)
+    img, params = grab_screenshot()
+    # params = {}
+    # params['xywh'] = xywh #{'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
+    params['center'] = calc_center_xywh(params['xywh'] )
 
     while count > 0:
         print(f"count:{count}")
