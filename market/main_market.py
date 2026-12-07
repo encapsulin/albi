@@ -111,17 +111,13 @@ def go_market_out(params):
     center_abs_y = params['center'][1]
     top_y = params['xywh']['y']+10
     w = params['xywh']['w']
-    pyautogui.moveTo(center_abs_x-w/4,center_abs_y,1)
-    pyautogui.rightClick()
-    time.sleep(1)
-    pyautogui.moveTo(center_abs_x-w/4 ,top_y,1)
-    pyautogui.rightClick()
-    time.sleep(1)
-    pyautogui.moveTo(center_abs_x-w/4 ,top_y,1)
-    pyautogui.rightClick()
-    time.sleep(1)
-    pyautogui.moveTo(center_abs_x-w/4 ,top_y,1)
-    pyautogui.rightClick()
+    count = 0
+    while count <=4:
+        count = count + 1
+        pyautogui.moveTo(center_abs_x-w/4-50,center_abs_y,1)
+        pyautogui.rightClick()
+        time.sleep(1)
+
 #     time.sleep(7)
 #     pyautogui.press('a')
 #     time.sleep(5)
