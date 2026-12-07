@@ -117,9 +117,9 @@ def go_market_out(params):
     time.sleep(1)
 
     count = 0
-    while count <=4:
+    while count <=3:
         count = count + 1
-        pyautogui.moveTo(center_abs_x-w/4,top_y,1)
+        pyautogui.moveTo(center_abs_x-w/4+50,top_y,1)
         pyautogui.rightClick()
         time.sleep(1)
 
