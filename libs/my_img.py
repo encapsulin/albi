@@ -27,6 +27,10 @@ def img_crop(img,params:None):
     return img[y1:y2, x1:x2]
 
 import os
+import cv2
+import numpy as np
+from PIL import Image
+
 def img_save(img, fn):
     if not DEBUG:
         return
@@ -40,8 +44,14 @@ def img_save(img, fn):
     filename = f"{time}.{fn}"
     filepath = os.path.join(path_out, filename)
 
-    if not cv2.imwrite(filepath, img):
-        raise IOError(f"Не удалось: {filepath}")
+    if isinstance(img, np.ndarray):
+        cv2.imwrite(filepath, img)
+
+    elif isinstance(img, Image.Image):
+        img.save(filepath)
+
+    else:
+        raise TypeError(f"Unsupported image type: {type(img)}")
 
     print(filepath)
     return filepath
