@@ -50,7 +50,7 @@ def farm_sort_pine_nut_birch(boxes):
         'nut': 1,
         'birch': 2
     }
-    # Если какого-то класса нет в словаре, ему                 присваивается высокий индекс 99 (в конец)
+    # Если какого-то класса нет в словаре, ему присваивается высокий индекс 99 (в конец)
     sorted_boxes = sorted(boxes, key=lambda x: class_priority.get(x['class'], 99))
     print("sorted:")
     print(sorted_boxes)
@@ -88,7 +88,7 @@ def mouse_move_to_result_coordinates(results, index=0,params= None):
     if index >= len(results) :
         return
 
-    if results[index]['class'] == "menu":
+    if results[index]['class'] == "menu" or results[index]['class'] == "birch":
         return
 
     x, y, x2, y2 = results[index]['box']
