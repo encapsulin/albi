@@ -227,26 +227,28 @@ def set_screen_mouse_angle_dist(angle_dist, params_screen):
 
 
 def travel(road):
+    pyautogui.press('space')
     img,params = grab_screenshot()
     for angle,distance in road:
         set_screen_mouse_angle_dist((angle,distance),params)
         pyautogui.rightClick()
         time.sleep(1)
+    pyautogui.press('space')
 
 def go_birchcopse():
     print("go_birchcopse")
     road = [
-        (121, 1), (60, 0.9), (55, 0.9),(50, 0.9),(55, 0.9),(0,0)#exit from lymhurst
+        (125, 1), (60, 0.9), (55, 0.9),(50, 0.9),(55, 0.9),(0,0)#exit from lymhurst
         ]
     travel(road)
-    time.sleep(6)
+    #time.sleep(6)
 
 def go_farm_point1():
     print("go_farm_point1")
     road = [
         (51, 0.9),(62, 0.9),(55, 0.9),(55, 0.9),
         (75, 0.75),
-        (120, 1),(125, 1), (125, 1),(125, 1),(125, 1),(125 , 1),(125, 1)
+        (130, 1),(130, 1), (130, 1),(130, 1),(130, 1),(130 , 1),(130, 1)
         ]
     travel(road)
 
@@ -266,8 +268,18 @@ def go_farm_point2_3():
     ]
     travel(road)
 
+def go_home(center):
+    print("go_home()")
+    pyautogui.moveTo(center[0],center[1],1)
+    pyautogui.rightClick()
+    pyautogui.press('a')
+    time.sleep(5)
+    pyautogui.press('r')
+    time.sleep(15)
+
 def go_market_in():
     print("go_market_in")
+    go_home((1200,400))
     road = [(250, 0.6), (245, 1.289), (248, 1.287), (315, 0.25), (0, 0.6), (0, 0.6), (0, 0),# (97, 1.245),
             ]
     travel(road)
@@ -279,9 +291,9 @@ def go_market_out():
     # travel(road)
     # pyautogui.press('a')
     # time.sleep(4)
-    road = [ (300, 1),(300,1), (300,1),(0, 0),]
+    road = [ (295, 1),(295,1), (295,1),(0, 0),]
     travel(road)
-    time.sleep(3)
+    #time.sleep(3)
 
 def go_farm_point():
     go_market_out()
@@ -299,8 +311,8 @@ if __name__ == "__main__":
         # go_market_out()
         # go_birchcopse()
         go_farm_point1()
-        # go_farm_point1_2()
-        # go_farm_point2_3()
+        go_farm_point1_2()
+        # go_ farm_point2_3()
         # go_market_in()
 
 

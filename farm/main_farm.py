@@ -71,14 +71,14 @@ def  call_mount_if_count_huge(count, huge=50):
 
     pyautogui.press('space')
 
-def   go_home(center):
-    print("go_home()")
-    pyautogui.moveTo(center[0],center[1],1)
-    pyautogui.rightClick()
-    pyautogui.press('a')
-    time.sleep(5)
-    pyautogui.press('r')
-    time.sleep(15)
+# def go_home(center):
+#     print("go_home()")
+#     pyautogui.moveTo(center[0],center[1],1)
+#     pyautogui.rightClick()
+#     pyautogui.press('a')
+#     time.sleep(5)
+#     pyautogui.press('r')
+#     time.sleep(15)
 
 def cursor_is_target():
     pass
@@ -188,7 +188,7 @@ def main(count=10):
 
         call_mount_if_count_huge(count,50)
 
-    go_home(params['center'])
+    # go_home(params['center'])
 
     print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
 

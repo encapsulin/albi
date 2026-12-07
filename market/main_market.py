@@ -45,10 +45,6 @@ def go_market_in(params):
     w = params['xywh']['w']
     h = params['xywh']['h']
 
-    # pyautogui.moveTo(center_xy[0]+100,center_xy[1]-300,1)
-    # pyautogui.rightClick()
-    # time.sleep(7)
-
     pyautogui.moveTo(center_xy[0]+ w/2,center_xy[1],1)
     pyautogui.rightClick()
     time.sleep(1)
@@ -109,22 +105,22 @@ def sell_logs():
     time.sleep(1)
     return 1
 
-def go_market_out(params):
-    center_xy = params['center']
-    center_abs_x = params['center'][0]
-    center_abs_y = params['center'][1]
-    top_y = params['xywh']['y']+10
-    pyautogui.moveTo(center_abs_x-300,center_abs_y,1)
-    pyautogui.rightClick()
-    time.sleep(2)
-    pyautogui.moveTo(center_abs_x-400 ,top_y,1)
-    pyautogui.rightClick()
-    time.sleep(2)
-    pyautogui.moveTo(center_abs_x-400 ,top_y,1)
-    pyautogui.rightClick()
-    time.sleep(7)
-    pyautogui.press('a')
-    time.sleep(5)
+# def go_market_out(params):
+#     center_xy = params['center']
+#     center_abs_x = params['center'][0]
+#     center_abs_y = params['center'][1]
+#     top_y = params['xywh']['y']+10
+#     pyautogui.moveTo(center_abs_x-300,center_abs_y,1)
+#     pyautogui.rightClick()
+#     time.sleep(2)
+#     pyautogui.moveTo(center_abs_x-400 ,top_y,1)
+#     pyautogui.rightClick()
+#     time.sleep(2)
+#     pyautogui.moveTo(center_abs_x-400 ,top_y,1)
+#     pyautogui.rightClick()
+#     time.sleep(7)
+#     pyautogui.press('a')
+#     time.sleep(5)
 
 def test():
     img, params = grab_screenshot()  # real screenshot
@@ -133,7 +129,7 @@ def test():
     click_repair_if_any()
     while sell_logs():
         pass
-    go_market_out(params)
+    # go_market_out(params)
 
 def main():
     img,params = grab_screenshot()  # real screenshot
@@ -142,7 +138,7 @@ def main():
     click_repair_if_any()
     while sell_logs():
         pass
-    go_market_out(params)
+    # go_market_out(params)
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
