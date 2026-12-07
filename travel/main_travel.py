@@ -238,7 +238,7 @@ def travel(road):
 def go_birchcopse():
     print("go_birchcopse")
     road = [
-        (125, 1), (60, 0.9), (55, 0.9),(50, 0.9),(55, 0.9),(0,0)#exit from lymhurst
+        (125, 1), (60, 0.9), (45, 0.9),(50 , 0.9),(45 , 0.9),(0,0)#exit from lymhurst
         ]
     travel(road)
     time.sleep(6)
@@ -311,10 +311,10 @@ if __name__ == "__main__":
     else:
         # go_farm_point()
         # go_market_out()
-        # go_birchcopse()
+        go_birchcopse()
         # go_farm_point1()
         # go_farm_point1_2()
         # go_ farm_p oint2_3()
-        go_market_in()
+        # go_market_in()
 
 
