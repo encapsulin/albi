@@ -63,7 +63,7 @@ boxes = [
 ]
 
 
-def  call_mount_if_count_huge(count, huge=50):
+def call_mount_if_count_huge(count, huge=50):
     if count != 0 and count % huge == 0:
         pyautogui.press('a')
         time.sleep(5)
