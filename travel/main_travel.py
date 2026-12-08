@@ -8,50 +8,12 @@ if PROJECT_ROOT not in sys.path:
 import pyautogui
 from travel.maplib import *
 
-def get_box_coordinates_old(result, key):
-  for i, box in enumerate(result.boxes):
-    cls_id = int(box.cls[0])
-    label = result.names[cls_id]
-
-    if label == key:
-      xyxy = box.xyxy[0].cpu().numpy().astype(int).tolist()
-      xywh = box.xywh[0].cpu().numpy().astype(int).tolist()
-
-      return {
-        "box": xyxy,
-        "center": xywh[:2],
-        "width": xywh[2],
-        "height": xywh[3]
-      }
-
-  return None
+from libs.get_box_coordinates import *
 
 # result = [
 #     {'class': 'map', 'confidence': 0.93, 'box': [761, 78, 1756, 765]},
 #     {'class': 'pointer', 'confidence': 0.69, 'box': [1273, 386, 1295, 404]}
 # ]
-
-def get_box_coordinates(result, key):
-    for detection in result:
-        if detection['class'] == key:
-            x1, y1, x2, y2 = detection['box']
-
-            width = x2 - x1
-            height = y2 - y1
-
-            center_x = (x1 + x2) // 2
-            center_y = (y1 + y2) // 2
-
-            return {
-                "box": [x1, y1, x2, y2],
-                "center": [center_x, center_y],
-                "width": width,
-                "height": height,
-                "confidence": detection['confidence']
-            }
-
-    return None
-
 
 
 # def map_get_screenpx_for_direction_mapgrid1_mapgrid21(pointer_coordinates_mapgrid,new_coordinates_mapgrid,map_corners):
@@ -82,7 +44,7 @@ import pyautogui
 
 from libs.my_screen import grab_screenshot
 from libs.yolomain import main_yolo
-YOLO_MODEL = "/opt/albi/best.travel.pt"
+YOLO_MODEL = "/opt/albi/best_travel.pt"
 def map_get_all_details():
     # img = "./Screenshot from 2026-11-29 21-23-21.png"
     img = grab_screenshot()
@@ -214,7 +176,7 @@ def set_screen_mouse_angle_dist(angle_dist, params_screen):
     # mouse_x = max(0, min(mouse_x, width - 1))
     # mouse_y = max(0, min(mouse_y, height - 1))
 
-    pyautogui.moveTo(mouse_x, mouse_y, duration=0.5)
+    pyautogui.moveTo(mouse_x, mouse_y, duration=0.1)
 
     # time.sleep(0.1)
     print(
@@ -225,92 +187,82 @@ def set_screen_mouse_angle_dist(angle_dist, params_screen):
 
     return mouse_x, mouse_y
 
-
 def travel(road):
+    #pyautogui.press('space')
+    # config = my_config_read()
+    # params = {}
+    # params['xywh'] = config["window"]
+    for angle_distance_key in road:
+        img, params = grab_screenshot()
+        if isinstance(angle_distance_key, str):
+            pyautogui.press(angle_distance_key)
+            time.sleep(4)
+        else:
+            angle, distance = angle_distance_key
+            set_screen_mouse_angle_dist((angle,distance),params)
+            pyautogui.rightClick()
+            time.sleep(1.75)
     pyautogui.press('space')
-    img,params = grab_screenshot()
-    for angle,distance in road:
-        set_screen_mouse_angle_dist((angle,distance),params)
-        pyautogui.rightClick()
-        time.sleep(1.5)
-    pyautogui.press('space')
 
-def go_birchcopse():
-    print("go_birchcopse")
-    road = [
-        (125, 1), (60, 0.9), (45, 0.9),(50 , 0.9),(45 , 0.9),(0,0)#exit from lymhurst
-        ]
-    travel(road)
-    time.sleep(6)
-
-def go_farm_point1():
-    print("go_farm_point1")
-    road = [
-        (51, 0.8),(62, 0.8),(55, 0.8),(60, 0.8 ),
-        (80, 0.75),
-        (135, 0.9),(135,  0.9) , (135,  0.9),(140,  0.9),(140,  0.9),(140 , 0.9)
-        ]
-    travel(road)
-
-def go_farm_point1_2():
-    print("go_farm_point2")
-    # road = [
-    #     (165, 0.8),(165, 0.8),(165, 0.8),(165, 0.8),(165, 0.8),(140, 0.8),(140, 0.8),(150, 0.5)
-    # ]
-    road = [
-        (140,0.7),(150,0.7),(160 ,0.7),#(140 ,0.7)#(225,0.8),#(225,0.8)#,(225,0.8)
-    ]
-    travel(road)
-
-def go_farm_point2_3():
-    print("go_farm_point3")
-    road = [
-        (160, 0.8),(160,  0.8) , (160,  0.8) ,# (160,  0.8),
-        (90, 0.9),(90, 0.9),(10, 0.8),#(80, 0.9),
-    ]
-    travel(road)
-
-def go_home():
-    print("go_home()")
-    center = (1200, 400)
-    pyautogui.moveTo(center[0],center[1],1)
-    pyautogui.rightClick()
-    pyautogui.press('a')
-    time.sleep(5)
-    pyautogui.press('r')
-    time.sleep(20)
-
-def go_market():
-    print("go_market_in")
-    road = [(250, 0.6), (245, 0.8), (248, 0.8 ), (315, 0.25), (335, 0.6), (335, 0.6), (0, 0)]
-    travel(road)
-    time.sleep(6)
-
-def go_market_out():
-    print("go_market_out")
-    # road = [(300, 1)]
-    # travel(road)
-    # pyautogui.press('a')
-    # time.sleep(4)
-    road = [ (295, 1),(295,1), (295,1),(0, 0),]
-    travel(road)
-    #time.sleep(3)
+#     print("go_birchcopse")[(125, 1), (60, 0.9), (45, 0.9),(50 , 0.9),(45 , 0.9),(0,0)#exit from lymhurst
+#     print("go_farm_point1")
+#         (51, 0.8),(62, 0.8),(55, 0.8),(60, 0.8 ),(80, 0.75),(135, 0.9),(135,  0.9) , (135,  0.9),(140,  0.9),(140,  0.9),(140 , 0.9)
+#     print("go_farm_point2") road = [(165, 0.8),(165, 0.8),(165, 0.8),(165, 0.8),(165, 0.8),(140, 0.8),(140, 0.8),(150, 0.5)]
+# road = [(140,0.7),(150,0.7),(160 ,0.7),#(140 ,0.7)#(225,0.8),#(225,0.8)#,(225,0.8)]
+# print("go_farm_point3")  road = [(160, 0.8),(160,  0.8) , (160,  0.8) ,# (160,  0.8),(90, 0.9),(90, 0.9),(10, 0.8),#(80, 0.9),
+# def go_market():#     # road = [(250, 0.6), (245, 0.8), (248, 0.8 ), (315, 0.25), (335, 0.6), (335, 0.6), (0, 0)]
+# def go_market_out():  road = [ (295, 1),(295,1), (295,1),(0, 0),]
 
 from libs.my_config import my_config_read
-def go_farm_point():
-    # go_market_out()
-    go_birchcopse()
+def go(where):
     config = my_config_read()
-    road = config['checkpoint_farm']
+    road = config[where]
+    travel(road)
+
+def test_go_south():
+    road = [
+          [135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9]
+        , [135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9]
+        , [135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9]
+    ]
+    travel(road)
+    pass
+
+def test_go_north():
+    road = [
+          [315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9]
+        , [315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9]
+        , [315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9]
+    ]
+    travel(road)
+    pass
+
+def test_go_left():
+    road = [
+          [270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9]
+        , [270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9]
+        , [270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9]
+    ]
     travel(road)
 
 ##########################
 if __name__ == "__main__":
     if len(sys.argv) > 1:
-        globals()[sys.argv[1]]()
+        param = None
+        if len(sys.argv) > 2:
+            param = sys.argv[2]
+        globals()[sys.argv[1]](param)
     else:
-        go_farm_point()
-        # go_farm_point1_2()
-        # go_farm_point2_3()
+        # go("road_farm")
+        go("road_market")
+        # go_home()
+        # go_farm _point2_3()
+        # test()
+        # test_go_left()
+        # go("birchcopse_farm_point1")
+        # go("road_stagborne_fox")
+        # go("road_stagborne_nut2")
+        # test_go_south()
+        pass
 
 

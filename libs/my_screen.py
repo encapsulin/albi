@@ -10,16 +10,15 @@ PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-# from libs import my_screen_capture
-# from travel.maplib import *
-
 def my_screen_capture():
     with mss.MSS(with_cursor=True) as sct:
         shot = sct.grab(sct.monitors[1])
 
     # BGRA -> BGR
     img = cv2.cvtColor(np.array(shot), cv2.COLOR_BGRA2BGR)
-    cv2.imwrite("log/screen.png", img)
+    # cv2.imwrite("log/screen.png", img)
+    img_save(img, 'screen.png')
+    #(1080, 1920, 3)
     return img
 
 def calc_center_x1y1x2y2(box):
@@ -46,20 +45,20 @@ def grab_screenshot(path_in="",params=None):
         if img is None:
             raise FileNotFoundError(f"Не удалось прочитать изображение: {path_in}")
 
-        return img
     else:
         img = my_screen_capture()
 
     if params is None:
         # img, xywh = cut_window(img)
-        img, xywh = my_img_crop(img)
+        config = my_config_read()
+        img = my_img_crop(img,config["window"])
         params = {}
-        params['xywh'] = xywh
-        params['center'] = calc_center_xywh(xywh)
+        params['xywh'] = config["window"]
+        params['center'] = calc_center_xywh(config["window"])
     else:
         img = img_crop(img,params)
 
-    fn = img_save(img,'window.jpg')
+    img_save(img,'window.png')
 
     return img, params
 
@@ -80,33 +79,30 @@ import numpy
 from libs.my_img import img_crop,img_save
 from libs.my_config import my_config_read
 
-def my_screen_grab_part(x, y, w, h):
+def my_screen_grab_part(x, y, w, h,relative=True):
     window = {
-        "left": x,
-        "top": y,
-        "width": w,
-        "height": h
+        "x": x,
+        "y": y,
+        "w": w,
+        "h": h
     }
 
-    config = my_config_read()
-    if x < config['window']['x'] or y < config['window']['y'] or x+w > config['window']['x'] + config['window']['w'] or  y+h > config['window']['y'] + config['window']['h']:
-        window = {
-            "left": 1,
-            "top": 1,
-            "width": 10,
-            "height": 10
-        }
+    if relative:
+        config = my_config_read()
+        if x < config['window']['x'] :
+            window['x']= config['window']['x']+1
+        if y < config['window']['y'] :
+            window['y'] = config['window']['y'] + 1
+        if x + w > config['window']['x'] + config['window']['w'] :
+            window['w'] = config['window']['w'] - 1
+        if y + h > config['window']['y'] + config['window']['h'] :
+            window['h'] = config['window']['h'] - 1
+
 
     print(f"window:{window}")
-    with mss.MSS(with_cursor=True) as sct:
-        shot = sct.grab(window)
-
-    img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
-    img_save(img,"mouse.jpg")
+    fullscreen = my_screen_capture()
+    img = my_img_crop(fullscreen,window)
     return img
-
-    # BGRA -> BGR
-    img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
 
 import time
 def test_screen():
@@ -135,12 +131,14 @@ def find_B(window, x2y2):
 
     return bx, by
 
+import random
+import math
 # {'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
-def find_B2(params, txty):
-    bx,by = params['center']
+def find_B2(window, txty):
+    bx,by = window['center']
     tx,ty = txty
-    tx = tx + params['xywh']['x']
-    ty = ty + params['xywh']['y']
+    tx = tx + window['xywh']['x']
+    ty = ty + window['xywh']['y']
 
     dx = tx - bx
     dy = ty - by
@@ -150,13 +148,15 @@ def find_B2(params, txty):
     if length == 0:
         raise ValueError("Точки B и T совпадают")
 
+    # Случайная сторона перпендикуляра
+    direction = random.choice([-1, 1])
     # Перпендикулярный вектор
-    px = -dy / length
-    py = dx / length
+    px = -dy / length * direction
+    py = dx / length * direction
 
-    # Смещение на 100 пикселей
-    b2x = bx + px * 50
-    b2y = by + py * 50
+    # Смещение на 50 пикселей
+    b2x = bx + px * 100
+    b2y = by + py * 100
 
     return b2x, b2y
 
@@ -166,9 +166,10 @@ def find_B3(window, target_xy):
     return x,y
 
 def test():
-    params = {"center":(1200,400)}
-    target_xy = (1300,400)
-    x, y = find_B(params, target_xy)
+    # params = {"center":(1200,400)}
+    # target_xy = (1300,400)
+    # x, y = find_B(params, target_xy)
+    img = my_screen_capture()
 
 if __name__ == "__main__":
     test()
