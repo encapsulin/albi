@@ -135,12 +135,14 @@ def find_B(window, x2y2):
 
     return bx, by
 
+import random
+import math
 # {'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
-def find_B2(params, txty):
-    bx,by = params['center']
+def find_B2(window, txty):
+    bx,by = window['center']
     tx,ty = txty
-    tx = tx + params['xywh']['x']
-    ty = ty + params['xywh']['y']
+    tx = tx + window['xywh']['x']
+    ty = ty + window['xywh']['y']
 
     dx = tx - bx
     dy = ty - by
@@ -150,11 +152,13 @@ def find_B2(params, txty):
     if length == 0:
         raise ValueError("Точки B и T совпадают")
 
+    # Случайная сторона перпендикуляра
+    direction = random.choice([-1, 1])
     # Перпендикулярный вектор
-    px = -dy / length
-    py = dx / length
+    px = -dy / length * direction
+    py = dx / length * direction
 
-    # Смещение на 100 пикселей
+    # Смещение на 50 пикселей
     b2x = bx + px * 50
     b2y = by + py * 50
 
