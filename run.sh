@@ -10,11 +10,9 @@ echo "loop started..."
 SECONDS=0
 
 git pull
-python3 -m travel.main_travel go_farm_point
-python3 -m farm.main_farm main 100
 
-python3 -m travel.main_travel go_market
-python3 -m market.main_market main
+sh ./run_farm.sh
+sh ./run_sell.sh
 
 MINUTES=$((SECONDS / 60))
 SECS=$((SECONDS % 60))

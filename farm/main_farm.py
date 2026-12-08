@@ -56,6 +56,37 @@ def farm_sort_pine_nut_birch(boxes):
     print(sorted_boxes)
     return sorted_boxes
 
+def farm_sort_center_filter(boxes, centerxy, filter_out=None):
+    if boxes is None or len(boxes) == 0:
+        return None
+
+    filter_out = filter_out or []
+
+    # Исключаем указанные классы
+    boxes = [
+        box for box in boxes
+        if box['class'] not in filter_out
+    ]
+
+    if not boxes:
+        return None
+
+    cx, cy = centerxy
+
+    # Сортируем по расстоянию до нижней центральной точки бокса
+    sorted_boxes = sorted(
+        boxes,
+        key=lambda box: math.hypot(
+            (box['x1'] + box['x2']) / 2 - cx,
+            box['y2'] - cy
+        )
+    )
+
+    print("sorted:")
+    print(sorted_boxes)
+
+    return sorted_boxes
+
 screen_file = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/app/log/2026-11-18/screen_16-15-30.png"
 boxes = [
     {'class': 'nut', 'confidence': 0.96, 'box': [504, 131, 796, 510]},
@@ -172,7 +203,8 @@ def main(count=10):
         count -= 1
         screen,params = grab_screenshot()  # real screenshot
         boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
-        results = farm_sort_pine_nut_birch(boxes)
+        # results = farm_sort_pine_nut_birch(boxes)
+        results = farm_sort_center_filter(boxes,params['center'],['birch'])
         pyautogui.press('space')
         if not results or len(results) == 1:
             continue

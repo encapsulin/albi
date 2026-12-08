@@ -248,7 +248,7 @@ def go_farm_point1():
     road = [
         (51, 0.8),(62, 0.8),(55, 0.8),(60, 0.8 ),
         (80, 0.75),
-        (135, 1),(135, 1), (135, 1),(135, 1),(135, 1),(135 , 1)
+        (135, 0.9),(135,  0.9) , (135,  0.9),(140,  0.9),(140,  0.9),(140 , 0.9)
         ]
     travel(road)
 
@@ -258,19 +258,21 @@ def go_farm_point1_2():
     #     (165, 0.8),(165, 0.8),(165, 0.8),(165, 0.8),(165, 0.8),(140, 0.8),(140, 0.8),(150, 0.5)
     # ]
     road = [
-        (180,0.7),(180,0.7),(225,0.8),(225,0.8),(225,0.8)
+        (140,0.7),(150,0.7),(160 ,0.7),#(140 ,0.7)#(225,0.8),#(225,0.8)#,(225,0.8)
     ]
     travel(road)
 
 def go_farm_point2_3():
     print("go_farm_point3")
     road = [
-        (95, 0.9),(95, 0.9),(95, 0.9),(80, 0.9),(80, 0.9),
+        (160, 0.9),(160,  0.9) , (160,  0.9) , (160,  0.9),
+        (90, 0.8),(90, 0.8),(80, 0.8),(80, 0.8),
     ]
     travel(road)
 
-def go_home(center):
+def go_home():
     print("go_home()")
+    center = (1200, 400)
     pyautogui.moveTo(center[0],center[1],1)
     pyautogui.rightClick()
     pyautogui.press('a')
@@ -280,8 +282,6 @@ def go_home(center):
 
 def  go_market():
     print("go_market_in")
-    go_home((1200,400))
-    time.sleep(6)
     road = [(250, 0.6), (245, 0.8), (248, 0.8 ), (315, 0.25), (335, 0.6), (335, 0.6), (0, 0)]
     travel(road)
     time.sleep(6)
@@ -301,22 +301,15 @@ def  go_farm_point():
     go_birchcopse()
     go_farm_point1()
     go_farm_point1_2()
-    # go_farm_point2_3()
+    go_farm_point2_3()
 
 ##########################
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         globals()[sys.argv[1]]()
     else:
-        # go_farm_point()
-        # go_market_out()
-        # go_birchcopse()
-        # go_home((1200,400))
         # go_farm_point1()
-        # go_farm_point1_2()
-        # go_farm_point2_3()
-        # go_birchcopse()
-        # time.sleep(10 )
-        go_market()
+        go_farm_point1_2()
+        go_farm_point2_3()
 
 
