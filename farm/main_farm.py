@@ -206,8 +206,7 @@ def unstuck(window,target_xy):
     pyautogui.moveTo(x,y,1)
     pyautogui.rightClick()
 
-    x,y = target_xy[0],target_xy[1]
-    print(f"({x},{y})")
+    x,y = find_B3(window,target_xy)
     pyautogui.moveTo(x,y,1)
     pyautogui.rightClick()
     pass

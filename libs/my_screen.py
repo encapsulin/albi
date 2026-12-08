@@ -160,6 +160,11 @@ def find_B2(params, txty):
 
     return b2x, b2y
 
+def find_B3(window, target_xy):
+    x,y = target_xy[0]+ window['xywh']['x'],target_xy[1]+ window['xywh']['y']
+    print(f"({x},{y})")
+    return x,y
+
 def test():
     params = {"center":(1200,400)}
     target_xy = (1300,400)
