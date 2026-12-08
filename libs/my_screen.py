@@ -106,9 +106,11 @@ def test_screen():
         time.sleep(2)
 
 import math
-def find_B(params, x2y2):
-    x, y = params['center']
+def find_B(window, x2y2):
+    x, y = window['center']
     x2, y2 = x2y2
+    x2 = x2 + window['xywh']['x']
+    y2 = y2 + window['xywh']['y']
 
     dx = x2 - x
     dy = y2 - y
