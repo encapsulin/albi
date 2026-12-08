@@ -56,16 +56,11 @@ def img_save(img, fn):
     print(filepath)
     return filepath
 
-import json
-from pathlib import Path
+from libs.my_config import my_config_read
 
 def my_img_crop(img):
-    window_file = Path("window.json")
-    if not window_file.exists():
-        window_file = Path("../window.json")
-
-    with window_file.open("r") as f:
-        rect = json.load(f)
+    config = my_config_read()
+    rect = config["window"]
 
     x = int(rect["x"])
     y = int(rect["y"])

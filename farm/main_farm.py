@@ -196,7 +196,8 @@ def main(count=10):
     target_xy = None
     target_xy_previous = None
     params = None
-    count = int(count)
+    config = my_config_read()
+    count = int(config['batch'])
 
     img, params = grab_screenshot()
     # params = {}

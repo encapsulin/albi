@@ -1,5 +1,5 @@
 #sudo apt install wmctrl xdotool
-
+#wmctrl -lG | grep -i "Albion Online Client"
 xdotool search --name "Albion Online Client" | while read -r id; do
     eval "$(xdotool getwindowgeometry --shell "$id")"
 

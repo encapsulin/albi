@@ -78,20 +78,29 @@ map_corners = [
 
 import numpy
 from libs.my_img import img_crop,img_save
+from libs.my_config import my_config_read
 
 def my_screen_grab_part(x, y, w, h):
-    with mss.MSS(with_cursor=True) as sct:
-        monitor = {
-            "left": x,
-            "top": y,
-            "width": w,
-            "height": h
+    window = {
+        "left": x,
+        "top": y,
+        "width": w,
+        "height": h
+    }
+
+    config = my_config_read()
+    if x < config['window']['x'] or y < config['window']['y'] or x+w > config['window']['x'] + config['window']['w'] or  y+h > config['window']['y'] + config['window']['h']:
+        window = {
+            "left": 1,
+            "top": 1,
+            "width": 10,
+            "height": 10
         }
 
-        shot = sct.grab(monitor)
+    with mss.MSS(with_cursor=True) as sct:
+        shot = sct.grab(window)
 
     img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
-
     img_save(img,"mouse.jpg")
     return img
 
