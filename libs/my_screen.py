@@ -76,25 +76,32 @@ map_corners = [
     [781, 615]]
 
 
-def test():
-    pass
-
 import numpy
 from libs.my_img import img_crop,img_save
+from libs.my_config import my_config_read
 
 def my_screen_grab_part(x, y, w, h):
-    with mss.MSS(with_cursor=True) as sct:
-        monitor = {
-            "left": x,
-            "top": y,
-            "width": w,
-            "height": h
+    window = {
+        "left": x,
+        "top": y,
+        "width": w,
+        "height": h
+    }
+
+    config = my_config_read()
+    if x < config['window']['x'] or y < config['window']['y'] or x+w > config['window']['x'] + config['window']['w'] or  y+h > config['window']['y'] + config['window']['h']:
+        window = {
+            "left": 1,
+            "top": 1,
+            "width": 10,
+            "height": 10
         }
 
-        shot = sct.grab(monitor)
+    print(f"window:{window}")
+    with mss.MSS(with_cursor=True) as sct:
+        shot = sct.grab(window)
 
     img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
-
     img_save(img,"mouse.jpg")
     return img
 
@@ -109,9 +116,11 @@ def test_screen():
         time.sleep(2)
 
 import math
-def find_B(params, x2y2):
-    x, y = params['center']
+def find_B(window, x2y2):
+    x, y = window['center']
     x2, y2 = x2y2
+    x2 = x2 + window['xywh']['x']
+    y2 = y2 + window['xywh']['y']
 
     dx = x2 - x
     dy = y2 - y
@@ -146,11 +155,21 @@ def find_B2(params, txty):
     py = dx / length
 
     # Смещение на 100 пикселей
-    b2x = bx + px * 100
-    b2y = by + py * 100
+    b2x = bx + px * 50
+    b2y = by + py * 50
 
     return b2x, b2y
 
+def find_B3(window, target_xy):
+    x,y = target_xy[0]+ window['xywh']['x'],target_xy[1]+ window['xywh']['y']
+    print(f"({x},{y})")
+    return x,y
+
+def test():
+    params = {"center":(1200,400)}
+    target_xy = (1300,400)
+    x, y = find_B(params, target_xy)
+
 if __name__ == "__main__":
-    # test_screen()
+    test()
     pass

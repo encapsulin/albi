@@ -40,20 +40,66 @@ def get_bottom_center(screen_file, boxes):
     x1, y1, x2, y2 = sorted_boxes[0]['box']
     return (int((x1 + x2) / 2), int(y2) - 20)
 
-def farm_sort_pine_nut_birch(boxes):
+# def farm_sort_pine_nut_birch(boxes):
+#     if boxes is None or len(boxes) == 0:
+#         return None
+#
+#     # Задаем приоритет классов (чем меньше число, тем выше приоритет)
+#     class_priority = {
+#         'pine': 0,
+#         'nut': 1,
+#         'birch': 2
+#     }
+#     # Если какого-то класса нет в словаре, ему присваивается высокий индекс 99 (в конец)
+#     sorted_boxes = sorted(boxes, key=lambda x: class_priority.get(x['class'], 99))
+#     print("sorted:")
+#     print(sorted_boxes)
+#     return sorted_boxes
+
+def farm_sort_center_filter(boxes, centerxy, filter_out=None):
     if boxes is None or len(boxes) == 0:
         return None
 
-    # Задаем приоритет классов (чем меньше число, тем выше приоритет)
-    class_priority = {
-        'pine': 0,
-        'nut': 1,
-        'birch': 2
-    }
-    # Если какого-то класса нет в словаре, ему присваивается высокий индекс 99 (в конец)
-    sorted_boxes = sorted(boxes, key=lambda x: class_priority.get(x['class'], 99))
+    filter_out = filter_out or []
+
+    # Исключаем указанные классы
+    boxes = [
+        box for box in boxes
+        if box['class'] not in filter_out
+    ]
+
+    if not boxes:
+        return None
+
+    cx, cy = centerxy
+    # Сортируем по расстоянию до нижней центральной точки бокса
+    #boxes=[{'class': 'pine', 'confidence': 0.91, 'box': [850, 49, 1032, 327], 'center': (941, 188)}, {'class': 'pine', 'confidence': 0.84, 'box': [623, 50, 676, 148], 'center': (650, 99)}, {'class': 'menu', 'confidence': 0.82, 'box': [331, 698, 948, 755], 'center': (640, 726)}]
+    # sorted_boxes = sorted(
+    #     boxes,
+    #     key=lambda item: math.hypot(
+    #         (item['box'][0] + item['box'][2]) / 2 - cx,
+    #         item['box'][3] - cy
+    #     )
+    # )
+
+    sort_priority = ["pine", "nut", "birch"]
+
+    sorted_boxes = sorted(
+        boxes,
+        key=lambda item: (
+            0 if item['class'] in sort_priority else 1,
+            sort_priority.index(item['class'])
+            if item['class'] in sort_priority else
+            math.hypot(
+                (item['box'][0] + item['box'][2]) / 2 - cx,
+                item['box'][3] - cy
+            )
+        )
+    )
+
     print("sorted:")
     print(sorted_boxes)
+
     return sorted_boxes
 
 screen_file = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/app/log/2026-11-18/screen_16-15-30.png"
@@ -145,12 +191,23 @@ def is_target_behind_menu_then_adjust_y(target_xy, results):
     return False
 
 from libs.my_screen import find_B
-def unstuck(target_xy,params):
-    x,y = find_B(params,target_xy)
+#window={'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
+# target [1056, 228]
+def unstuck(window,target_xy):
+    print(f"unstuck({window},{target_xy})")
+
+    x,y = find_B(window,target_xy)
+    print(f"({x},{y})")
     pyautogui.moveTo(x,y)
     pyautogui.rightClick()
-    x,y = find_B2(params,target_xy)
-    pyautogui.moveTo(x,y)
+
+    x,y = find_B2(window,target_xy)
+    print(f"({x},{y})")
+    pyautogui.moveTo(x,y,1)
+    pyautogui.rightClick()
+
+    x,y = find_B3(window,target_xy)
+    pyautogui.moveTo(x,y,1)
     pyautogui.rightClick()
     pass
 
@@ -160,28 +217,31 @@ def main(count=10):
     target_xy = None
     target_xy_previous = None
     params = None
-    count = int(count)
+    config = my_config_read()
+    count = int(config['batch'])
 
     img, params = grab_screenshot()
     # params = {}
     # params['xywh'] = xywh #{'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
     params['center'] = calc_center_xywh(params['xywh'] )
 
+    pyautogui.press("a")
+
     while count > 0:
         print(f"count:{count}")
         count -= 1
         screen,params = grab_screenshot()  # real screenshot
         boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
-        results = farm_sort_pine_nut_birch(boxes)
+        # results = farm_sort_pine_nut_birch(boxes)
+        results = farm_sort_center_filter(boxes,params['center'],['birch'])
         pyautogui.press('space')
         if not results or len(results) == 1:
             continue
 
         target_xy = mouse_move_to_result_coordinates(results, 0,params)
 
-        if (len(results) > 1
-                and stuck_or_blocked(target_xy, target_xy_previous)):
-            unstuck(target_xy,params)
+        if (len(results) > 1 and stuck_or_blocked(target_xy, target_xy_previous)):
+            unstuck(params,target_xy)
             target_xy = mouse_move_to_result_coordinates(results, 1,params)
 
         if is_target_behind_menu_then_adjust_y(target_xy, results):
@@ -203,7 +263,8 @@ def main(count=10):
 
 def test():
     screen, params = grab_screenshot()  # real screenshot
-    boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
+    # boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
+
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:

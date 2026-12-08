@@ -214,7 +214,7 @@ def set_screen_mouse_angle_dist(angle_dist, params_screen):
     # mouse_x = max(0, min(mouse_x, width - 1))
     # mouse_y = max(0, min(mouse_y, height - 1))
 
-    pyautogui.moveTo(mouse_x, mouse_y, duration=1)
+    pyautogui.moveTo(mouse_x, mouse_y, duration=0.5)
 
     # time.sleep(0.1)
     print(
@@ -226,13 +226,13 @@ def set_screen_mouse_angle_dist(angle_dist, params_screen):
     return mouse_x, mouse_y
 
 
-def  travel(road):
+def travel(road):
     pyautogui.press('space')
     img,params = grab_screenshot()
     for angle,distance in road:
         set_screen_mouse_angle_dist((angle,distance),params)
         pyautogui.rightClick()
-        time.sleep(1)
+        time.sleep(1.5)
     pyautogui.press('space')
 
 def go_birchcopse():
@@ -248,7 +248,7 @@ def go_farm_point1():
     road = [
         (51, 0.8),(62, 0.8),(55, 0.8),(60, 0.8 ),
         (80, 0.75),
-        (135, 1),(135, 1), (135, 1),(135, 1),(135, 1),(135 , 1),(135, 1)
+        (135, 0.9),(135,  0.9) , (135,  0.9),(140,  0.9),(140,  0.9),(140 , 0.9)
         ]
     travel(road)
 
@@ -258,19 +258,21 @@ def go_farm_point1_2():
     #     (165, 0.8),(165, 0.8),(165, 0.8),(165, 0.8),(165, 0.8),(140, 0.8),(140, 0.8),(150, 0.5)
     # ]
     road = [
-        (180,0.7),(180,0.7),(225,0.8)
+        (140,0.7),(150,0.7),(160 ,0.7),#(140 ,0.7)#(225,0.8),#(225,0.8)#,(225,0.8)
     ]
     travel(road)
 
 def go_farm_point2_3():
     print("go_farm_point3")
     road = [
-        (95, 0.9),(95, 0.9),(95, 0.9),(80, 0.9),(80, 0.9),
+        (160, 0.8),(160,  0.8) , (160,  0.8) ,# (160,  0.8),
+        (90, 0.9),(90, 0.9),(10, 0.8),#(80, 0.9),
     ]
     travel(road)
 
-def go_home(center):
+def go_home():
     print("go_home()")
+    center = (1200, 400)
     pyautogui.moveTo(center[0],center[1],1)
     pyautogui.rightClick()
     pyautogui.press('a')
@@ -278,12 +280,9 @@ def go_home(center):
     pyautogui.press('r')
     time.sleep(20)
 
-def go_market_in():
+def go_market():
     print("go_market_in")
-    go_home((1200,400))
-    time.sleep(6)
-    road = [(250, 0.6), (245, 1.289), (248, 1.287), (315, 0.25), (5, 0.6), (5, 0.6), (0, 0),# (97, 1.245),
-            ]
+    road = [(250, 0.6), (245, 0.8), (248, 0.8 ), (315, 0.25), (335, 0.6), (335, 0.6), (0, 0)]
     travel(road)
     time.sleep(6)
 
@@ -297,25 +296,21 @@ def go_market_out():
     travel(road)
     #time.sleep(3)
 
+from libs.my_config import my_config_read
 def go_farm_point():
     # go_market_out()
     go_birchcopse()
-    go_farm_point1()
-    # go_farm_point1_2()
-    # go_farm_point2_3()
+    config = my_config_read()
+    road = config['checkpoint_farm']
+    travel(road)
 
 ##########################
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         globals()[sys.argv[1]]()
     else:
-        # go_farm_point()
-        # go_market_out()
-        # go_birchcopse()
-        # go_home((1200,400))
-        # go_farm_point1()
+        go_farm_point()
         # go_farm_point1_2()
         # go_farm_point2_3()
-        go_market_in()
 
 
