@@ -280,7 +280,7 @@ def go_home():
     pyautogui.press('r')
     time.sleep(20)
 
-def  go_market():
+def go_market():
     print("go_market_in")
     road = [(250, 0.6), (245, 0.8), (248, 0.8 ), (315, 0.25), (335, 0.6), (335, 0.6), (0, 0)]
     travel(road)

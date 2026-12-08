@@ -76,9 +76,6 @@ map_corners = [
     [781, 615]]
 
 
-def test():
-    pass
-
 import numpy
 from libs.my_img import img_crop,img_save
 
@@ -151,6 +148,11 @@ def find_B2(params, txty):
 
     return b2x, b2y
 
+def test():
+    params = {"center":(1200,400)}
+    target_xy = (1300,400)
+    x, y = find_B(params, target_xy)
+
 if __name__ == "__main__":
-    # test_screen()
+    test()
     pass

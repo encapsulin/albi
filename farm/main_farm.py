@@ -177,12 +177,13 @@ def is_target_behind_menu_then_adjust_y(target_xy, results):
     return False
 
 from libs.my_screen import find_B
-def unstuck(target_xy,params):
+
+def unstuck(params,target_xy):
     x,y = find_B(params,target_xy)
     pyautogui.moveTo(x,y)
     pyautogui.rightClick()
     x,y = find_B2(params,target_xy)
-    pyautogui.moveTo(x,y)
+    pyautogui.moveTo(x,y,1)
     pyautogui.rightClick()
     pass
 
@@ -214,7 +215,7 @@ def main(count=10):
 
         if (len(results) > 1
                 and stuck_or_blocked(target_xy, target_xy_previous)):
-            unstuck(target_xy,params)
+            unstuck(params,target_xy)
             target_xy = mouse_move_to_result_coordinates(results, 1,params)
 
         if is_target_behind_menu_then_adjust_y(target_xy, results):
@@ -236,7 +237,8 @@ def main(count=10):
 
 def test():
     screen, params = grab_screenshot()  # real screenshot
-    boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
+    # boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
+
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
@@ -247,6 +249,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(10 )
-        # test()
+        # main(10 )
+        test()
     # go_home()
