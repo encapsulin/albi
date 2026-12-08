@@ -74,11 +74,12 @@ def farm_sort_center_filter(boxes, centerxy, filter_out=None):
     cx, cy = centerxy
 
     # Сортируем по расстоянию до нижней центральной точки бокса
+    #boxes=[{'class': 'pine', 'confidence': 0.91, 'box': [850, 49, 1032, 327], 'center': (941, 188)}, {'class': 'pine', 'confidence': 0.84, 'box': [623, 50, 676, 148], 'center': (650, 99)}, {'class': 'menu', 'confidence': 0.82, 'box': [331, 698, 948, 755], 'center': (640, 726)}]
     sorted_boxes = sorted(
         boxes,
-        key=lambda box: math.hypot(
-            (box['x1'] + box['x2']) / 2 - cx,
-            box['y2'] - cy
+        key=lambda item: math.hypot(
+            (item['box'][0] + item['box'][2]) / 2 - cx,
+            item['box'][3] - cy
         )
     )
 
