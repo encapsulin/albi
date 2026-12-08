@@ -97,6 +97,7 @@ def my_screen_grab_part(x, y, w, h):
             "height": 10
         }
 
+    print(f"window:{window}")
     with mss.MSS(with_cursor=True) as sct:
         shot = sct.grab(window)
 

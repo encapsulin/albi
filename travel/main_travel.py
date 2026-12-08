@@ -296,20 +296,21 @@ def go_market_out():
     travel(road)
     #time.sleep(3)
 
-def  go_farm_point():
+from libs.my_config import my_config_read
+def go_farm_point():
     # go_market_out()
     go_birchcopse()
-    go_farm_point1()
-    go_farm_point1_2()
-    go_farm_point2_3()
+    config = my_config_read()
+    road = config['checkpoint_farm']
+    travel(road)
 
 ##########################
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         globals()[sys.argv[1]]()
     else:
-        # go_farm_point1()
-        go_farm_point1_2()
-        go_farm_point2_3()
+        go_farm_point()
+        # go_farm_point1_2()
+        # go_farm_point2_3()
 
 

@@ -204,6 +204,8 @@ def main(count=10):
     # params['xywh'] = xywh #{'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
     params['center'] = calc_center_xywh(params['xywh'] )
 
+    pyautogui.press("a")
+
     while count > 0:
         print(f"count:{count}")
         count -= 1
