@@ -194,7 +194,7 @@ from libs.my_screen import find_B
 #window={'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
 # target [1056, 228]
 def unstuck(window,target_xy):
-    print("unstuck()")
+    print(f"unstuck({window},{target_xy})")
 
     x,y = find_B(window,target_xy)
     print(f"({x},{y})")
