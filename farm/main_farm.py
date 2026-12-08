@@ -40,21 +40,21 @@ def get_bottom_center(screen_file, boxes):
     x1, y1, x2, y2 = sorted_boxes[0]['box']
     return (int((x1 + x2) / 2), int(y2) - 20)
 
-def farm_sort_pine_nut_birch(boxes):
-    if boxes is None or len(boxes) == 0:
-        return None
-
-    # Задаем приоритет классов (чем меньше число, тем выше приоритет)
-    class_priority = {
-        'pine': 0,
-        'nut': 1,
-        'birch': 2
-    }
-    # Если какого-то класса нет в словаре, ему присваивается высокий индекс 99 (в конец)
-    sorted_boxes = sorted(boxes, key=lambda x: class_priority.get(x['class'], 99))
-    print("sorted:")
-    print(sorted_boxes)
-    return sorted_boxes
+# def farm_sort_pine_nut_birch(boxes):
+#     if boxes is None or len(boxes) == 0:
+#         return None
+#
+#     # Задаем приоритет классов (чем меньше число, тем выше приоритет)
+#     class_priority = {
+#         'pine': 0,
+#         'nut': 1,
+#         'birch': 2
+#     }
+#     # Если какого-то класса нет в словаре, ему присваивается высокий индекс 99 (в конец)
+#     sorted_boxes = sorted(boxes, key=lambda x: class_priority.get(x['class'], 99))
+#     print("sorted:")
+#     print(sorted_boxes)
+#     return sorted_boxes
 
 def farm_sort_center_filter(boxes, centerxy, filter_out=None):
     if boxes is None or len(boxes) == 0:
@@ -194,13 +194,21 @@ from libs.my_screen import find_B
 #window={'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
 # target [1056, 228]
 def unstuck(window,target_xy):
+    print("unstuck()")
+
     x,y = find_B(window,target_xy)
+    print(f"({x},{y})")
     pyautogui.moveTo(x,y)
     pyautogui.rightClick()
+
     x,y = find_B2(window,target_xy)
+    print(f"({x},{y})")
     pyautogui.moveTo(x,y,1)
     pyautogui.rightClick()
-    pyautogui.moveTo(target_xy[0],target_xy[1],1)
+
+    x,y = target_xy[0],target_xy[1]
+    print(f"({x},{y})")
+    pyautogui.moveTo(x,y,1)
     pyautogui.rightClick()
     pass
 
