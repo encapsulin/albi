@@ -17,7 +17,7 @@ def my_screen_capture():
     # BGRA -> BGR
     img = cv2.cvtColor(np.array(shot), cv2.COLOR_BGRA2BGR)
     # cv2.imwrite("log/screen.png", img)
-    img_save(img, 'screen.jpg')
+    img_save(img, 'screen.png')
     #(1080, 1920, 3)
     return img
 
@@ -59,7 +59,7 @@ def grab_screenshot(path_in="",params=None):
     else:
         img = img_crop(img,params)
 
-    img_save(img,'window.jpg')
+    img_save(img,'window.png')
 
     return img, params
 

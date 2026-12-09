@@ -52,7 +52,7 @@ def main_yolo(img="", model="", imgsz=640):
     #     result_img = results[0].plot()
     #     cv2.imwrite(output_path, result_img)
     #     print(f"Predict: {output_path}")
-    img_save(results[0].plot(),"predict.jpg")
+    img_save(results[0].plot(),"predict.png")
 
     detections = []  # Список для хранения объектов в формате JSON-массива
 
