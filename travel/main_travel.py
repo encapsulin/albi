@@ -311,7 +311,8 @@ if __name__ == "__main__":
     else:
         # go_farm_point()
         # go_home()
-        go_market()
-        # go_farm_point2_3()
+        # go_market()
+        # go_farm _point2_3()
+        pass
 
 
