@@ -56,11 +56,14 @@ def get_bottom_center(screen_file, boxes):
 #     print(sorted_boxes)
 #     return sorted_boxes
 
-def farm_sort_center_filter(boxes, centerxy, filter_out=None):
+from libs.my_config import my_config_read
+
+def farm_sort_center_filter(boxes, centerxy):
     if boxes is None or len(boxes) == 0:
         return None
 
-    filter_out = filter_out or []
+    config = my_config_read()
+    filter_out = config["farm_skip"] or []
 
     # Исключаем указанные классы
     boxes = [
@@ -233,7 +236,7 @@ def main(count=10):
         screen,params = grab_screenshot()  # real screenshot
         boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
         # results = farm_sort_pine_nut_birch(boxes)
-        results = farm_sort_center_filter(boxes,params['center'],['birch'])
+        results = farm_sort_center_filter(boxes,params['center'])
         pyautogui.press('space')
         if not results or len(results) == 1:
             continue
