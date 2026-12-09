@@ -235,7 +235,7 @@ def main(count=10):
         img,params_abs = grab_screenshot()  # real screenshot
         boxes_rel = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
-        #pyautogui.press('space')
+        pyautogui.press('space')
         if not boxes_rel_sorted or len(boxes_rel_sorted) == 1:
             continue
 
