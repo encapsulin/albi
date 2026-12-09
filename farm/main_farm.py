@@ -85,8 +85,8 @@ def farm_sort_center_filter(boxes, centerxy):
     #     )
     # )
 
-    sort_priority = ["pine", "nut", "birch"]
-
+    sort_priority = []#["pine", "nut", "birch"]
+    #TODO: replace 'box' to 'center'
     sorted_boxes = sorted(
         boxes,
         key=lambda item: (
@@ -137,7 +137,7 @@ def mouse_move_to_result_coordinates(results, index=0,params= None):
     if index >= len(results) :
         return
 
-    if results[index]['class'] == "menu" or results[index]['class'] == "birch":
+    if results[index]['class'] == "menu":
         return
 
     x, y, x2, y2 = results[index]['box']
@@ -171,8 +171,8 @@ def stuck_or_blocked(target_xy, target_xy_previous):
 YOLO_MODEL = "/opt/albi/best-farm.pt"
 
 def mouse_cursor_is_changed_in_position():
-    x, y = my_mouse_xy()
-    img = my_screen_grab_part(max(0, x - 50), max(0, y - 50), 100, 100)
+    x,y = pyautogui.position()
+    img = my_screen_grab_part( x - 50, y - 50, 100, 100,relative=False)
     boxes = main_yolo(img=img, model=YOLO_MODEL)
     return boxes is not None and len(boxes) > 0
 
@@ -233,21 +233,21 @@ def main(count=10):
     while count > 0:
         print(f"count:{count}")
         count -= 1
-        screen,params = grab_screenshot()  # real screenshot
-        boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
+        img,params = grab_screenshot()  # real screenshot
+        boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
         # results = farm_sort_pine_nut_birch(boxes)
-        results = farm_sort_center_filter(boxes,params['center'])
-        pyautogui.press('space')
-        if not results or len(results) == 1:
+        boxes_sorted = farm_sort_center_filter(boxes,params['center'])
+        #pyautogui.press('space')
+        if not boxes_sorted or len(boxes_sorted) == 1:
             continue
 
-        target_xy = mouse_move_to_result_coordinates(results, 0,params)
+        target_xy = mouse_move_to_result_coordinates(boxes_sorted, 0,params)
 
-        if (len(results) > 1 and stuck_or_blocked(target_xy, target_xy_previous)):
+        if (len(boxes_sorted) > 1 and stuck_or_blocked(target_xy, target_xy_previous)):
             unstuck(params,target_xy)
-            target_xy = mouse_move_to_result_coordinates(results, 1,params)
+            target_xy = mouse_move_to_result_coordinates(boxes_sorted, 1,params)
 
-        if is_target_behind_menu_then_adjust_y(target_xy, results):
+        if is_target_behind_menu_then_adjust_y(target_xy, boxes_sorted):
             my_mouse_move(target_xy[0] + params['xywh']['x'], target_xy[1] + params['xywh']['y'])
             my_mouse_click()
 
@@ -278,6 +278,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(10 )
+        main()
         # test()
     # go_home()

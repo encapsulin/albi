@@ -58,9 +58,9 @@ def img_save(img, fn):
 
 from libs.my_config import my_config_read
 
-def my_img_crop(img):
-    config = my_config_read()
-    rect = config["window"]
+def my_img_crop(img,rect):
+    # config = my_config_read()
+    # rect = config["window"]
 
     x = int(rect["x"])
     y = int(rect["y"])
@@ -72,4 +72,4 @@ def my_img_crop(img):
     else:#PIL.Image.Image (Pillow)
         cropped = img.crop((x, y, x+w, y+h))
 
-    return cropped, rect
+    return cropped
