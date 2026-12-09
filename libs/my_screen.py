@@ -90,25 +90,20 @@ def my_screen_grab_part(x, y, w, h,relative=True):
 
     if relative:
         config = my_config_read()
-        if x < config['window']['x'] or y < config['window']['y'] or x+w > config['window']['x'] + config['window']['w'] or  y+h > config['window']['y'] + config['window']['h']:
-            window = {
-                "x": 1,
-                "y": 1,
-                "w": 10,
-                "h": 10
-            }
+        if x < config['window']['x'] :
+            window['x']= config['window']['x']+1
+        if y < config['window']['y'] :
+            window['y'] = config['window']['y'] + 1
+        if x + w > config['window']['x'] + config['window']['w'] :
+            window['w'] = config['window']['w'] - 1
+        if y + h > config['window']['y'] + config['window']['h'] :
+            window['h'] = config['window']['h'] - 1
+
 
     print(f"window:{window}")
-    # with mss.MSS(with_cursor=True) as sct:
-    #     shot = sct.grab(window)
-    # img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
-    # img_save(img,"mouse.jpg")
     fullscreen = my_screen_capture()
     img = my_img_crop(fullscreen,window)
     return img
-
-    # BGRA -> BGR
-    img = cv2.cvtColor(numpy.array(shot), cv2.COLOR_BGRA2BGR)
 
 import time
 def test_screen():
