@@ -138,17 +138,17 @@ def cursor_is_target():
     pass
 
 
-def mouse_move_to_result_coordinates(results, index=0,params= None):
-    if index >= len(results) :
+def mouse_move_to_result_coordinates(results_relative, index=0, params_abs= None):
+    if index >= len(results_relative) :
         return
 
-    if results[index]['class'] == "menu":
+    if results_relative[index]['class'] == "menu":
         return
 
-    x, y, x2, y2 = results[index]['box']
+    x, y, x2, y2 = results_relative[index]['box']
     target = [int((x + x2) / 2), int(y2) - 30]
-    my_mouse_move(target,params['xywh'])
-    return target            # no click here anymore
+    my_mouse_move(target, params_abs['xywh'])
+    return target # no click here anymore
 
 def wait_for_resource_depleted():
     count = 8
