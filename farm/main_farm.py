@@ -56,25 +56,7 @@ def get_bottom_center(screen_file, boxes):
 #     print(sorted_boxes)
 #     return sorted_boxes
 
-from libs.my_config import my_config_read
 
-def farm_sort_center_filter(boxes, centerxy):
-    if boxes is None or len(boxes) == 0:
-        return None
-
-    config = my_config_read()
-    filter_out = config["farm_skip"] or []
-
-    # Исключаем указанные классы
-    boxes = [
-        box for box in boxes
-        if box['class'] not in filter_out
-    ]
-
-    if not boxes:
-        return None
-
-    cx, cy = centerxy
     # Сортируем по расстоянию до нижней центральной точки бокса
     #boxes=[{'class': 'pine', 'confidence': 0.91, 'box': [850, 49, 1032, 327], 'center': (941, 188)}, {'class': 'pine', 'confidence': 0.84, 'box': [623, 50, 676, 148], 'center': (650, 99)}, {'class': 'menu', 'confidence': 0.82, 'box': [331, 698, 948, 755], 'center': (640, 726)}]
     # sorted_boxes = sorted(
@@ -85,10 +67,33 @@ def farm_sort_center_filter(boxes, centerxy):
     #     )
     # )
 
-    sort_priority = []#["pine", "nut", "birch"]
-    #TODO: replace 'box' to 'center'
+from libs.my_config import my_config_read
+
+def farm_sort_center_filter(boxes_rel, params_abs):
+    if boxes_rel is None or len(boxes_rel) == 0:
+        return None
+
+    config = my_config_read()
+    filter_out = config["farm_skip"] or []
+
+    # Исключаем указанные классы
+    boxes_rel = [
+        box for box in boxes_rel
+        if box['class'] not in filter_out
+    ]
+
+    if not boxes_rel:
+        return None
+
+    #params_abs - абсолютные параметры игрового окна на экране:
+    #{'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
+    # boxes - координаты обьектов относительно ишрового окна:
+    # [{'class': 'birch', 'confidence': 0.9, 'box': [599, 50, 809, 372], 'center': (704, 211)}, {'class': 'menu', 'confidence': 0.88, 'box': [345, 696, 977, 756], 'center': (661, 726)}, {'class': 'pine', 'confidence': 0.88, 'box': [1203, 198, 1292, 408], 'center': (1248, 303)}, {'class': 'pine', 'confidence': 0.71, 'box': [1001, 49, 1195, 284], 'center': (1098, 166)}]
+    cx = params_abs["xywh"]["w"] / 2
+    cy = params_abs["xywh"]["h"] / 2
+    sort_priority = ["pine", "nut", "birch"]
     sorted_boxes = sorted(
-        boxes,
+        boxes_rel,
         key=lambda item: (
             0 if item['class'] in sort_priority else 1,
             sort_priority.index(item['class'])
@@ -142,7 +147,7 @@ def mouse_move_to_result_coordinates(results, index=0,params= None):
 
     x, y, x2, y2 = results[index]['box']
     target = [int((x + x2) / 2), int(y2) - 30]
-    my_mouse_move(target[0]+params['xywh']['x'],target[1]+params['xywh']['y' ])
+    my_mouse_move(target,params['xywh'])
     return target            # no click here anymore
 
 def wait_for_resource_depleted():
@@ -219,36 +224,30 @@ def main(count=10):
 
     target_xy = None
     target_xy_previous = None
-    params = None
     config = my_config_read()
     count = int(config['batch'])
 
-    img, params = grab_screenshot()
-    # params = {}
-    # params['xywh'] = xywh #{'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
-    params['center'] = calc_center_xywh(params['xywh'] )
-
-    pyautogui.press("a")
+    #pyautogui.press("a")
 
     while count > 0:
         print(f"count:{count}")
         count -= 1
-        img,params = grab_screenshot()  # real screenshot
-        boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
-        # results = farm_sort_pine_nut_birch(boxes)
-        boxes_sorted = farm_sort_center_filter(boxes,params['center'])
+        img,params_abs = grab_screenshot()  # real screenshot
+        boxes_rel = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
+        boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
         #pyautogui.press('space')
-        if not boxes_sorted or len(boxes_sorted) == 1:
+        if not boxes_rel_sorted or len(boxes_rel_sorted) == 1:
             continue
 
-        target_xy = mouse_move_to_result_coordinates(boxes_sorted, 0,params)
+        target_xy = mouse_move_to_result_coordinates(boxes_rel_sorted, 0,params_abs)
 
-        if (len(boxes_sorted) > 1 and stuck_or_blocked(target_xy, target_xy_previous)):
-            unstuck(params,target_xy)
-            target_xy = mouse_move_to_result_coordinates(boxes_sorted, 1,params)
+        if (len(boxes_rel_sorted) > 1 and stuck_or_blocked(target_xy, target_xy_previous)):
+            unstuck(params_abs,target_xy)
+            target_xy = mouse_move_to_result_coordinates(boxes_rel_sorted, 1,params_abs)
 
-        if is_target_behind_menu_then_adjust_y(target_xy, boxes_sorted):
-            my_mouse_move(target_xy[0] + params['xywh']['x'], target_xy[1] + params['xywh']['y'])
+        if is_target_behind_menu_then_adjust_y(target_xy, boxes_rel_sorted):
+            # my_mouse_move(target_xy[0] + params_abs['xywh']['x'], target_xy[1] + params_abs['xywh']['y'])
+            my_mouse_move(target_xy,params_abs['xywh'])
             my_mouse_click()
 
         hover_ok = mouse_cursor_is_changed_in_position()  # check before clicking

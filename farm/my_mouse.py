@@ -36,11 +36,9 @@ def my_mouse_click():
     pyautogui.click()
     time.sleep(2)
 
-def my_mouse_move(x,y):
-    pyautogui.moveTo(x,y,1)
-
-# def my_mouse_move_click(xy):
-#     pyautogui.moveTo(xy[0],xy[1],1)
+def my_mouse_move(target_xy_rel,params_abs):
+    # pyautogui.moveTo(x,y,1)
+    pyautogui.moveTo(target_xy_rel[0] + params_abs['x'], target_xy_rel[1] + params_abs['y'],1)
 
 def my_mouse_xy():
     x,y = pyautogui.position()
