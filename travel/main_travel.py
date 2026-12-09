@@ -309,8 +309,9 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         globals()[sys.argv[1]]()
     else:
-        go_farm_point()
-        # go_farm_point1_2()
+        # go_farm_point()
+        # go_home()
+        go_market()
         # go_farm_point2_3()
 
 
