@@ -43,15 +43,6 @@ def main_yolo(img="", model="", imgsz=640):
 
     results = model(img, imgsz=imgsz, conf=0.5, verbose=False, save=False, exist_ok=True)
 
-    # if DEBUG:
-    #     day = datetime.now().strftime("%Y%m%d")
-    #     time = datetime.now().strftime("%H%M%S.%f")
-    #     time_H = datetime.now().strftime("%H")
-    #     output_path = f"log/{day}/{time_H}/{time}.predict.jpg"
-    #     os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    #     result_img = results[0].plot()
-    #     cv2.imwrite(output_path, result_img)
-    #     print(f"Predict: {output_path}")
     img_save(results[0].plot(),"predict.png")
 
     detections = []  # Список для хранения объектов в формате JSON-массива
