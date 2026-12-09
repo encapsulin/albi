@@ -82,7 +82,7 @@ import pyautogui
 
 from libs.my_screen import grab_screenshot
 from libs.yolomain import main_yolo
-YOLO_MODEL = "/opt/albi/best.travel.pt"
+YOLO_MODEL = "/opt/albi/best-travel.pt"
 def map_get_all_details():
     # img = "./Screenshot from 2026-11-29 21-23-21.png"
     img = grab_screenshot()

@@ -228,7 +228,7 @@ def map_steps2(road=None, stuck_limit=3, eps=0.5):
 
 
 from libs.yolomain import main_yolo
-YOLO_MODEL = "/opt/albi/best.travel.pt"
+YOLO_MODEL = "/opt/albi/best-travel.pt"
 def get_pointer_coordinates_on_map():
     img = f"/home/user/Pictures/Screenshots/Screenshot from 2026-11-29 21-23-21.png"
     # img = grab_screenshot()

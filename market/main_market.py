@@ -15,8 +15,7 @@ if PROJECT_ROOT not in sys.path:
 from libs.my_screen import *
 from libs.yolomain import main_yolo
 
-YOLO_MODEL = "/opt/albi/best-market.pt"
-screen_file = "/home/user/Pictures/Screenshots/market/Screenshot from 2026-12-04 01-05-55.png"
+YOLO_MODEL = "/opt/albi/best-sell.pt"
 
 def calc_center(box):
     x1, y1, x2, y2 = box
