@@ -137,7 +137,8 @@ def test():
 
 def main():
     img,params = grab_screenshot()  # real screenshot
-    go_market_in(params)
+    #go_market_in(params)
+    pyautogui.click()
     select_sell_section()
     click_repair_if_any()
     while sell_logs():
