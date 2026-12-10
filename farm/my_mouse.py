@@ -47,7 +47,7 @@ def my_mouse_move(target_xy_rel, params_abs):
     pyautogui.moveTo(
         target_x + params_abs["x"],
         target_y + params_abs["y"],
-        duration=1,
+        duration=0.5,
     )
 
 def my_mouse_xy():

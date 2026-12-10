@@ -6,6 +6,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 import pyautogui
+import math
 from farm.my_mouse import *
 from libs.my_screen import *
 from libs.yolomain import main_yolo
@@ -148,12 +149,12 @@ def stuck_or_blocked(target_xy, target_xy_previous):
 
     x, y = target_xy
     x_old, y_old = target_xy_previous
-    return abs(x - x_old) < 10 and abs(y - y_old) < 10
+    return math.hypot(x - x_old, y - y_old) < 15
 
 
 def is_target_behind_menu(target_xy, results):
     if target_xy is None:
-        return
+        return 0
     target_x, target_y = target_xy
 
     for detection in results:
@@ -163,10 +164,10 @@ def is_target_behind_menu(target_xy, results):
         x1, menu_y1, x2, menu_y2 = detection["box"]
 
         if x1 <= target_x <= x2 and menu_y1 <= target_y <= menu_y2:
-            target_xy[1] = menu_y1 -  50
-            return True
+            #target_xy[1] = menu_y1 -  50
+            return menu_y1 -  50
 
-    return False
+    return 0
 
 from libs.my_screen import find_B
 #window={'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
@@ -233,7 +234,7 @@ def main(count=None):
                         y = params_abs["center"][1]
                     case _:
                         x, y = params_abs["center"]
-                pyautogui.moveTo(x, y, 1)
+                pyautogui.moveTo(x, y, 0.5)
                 pyautogui.rightClick()
                 time.sleep(1)
             continue
@@ -249,8 +250,7 @@ def main(count=None):
             unstuck(params_abs,target_xy)
             target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
 
-        if is_target_behind_menu(target_xy, boxes_rel):
-            target_xy[1] -= 50
+        target_xy[1] -= is_target_behind_menu(target_xy, boxes_rel)
 
         my_mouse_move(target_xy,params_abs['xywh'])
         my_mouse_click()
