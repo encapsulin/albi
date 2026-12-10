@@ -210,30 +210,32 @@ def main(count=None):
         img,params_abs = grab_screenshot(path_in=screen)  # real screenshot
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=640)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
+        direction = laizy_tracker.check(boxes_rel_sorted)
 
         pyautogui.press('space')
 
         if not boxes_rel_sorted or len(boxes_rel_sorted) == 0:
-            direction = laizy_tracker.check((boxes_rel_sorted) )
             print(direction)
             if direction:
+                shift = 200
                 match direction:
                     case "N":
                         x = params_abs["center"][0]
-                        y = params_abs["center"][1] - 100
+                        y = params_abs["center"][1] - shift
                     case "S":
                         x = params_abs["center"][0]
-                        y = params_abs["center"][1] + 100
+                        y = params_abs["center"][1] + shift
                     case "W":
-                        x = params_abs["center"][0] - 100
+                        x = params_abs["center"][0] - shift
                         y = params_abs["center"][1]
                     case "E":
-                        x = params_abs["center"][0] + 100
+                        x = params_abs["center"][0] + shift
                         y = params_abs["center"][1]
                     case _:
                         x, y = params_abs["center"]
-            else:
-                continue
+                pyautogui.moveTo(x, y, 1)
+                my_mouse_click()
+            continue
 
         if get_box_coordinates(boxes_rel, "busy"):
             print("busy")
@@ -286,7 +288,7 @@ class LazyTracker:
         if self.count_lazy > 10:
             direction = self.random_find[self.index % len(self.random_find)]
             self.index += 1
-            self.count_lazy = 0
+            # self.count_lazy = 0
             return direction
 
         return None
