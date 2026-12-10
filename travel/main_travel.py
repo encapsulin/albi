@@ -189,8 +189,11 @@ def set_screen_mouse_angle_dist(angle_dist, params_screen):
 
 
 def travel(road):
-    pyautogui.press('space')
+    #pyautogui.press('space')
     img,params = grab_screenshot()
+    # config = my_config_read()
+    # params = {}
+    # params['xywh'] = config["window"]
     for angle,distance in road:
         set_screen_mouse_angle_dist((angle,distance),params)
         pyautogui.rightClick()
@@ -266,6 +269,17 @@ def go_farm_point():
     road = config['checkpoint_farm']
     travel(road)
 
+def test_lymhurst_forestcross():
+    road = [
+        [135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9]
+        , [135, 0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9]
+        , [135, 0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9]
+        , [135, 0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9]
+        , [135, 0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9]
+    ]
+    travel(road)
+    pass
+
 ##########################
 if __name__ == "__main__":
     if len(sys.argv) > 1:
@@ -275,6 +289,7 @@ if __name__ == "__main__":
         # go_home()
         # go_market()
         # go_farm _point2_3()
+        # test()
         pass
 
 
