@@ -130,7 +130,7 @@ def call_mount_if_count_huge(count, huge=50):
 
 # boxes_rel_sorted = [{'class': 'res3', 'confidence': 0.68, 'box': [1039, 121, 1294, 499], 'center': (1166, 310)}, {'class': 'menu', 'confidence': 0.9, 'box': [343, 696, 957, 757], 'center': (650, 726)}]
 # params_abs = {'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
-def mouse_move_to_result_coordinates(results_relative, index=0, params_abs= None):
+def to_result_coordinates(results_relative, index=0, params_abs= None):
     if index >= len(results_relative) :
         return
 
@@ -139,7 +139,7 @@ def mouse_move_to_result_coordinates(results_relative, index=0, params_abs= None
 
     x, y, x2, y2 = results_relative[index]['box']
     target = [int((x + x2) / 2), int(y2) - 30]
-    my_mouse_move(target, params_abs['xywh'])
+
     return target # no click here anymore
 
 def stuck_or_blocked(target_xy, target_xy_previous):
@@ -151,7 +151,7 @@ def stuck_or_blocked(target_xy, target_xy_previous):
     return abs(x - x_old) < 10 and abs(y - y_old) < 10
 
 
-def is_target_behind_menu_then_adjust_y(target_xy, results):
+def is_target_behind_menu(target_xy, results):
     if target_xy is None:
         return
     target_x, target_y = target_xy
@@ -202,7 +202,7 @@ def main(count=None):
         count = int(config['batch'])
 
     #pyautogui.press("a")
-    screen = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/farm/log/20261210/12/122133.989529.window.png"
+    screen = None#"/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/farm/log/20261210/12/122133.989529.window.png"
     while count > 0:
         print(f"count:{count}")
         count -= 1
@@ -220,17 +220,17 @@ def main(count=None):
             time.sleep(1)
             continue
 
-        target_xy = mouse_move_to_result_coordinates(boxes_rel_sorted, 0,params_abs)
+        target_xy = to_result_coordinates(boxes_rel_sorted, 0, params_abs)
 
         if (len(boxes_rel_sorted) > 1 and stuck_or_blocked(target_xy, target_xy_previous)):
             unstuck(params_abs,target_xy)
-            target_xy = mouse_move_to_result_coordinates(boxes_rel_sorted, 1,params_abs)
+            target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
 
-        if is_target_behind_menu_then_adjust_y(target_xy, boxes_rel_sorted):
-            my_mouse_move(target_xy,params_abs['xywh'])
-            my_mouse_click()
+        if is_target_behind_menu(target_xy, boxes_rel):
+            target_xy[1] -= 50
 
-        my_mouse_click()  # single click
+        my_mouse_move(target_xy,params_abs['xywh'])
+        my_mouse_click()
 
         target_xy_previous = target_xy
 
@@ -243,7 +243,7 @@ def main(count=None):
 def test():
     boxes_rel_sorted = [{'class': 'res3', 'confidence': 0.68, 'box': [1039, 121, 1294, 499], 'center': (1166, 310)}, {'class': 'menu', 'confidence': 0.9, 'box': [343, 696, 957, 757], 'center': (650, 726)}]
     params_abs = {'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
-    target_xy = mouse_move_to_result_coordinates(boxes_rel_sorted, 0, params_abs)
+    target_xy = to_result_coordinates(boxes_rel_sorted, 0, params_abs)
     pass
 
 if __name__ == "__main__":
@@ -255,6 +255,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(100)
+        main(5)
         # test()
     # go_home()
