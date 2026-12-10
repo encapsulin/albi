@@ -187,13 +187,15 @@ def unstuck(window,target_xy):
 
 from libs.get_box_coordinates import *
 
-def main(count=10):
+def main(count=None):
     time_start = time.time()
 
     target_xy = None
     target_xy_previous = None
-    config = my_config_read()
-    count = int(config['batch'])
+
+    if not count:
+        config = my_config_read()
+        count = int(config['batch'])
 
     #pyautogui.press("a")
 
@@ -204,7 +206,7 @@ def main(count=10):
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=640)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
 
-        pyautogui.press('space')
+        #pyautogui.press('space')
 
         if not boxes_rel_sorted or len(boxes_rel_sorted) == 1:
             continue
@@ -220,14 +222,10 @@ def main(count=10):
             target_xy = mouse_move_to_result_coordinates(boxes_rel_sorted, 1,params_abs)
 
         if is_target_behind_menu_then_adjust_y(target_xy, boxes_rel_sorted):
-            # my_mouse_move(target_xy[0] + params_abs['xywh']['x'], target_xy[1] + params_abs['xywh']['y'])
             my_mouse_move(target_xy,params_abs['xywh'])
             my_mouse_click()
 
-        # hover_ok = mouse_cursor_is_changed_in_position()  # check before clicking
         my_mouse_click()  # single click
-        # if hover_ok:
-        #     wait_for_resource_depleted()
 
         target_xy_previous = target_xy
 
@@ -250,6 +248,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main()
+        main(10)
         # test()
     # go_home()
