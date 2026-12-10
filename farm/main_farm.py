@@ -212,7 +212,7 @@ def main(count=None):
 
         #pyautogui.press('space')
 
-        if not boxes_rel_sorted or len(boxes_rel_sorted) == 1:
+        if not boxes_rel_sorted or len(boxes_rel_sorted) == 0:
             continue
 
         if get_box_coordinates(boxes_rel, "busy"):
