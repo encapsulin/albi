@@ -41,6 +41,7 @@ def click_btn_grey(boxes,params):
 #params = {'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
 def go_market_in(params):
     pyautogui.click()
+    time.sleep(1)
     return
 
     center_xy = params['center']
@@ -120,18 +121,6 @@ def go_market_out(params):
     pyautogui.press('a')
     time.sleep(5)
     return
-
-
-    count = 0
-    while count <=0:
-        count = count + 1
-        pyautogui.moveTo(center_abs_x-w/4+50,top_y,1)
-        pyautogui.rightClick()
-        time.sleep(1)
-
-    # time.sleep(7)
-    pyautogui.press('a')
-    time.sleep(5)
 
 def test():
     img, params = grab_screenshot()  # real screenshot
