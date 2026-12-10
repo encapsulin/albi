@@ -134,8 +134,8 @@ def call_mount_if_count_huge(count, huge=50):
 #     pyautogui.press('r')
 #     time.sleep(15)
 
-def cursor_is_target():
-    pass
+# def cursor_is_target():
+#     pass
 
 
 def mouse_move_to_result_coordinates(results_relative, index=0, params_abs= None):
@@ -150,21 +150,6 @@ def mouse_move_to_result_coordinates(results_relative, index=0, params_abs= None
     my_mouse_move(target, params_abs['xywh'])
     return target # no click here anymore
 
-def wait_for_resource_depleted():
-    count = 8
-
-    while count > 0:
-        count -= 1
-        print(
-            f"wait_for_resource_depleted {'*' * count}",
-            end="\r",
-            flush=True
-        )
-        pyautogui.press('space')
-        time.sleep(1)
-
-    print()
-
 def stuck_or_blocked(target_xy, target_xy_previous):
     if target_xy is None or target_xy_previous is None:
         return
@@ -173,13 +158,6 @@ def stuck_or_blocked(target_xy, target_xy_previous):
     x_old, y_old = target_xy_previous
     return abs(x - x_old) < 10 and abs(y - y_old) < 10
 
-YOLO_MODEL = "/opt/albi/best-farm.pt"
-
-def mouse_cursor_is_changed_in_position():
-    x,y = pyautogui.position()
-    img = my_screen_grab_part( x - 50, y - 50, 100, 100,relative=False)
-    boxes = main_yolo(img=img, model=YOLO_MODEL)
-    return boxes is not None and len(boxes) > 0
 
 def is_target_behind_menu_then_adjust_y(target_xy, results):
     if target_xy is None:
@@ -219,6 +197,8 @@ def unstuck(window,target_xy):
     pyautogui.rightClick()
     pass
 
+from libs.get_box_coordinates import *
+
 def main(count=10):
     time_start = time.time()
 
@@ -233,10 +213,16 @@ def main(count=10):
         print(f"count:{count}")
         count -= 1
         img,params_abs = grab_screenshot()  # real screenshot
-        boxes_rel = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
+        boxes_rel = main_yolo(img=img, model="/opt/albi/best-farm.pt", imgsz=640)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
+
         pyautogui.press('space')
+
         if not boxes_rel_sorted or len(boxes_rel_sorted) == 1:
+            continue
+
+        if get_box_coordinates(boxes_rel, "busy"):
+            time.sleep(1)
             continue
 
         target_xy = mouse_move_to_result_coordinates(boxes_rel_sorted, 0,params_abs)
@@ -250,10 +236,10 @@ def main(count=10):
             my_mouse_move(target_xy,params_abs['xywh'])
             my_mouse_click()
 
-        hover_ok = mouse_cursor_is_changed_in_position()  # check before clicking
+        # hover_ok = mouse_cursor_is_changed_in_position()  # check before clicking
         my_mouse_click()  # single click
-        if hover_ok:
-            wait_for_resource_depleted()
+        # if hover_ok:
+        #     wait_for_resource_depleted()
 
         target_xy_previous = target_xy
 
@@ -265,7 +251,6 @@ def main(count=10):
 
 def test():
     screen, params = grab_screenshot()  # real screenshot
-    # boxes = main_yolo(img=screen, model=YOLO_MODEL, imgsz=960)
 
 
 if __name__ == "__main__":

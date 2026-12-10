@@ -32,7 +32,7 @@ def calc_center_xywh(box):
     x1, y1, w, h = box
     return (round(x1 + w / 2), round(y1 + h / 2))
 
-from datetime import datetime
+
 from libs.my_img import img_save
 
 def main_yolo(img="", model="", imgsz=640):
