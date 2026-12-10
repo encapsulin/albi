@@ -213,7 +213,7 @@ def main(count=10):
         print(f"count:{count}")
         count -= 1
         img,params_abs = grab_screenshot()  # real screenshot
-        boxes_rel = main_yolo(img=img, model="/opt/albi/best-farm.pt", imgsz=640)
+        boxes_rel = main_yolo(img=img, model="/opt/albi/best-farm.pt", imgsz=960)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
 
         pyautogui.press('space')
