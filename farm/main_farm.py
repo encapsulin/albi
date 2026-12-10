@@ -203,6 +203,7 @@ def main(count=None):
 
     #pyautogui.press("a")
     screen = None#"/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/farm/log/20261210/12/122133.989529.window.png"
+    laizy_tracker = LazyTracker()
     while count > 0:
         print(f"count:{count}")
         count -= 1
@@ -213,8 +214,26 @@ def main(count=None):
         pyautogui.press('space')
 
         if not boxes_rel_sorted or len(boxes_rel_sorted) == 0:
-            time.sleep(1)
-            continue
+            direction = laizy_tracker.check((boxes_rel_sorted) )
+            print(direction)
+            if direction:
+                match direction:
+                    case "N":
+                        x = params_abs["center"][0]
+                        y = params_abs["center"][1] - 100
+                    case "S":
+                        x = params_abs["center"][0]
+                        y = params_abs["center"][1] + 100
+                    case "W":
+                        x = params_abs["center"][0] - 100
+                        y = params_abs["center"][1]
+                    case "E":
+                        x = params_abs["center"][0] + 100
+                        y = params_abs["center"][1]
+                    case _:
+                        x, y = params_abs["center"]
+            else:
+                continue
 
         if get_box_coordinates(boxes_rel, "busy"):
             print("busy")
@@ -246,6 +265,31 @@ def test():
     params_abs = {'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
     target_xy = to_result_coordinates(boxes_rel_sorted, 0, params_abs)
     pass
+
+class LazyTracker:
+    def __init__(self):
+        self.count_lazy = 0
+        self.index = 0
+        self.random_find = ["N", "S", "S", "N", "W", "E", "E", "W"]
+
+    def check(self, results=None):
+        reset = True
+        if results is None or len(results)==0:
+            reset = False
+
+        if reset:
+            self.count_lazy = 0
+            return None
+
+        self.count_lazy += 1
+
+        if self.count_lazy > 10:
+            direction = self.random_find[self.index % len(self.random_find)]
+            self.index += 1
+            self.count_lazy = 0
+            return direction
+
+        return None
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:

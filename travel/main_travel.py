@@ -262,9 +262,9 @@ if __name__ == "__main__":
             param = sys.argv[2]
         globals()[sys.argv[1]](param)
     else:
-        # go("road_farm")
+        go("road_farm")
         # go("road_market")
-        go_home()
+        # go_home()
 
         # go_farm _point2_3()
         # test()
