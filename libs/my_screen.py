@@ -45,7 +45,6 @@ def grab_screenshot(path_in="",params=None):
         if img is None:
             raise FileNotFoundError(f"Не удалось прочитать изображение: {path_in}")
 
-        return img
     else:
         img = my_screen_capture()
 

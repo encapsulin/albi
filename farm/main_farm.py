@@ -202,11 +202,11 @@ def main(count=None):
         count = int(config['batch'])
 
     #pyautogui.press("a")
-
+    screen = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/farm/log/20261210/12/122133.989529.window.png"
     while count > 0:
         print(f"count:{count}")
         count -= 1
-        img,params_abs = grab_screenshot()  # real screenshot
+        img,params_abs = grab_screenshot(path_in=screen)  # real screenshot
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=640)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
 
@@ -255,6 +255,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(10)
+        main(100)
         # test()
     # go_home()
