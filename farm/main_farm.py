@@ -217,7 +217,7 @@ def main(count=None):
         if not boxes_rel_sorted or len(boxes_rel_sorted) == 0:
             print(direction)
             if direction:
-                shift = 200
+                shift = 250
                 match direction:
                     case "N":
                         x = params_abs["center"][0]
