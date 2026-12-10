@@ -167,7 +167,7 @@ def is_target_behind_menu(target_xy, results):
             #target_xy[1] = menu_y1 -  50
             return menu_y1 -  50
 
-    return 0
+    return target_y
 
 from libs.my_screen import find_B
 #window={'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
