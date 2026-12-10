@@ -288,7 +288,7 @@ if __name__ == "__main__":
         globals()[sys.argv[1]]()
     else:
         # go_farm()
-        go_home()
+        # go_home()
         go_market()
 
         # go_farm _point2_3()
