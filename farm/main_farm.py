@@ -216,6 +216,7 @@ def main(count=None):
             continue
 
         if get_box_coordinates(boxes_rel, "busy"):
+            print("busy")
             time.sleep(1)
             continue
 
