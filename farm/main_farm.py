@@ -175,12 +175,12 @@ def unstuck(window,target_xy):
     print(f"unstuck({window},{target_xy})")
 
     x,y = find_B(window,target_xy)
-    print(f"({x},{y})")
+    # print(f"({x},{y})")
     pyautogui.moveTo(x,y)
     pyautogui.rightClick()
 
     x,y = find_B2(window,target_xy)
-    print(f"({x},{y})")
+    # print(f"({x},{y})")
     pyautogui.moveTo(x,y,1)
     pyautogui.rightClick()
 
@@ -217,7 +217,7 @@ def main(count=None):
         if not boxes_rel_sorted or len(boxes_rel_sorted) == 0:
             print(direction)
             if direction:
-                shift = 250
+                shift = params_abs/3
                 match direction:
                     case "N":
                         x = params_abs["center"][0]
@@ -235,10 +235,11 @@ def main(count=None):
                         x, y = params_abs["center"]
                 pyautogui.moveTo(x, y, 1)
                 pyautogui.rightClick()
+                time.sleep(1)
             continue
 
         if get_box_coordinates(boxes_rel, "busy"):
-            print("busy")
+            print("busy*****")
             time.sleep(1)
             continue
 
@@ -285,7 +286,7 @@ class LazyTracker:
 
         self.count_lazy += 1
 
-        if self.count_lazy > 10:
+        if self.count_lazy > 5:
             direction = self.random_find[self.index % len(self.random_find)]
             self.index += 1
             # self.count_lazy = 0

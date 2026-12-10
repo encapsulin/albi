@@ -60,12 +60,12 @@ def main_yolo(img="", model="", imgsz=640):
             # Превращаем координаты в целые числа для box [x1, y1, x2, y2]
             box_coords = [int(round(v)) for v in [x1, y1, x2, y2]]
 
-            print(f"Класс: {class_name}, Уверенность: {conf:.2f}, координаты: x1={box_coords[0]} y1={box_coords[1]} x2={box_coords[2]} y2={box_coords[3]}")
+            print(f"{class_name}, {conf:.2f}, x1={box_coords[0]} y1={box_coords[1]} x2={box_coords[2]} y2={box_coords[3]}")
 
             # Формируем объект и добавляем в общий список
             detections.append({
                 "class": class_name,
-                "confidence": round(conf, 2),
+                "confid": round(conf, 2),
                 "box": box_coords,
                 "center": calc_center_x1y1x2y2(box_coords)
             })
