@@ -250,7 +250,7 @@ def main(count=None):
             unstuck(params_abs,target_xy)
             target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
 
-        target_xy[1] -= is_target_behind_menu(target_xy, boxes_rel)
+        target_xy[1] = is_target_behind_menu(target_xy, boxes_rel)
 
         my_mouse_move(target_xy,params_abs['xywh'])
         my_mouse_click()
@@ -303,6 +303,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(50      )
+        main(50)
         # test()
     # go_home()
