@@ -36,17 +36,12 @@ def my_mouse_click():
     pyautogui.click()
     time.sleep(2)
 
-# def my_mouse_move(target_xy_rel,params_abs):
-#     #TODO: if target_x > params[w]/2 then target_x /=2
-#     # same for y
-#     pyautogui.moveTo(target_xy_rel[0] + params_abs['x'], target_xy_rel[1] + params_abs['y'],1)
-
 def my_mouse_move(target_xy_rel, params_abs):
     target_x, target_y = target_xy_rel
 
-    if target_x > params_abs["w"] / 3:
+    if target_x > params_abs["w"] :
         target_x /= 2
-    if target_y > params_abs["h"] / 3:
+    if target_y > params_abs["h"] :
         target_y /= 2
 
     pyautogui.moveTo(

@@ -69,45 +69,48 @@ def get_bottom_center(screen_file, boxes):
 
 from libs.my_config import my_config_read
 
+#boxes=[{'class': 'menu', 'confidence': 0.9, 'box': [341, 695, 965, 757], 'center': (653, 726)}, {'class': 'res3', 'confidence': 0.84, 'box': [1086, 417, 1293, 747], 'center': (1190, 582)}, {'class': 'res3', 'confidence': 0.77, 'box': [787, 239, 1077, 561], 'center': (932, 400)}, {'class': 'res3', 'confidence': 0.69, 'box': [1057, 150, 1293, 440], 'center': (1175, 295)}]
+#params={'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
 def farm_sort_center_filter(boxes_rel, params_abs):
     if boxes_rel is None or len(boxes_rel) == 0:
         return None
 
     config = my_config_read()
-    filter_out = config["farm_skip"] or []
+    raw_skip = config.get("farm_skip") or []
+    if isinstance(raw_skip, str):
+        raw_skip = [raw_skip]
+
+    filter_out = set(raw_skip) | {"menu", "busy"}
 
     # Исключаем указанные классы
-    boxes_rel = [
+    filtered_boxes = [
         box for box in boxes_rel
-        if box['class'] not in filter_out
+        if box.get("class") not in filter_out
     ]
 
-    if not boxes_rel:
+    if not filtered_boxes:
         return None
 
-    #params_abs - абсолютные параметры игрового окна на экране:
-    #{'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
-    # boxes - координаты обьектов относительно ишрового окна:
-    # [{'class': 'birch', 'confidence': 0.9, 'box': [599, 50, 809, 372], 'center': (704, 211)}, {'class': 'menu', 'confidence': 0.88, 'box': [345, 696, 977, 756], 'center': (661, 726)}, {'class': 'pine', 'confidence': 0.88, 'box': [1203, 198, 1292, 408], 'center': (1248, 303)}, {'class': 'pine', 'confidence': 0.71, 'box': [1001, 49, 1195, 284], 'center': (1098, 166)}]
-    cx = params_abs["xywh"]["w"] / 2
-    cy = params_abs["xywh"]["h"] / 2
-    sort_priority = ["res4", "res3", "res2"]
+    sort_priority = []  # ["res4", "res3", "res2"]
+    prio_map = {cls: idx for idx, cls in enumerate(sort_priority)}
+
+    cx = params_abs["xywh"]["w"] / 2.0
+    cy = params_abs["xywh"]["h"] / 2.0
+
     sorted_boxes = sorted(
-        boxes_rel,
+        filtered_boxes,
         key=lambda item: (
-            0 if item['class'] in sort_priority else 1,
-            sort_priority.index(item['class'])
-            if item['class'] in sort_priority else
+            0 if item["class"] in prio_map else 1,
+            prio_map.get(item["class"], 0),
             math.hypot(
-                (item['box'][0] + item['box'][2]) / 2 - cx,
-                item['box'][3] - cy
-            )
-        )
+                (item["box"][0] + item["box"][2]) / 2.0 - cx,
+                item["box"][3] - cy,
+            ),
+        ),
     )
 
     print("sorted:")
     print(sorted_boxes)
-
     return sorted_boxes
 
 screen_file = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/app/log/2026-11-18/screen_16-15-30.png"
@@ -125,7 +128,8 @@ def call_mount_if_count_huge(count, huge=50):
 
     pyautogui.press('space')
 
-
+# boxes_rel_sorted = [{'class': 'res3', 'confidence': 0.68, 'box': [1039, 121, 1294, 499], 'center': (1166, 310)}, {'class': 'menu', 'confidence': 0.9, 'box': [343, 696, 957, 757], 'center': (650, 726)}]
+# params_abs = {'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
 def mouse_move_to_result_coordinates(results_relative, index=0, params_abs= None):
     if index >= len(results_relative) :
         return
@@ -236,8 +240,10 @@ def main(count=None):
     print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
 
 def test():
-    screen, params = grab_screenshot()  # real screenshot
-
+    boxes_rel_sorted = [{'class': 'res3', 'confidence': 0.68, 'box': [1039, 121, 1294, 499], 'center': (1166, 310)}, {'class': 'menu', 'confidence': 0.9, 'box': [343, 696, 957, 757], 'center': (650, 726)}]
+    params_abs = {'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
+    target_xy = mouse_move_to_result_coordinates(boxes_rel_sorted, 0, params_abs)
+    pass
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
