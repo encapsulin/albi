@@ -226,10 +226,10 @@ def main(count=None):
                         x = params_abs["center"][0]
                         y = params_abs["center"][1] + shift
                     case "W":
-                        x = params_abs["center"][0] - shift
+                        x = params_abs["center"][0] - shift - shift/2
                         y = params_abs["center"][1]
                     case "E":
-                        x = params_abs["center"][0] + shift
+                        x = params_abs["center"][0] + shift + shift/2
                         y = params_abs["center"][1]
                     case _:
                         x, y = params_abs["center"]
