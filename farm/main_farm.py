@@ -27,9 +27,9 @@ def get_bottom_center(screen_file, boxes):
 
     # Задаем приоритет классов (чем меньше число, тем выше приоритет)
     class_priority = {
-        'pine': 0,
-        'nut': 1,
-        'birch': 2
+        'res4': 0,
+        'res3': 1,
+        'res2': 2
     }
     # Если какого-то класса нет в словаре, ему                 присваивается высокий индекс 99 (в конец)
     sorted_boxes = sorted(boxes, key=lambda x: class_priority.get(x['class'], 99))
@@ -91,7 +91,7 @@ def farm_sort_center_filter(boxes_rel, params_abs):
     # [{'class': 'birch', 'confidence': 0.9, 'box': [599, 50, 809, 372], 'center': (704, 211)}, {'class': 'menu', 'confidence': 0.88, 'box': [345, 696, 977, 756], 'center': (661, 726)}, {'class': 'pine', 'confidence': 0.88, 'box': [1203, 198, 1292, 408], 'center': (1248, 303)}, {'class': 'pine', 'confidence': 0.71, 'box': [1001, 49, 1195, 284], 'center': (1098, 166)}]
     cx = params_abs["xywh"]["w"] / 2
     cy = params_abs["xywh"]["h"] / 2
-    sort_priority = ["pine", "nut", "birch"]
+    sort_priority = ["res4", "res3", "res2"]
     sorted_boxes = sorted(
         boxes_rel,
         key=lambda item: (
