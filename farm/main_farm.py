@@ -125,18 +125,6 @@ def call_mount_if_count_huge(count, huge=50):
 
     pyautogui.press('space')
 
-# def go_home(center):
-#     print("go_home()")
-#     pyautogui.moveTo(center[0],center[1],1)
-#     pyautogui.rightClick()
-#     pyautogui.press('a')
-#     time.sleep(5)
-#     pyautogui.press('r')
-#     time.sleep(15)
-
-# def cursor_is_target():
-#     pass
-
 
 def mouse_move_to_result_coordinates(results_relative, index=0, params_abs= None):
     if index >= len(results_relative) :
@@ -213,7 +201,7 @@ def main(count=10):
         print(f"count:{count}")
         count -= 1
         img,params_abs = grab_screenshot()  # real screenshot
-        boxes_rel = main_yolo(img=img, model="/opt/albi/best-farm.pt", imgsz=640)
+        boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=640)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
 
         pyautogui.press('space')
