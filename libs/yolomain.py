@@ -65,7 +65,7 @@ def main_yolo(img="", model="", imgsz=640):
             # Формируем объект и добавляем в общий список
             detections.append({
                 "class": class_name,
-                "confid": round(conf, 2),
+                "confidence": round(conf, 2),
                 "box": box_coords,
                 "center": calc_center_x1y1x2y2(box_coords)
             })
