@@ -218,7 +218,7 @@ def main(count=None):
         if not boxes_rel_sorted or len(boxes_rel_sorted) == 0:
             print(direction)
             if direction:
-                shift = params_abs["xywh"]["h"]/3
+                shift = params_abs["xywh"]["h"]/4
                 match direction:
                     case "N":
                         x = params_abs["center"][0]
@@ -303,6 +303,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(50)
+        main(50  )
         # test()
     # go_home()
