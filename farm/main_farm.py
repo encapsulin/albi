@@ -234,7 +234,7 @@ def main(count=None):
                     case _:
                         x, y = params_abs["center"]
                 pyautogui.moveTo(x, y, 1)
-                my_mouse_click()
+                pyautogui.rightClick()
             continue
 
         if get_box_coordinates(boxes_rel, "busy"):
