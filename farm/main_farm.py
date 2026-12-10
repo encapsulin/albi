@@ -224,7 +224,7 @@ def main(count=None):
 
         if (len(boxes_rel_sorted) > 1 and stuck_or_blocked(target_xy, target_xy_previous)):
             unstuck(params_abs,target_xy)
-            target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
+            # target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
 
         if is_target_behind_menu(target_xy, boxes_rel):
             target_xy[1] -= 50
@@ -255,6 +255,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(5)
+        main(50)
         # test()
     # go_home()
