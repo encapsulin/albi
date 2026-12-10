@@ -226,7 +226,7 @@ def travel(road):
 # def go_market_out():  road = [ (295, 1),(295,1), (295,1),(0, 0),]
 
 
-def go_home():
+def go_home(param=None):
     print("go_home()")
     center = (1200, 400)
     pyautogui.moveTo(center[0],center[1],1)
@@ -262,9 +262,9 @@ if __name__ == "__main__":
             param = sys.argv[2]
         globals()[sys.argv[1]](param)
     else:
-        go("road_farm")
+        # go("road_farm")
         # go("road_market")
-        # go_home()
+        go_home()
 
         # go_farm _point2_3()
         # test()
