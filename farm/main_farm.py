@@ -132,7 +132,7 @@ def call_mount_if_count_huge(count, huge=50):
 # params_abs = {'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
 def to_result_coordinates(results_relative, index=0, params_abs= None):
     if index >= len(results_relative) :
-        return
+        index = 0
 
     if results_relative[index]['class'] == "menu":
         return
@@ -210,9 +210,10 @@ def main(count=None):
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=640)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
 
-        #pyautogui.press('space')
+        pyautogui.press('space')
 
         if not boxes_rel_sorted or len(boxes_rel_sorted) == 0:
+            time.sleep(1)
             continue
 
         if get_box_coordinates(boxes_rel, "busy"):

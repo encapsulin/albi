@@ -246,8 +246,10 @@ def go_home():
     time.sleep(20)
 
 def go_market():
-    print("go_market_in")
-    road = [(250, 0.6), (245, 0.8), (248, 0.8 ), (315, 0.25), (335, 0.6), (335, 0.6), (0, 0)]
+    print("go_market")
+    # road = [(250, 0.6), (245, 0.8), (248, 0.8 ), (315, 0.25), (335, 0.6), (335, 0.6), (0, 0)]
+    config = my_config_read()
+    road = config['road_market']
     travel(road)
     time.sleep(6)
 
@@ -262,11 +264,11 @@ def go_market_out():
     #time.sleep(3)
 
 from libs.my_config import my_config_read
-def go_farm_point():
+def go_farm():
     # go_market_out()
     # go_birchcopse()
     config = my_config_read()
-    road = config['checkpoint_farm']
+    road = config['road_farm']
     travel(road)
 
 def test_lymhurst_forestcross():
@@ -285,9 +287,10 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         globals()[sys.argv[1]]()
     else:
-        go_farm_point()
-        # go_home()
-        # go_market()
+        # go_farm()
+        go_home()
+        go_market()
+
         # go_farm _point2_3()
         # test()
         pass
