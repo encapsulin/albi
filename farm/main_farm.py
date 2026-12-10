@@ -222,7 +222,7 @@ def main(count=None):
 
         target_xy = to_result_coordinates(boxes_rel_sorted, 0, params_abs)
 
-        if (len(boxes_rel_sorted) > 1 and stuck_or_blocked(target_xy, target_xy_previous)):
+        if (len(boxes_rel_sorted) > 0 and stuck_or_blocked(target_xy, target_xy_previous)):
             unstuck(params_abs,target_xy)
             target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
 
@@ -255,6 +255,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(5)
+        main(500)
         # test()
     # go_home()
