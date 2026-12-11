@@ -36,11 +36,28 @@ def my_mouse_click():
     pyautogui.click()
     time.sleep(2)
 
+import math
 def my_mouse_move(target_xy_rel, params_abs):
     target_x, target_y = target_xy_rel
 
-    target_x = min(target_x, params_abs["w"] / 3)
-    target_y = min(target_y, params_abs["h"] / 3)
+    # центр окна (координаты относительно окна)
+    cx = params_abs["w"] / 2
+    cy = params_abs["h"] / 2
+    max_len = params_abs["h"] / 3
+
+    # вектор от центра окна до цели
+    dx = target_x - cx
+    dy = target_y - cy
+    length = math.hypot(dx, dy)
+
+    # если цель дальше h/3 от центра, укорачиваем вектор до h/3, сохраняя направление
+    if length > max_len:
+        k = max_len / length
+        dx *= k
+        dy *= k
+
+    target_x = cx + dx
+    target_y = cy + dy
 
     pyautogui.moveTo(
         target_x + params_abs["x"],

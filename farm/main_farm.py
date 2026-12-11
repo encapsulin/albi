@@ -241,7 +241,7 @@ def main(count=None):
 
         if get_box_coordinates(boxes_rel, "busy"):
             print("busy*****")
-            time.sleep(1)
+            time.sleep(2)
             continue
 
         target_xy = to_result_coordinates(boxes_rel_sorted, 0, params_abs)
