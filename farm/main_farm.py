@@ -286,7 +286,7 @@ class LazyTracker:
 
         self.count_lazy += 1
 
-        if self.count_lazy > 5:
+        if self.count_lazy > 3:
             direction = self.random_find[self.index % len(self.random_find)]
             self.index += 1
             # self.count_lazy = 0
