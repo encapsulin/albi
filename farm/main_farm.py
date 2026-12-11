@@ -282,7 +282,6 @@ class LazyTracker:
 
         if reset:
             self.count_lazy = 0
-            self.index = 0
             return None
 
         self.count_lazy += 1
