@@ -222,7 +222,7 @@ def main(count=None):
                 match direction:
                     case "N":
                         x = params_abs["center"][0]
-                        y = params_abs["center"][1] - shift
+                        y = params_abs["center"][1] - shift - shift/4
                     case "S":
                         x = params_abs["center"][0]
                         y = params_abs["center"][1] + shift
@@ -236,7 +236,7 @@ def main(count=None):
                         x, y = params_abs["center"]
                 pyautogui.moveTo(x, y, 0.5)
                 pyautogui.rightClick()
-                time.sleep(1)
+                time.sleep(2)
             continue
 
         if get_box_coordinates(boxes_rel, "busy"):
@@ -282,6 +282,7 @@ class LazyTracker:
 
         if reset:
             self.count_lazy = 0
+            self.index = 0
             return None
 
         self.count_lazy += 1

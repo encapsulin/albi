@@ -1,9 +1,5 @@
 from ultralytics import YOLO
-import time
-import json
-import os
-import cv2
-# from screenlib import grab_screenshot
+from libs.my_screen import grab_screenshot
 
 
 def results_gather(data, coords):
@@ -81,13 +77,13 @@ if __name__ == "__main__":
     cnt = 0
     fn = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/screen/birch/223400.097241.screen.jpg"
     # model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/app/maps/best.pt"
-    model = "/tmp/best.pt"
+    model = "/opt/albi/best_farm.pt"
 
-    while cnt < 1:
+    while cnt < 100:
         cnt = cnt + 1
-        #fn = grab_screenshot()
-        # res = main_yolo(fn=fn, imgsz=640, model=model)
-        res = main_yolo(img=fn, imgsz=960, model=model)
+        fn,params = grab_screenshot()
+        res = main_yolo(img=fn, imgsz=640, model=model)
+        # res = main_yolo(img=fn, imgsz=960, model=model)
         # res = main(fn="",imgsz=960,model=model_maps)
         print(res)
 
