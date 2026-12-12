@@ -211,10 +211,15 @@ def main(count=None):
         print(f"count:{count}")
         count -= 1
         img,params_abs = grab_screenshot(path_in=screen)  # real screenshot
-        boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=640)
+        boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=960)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
 
         pyautogui.press('space')
+
+        if get_box_coordinates(boxes_rel, "busy") or get_box_coordinates(boxes_rel, "fight"):
+            print("busy*****")
+            time.sleep(3)
+            continue
 
         direction = laizy_tracker.check(boxes_rel_sorted)
         if laizy_tracker.count_lazy > 20:
@@ -224,10 +229,7 @@ def main(count=None):
             my_mouse_move_direct_click(direction)
             continue
 
-        if get_box_coordinates(boxes_rel, "busy"):
-            print("busy*****")
-            time.sleep(2)
-            continue
+
 
         target_xy = to_result_coordinates(boxes_rel_sorted, 0, params_abs)
 
