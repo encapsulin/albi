@@ -11,8 +11,11 @@ START=$(date +%s)
 
 git pull
 
-sh ./run_farm.sh
-sh ./run_sell.sh
+python3 -m market.main_market main
+python3 -m travel.main_travel go road_farm
+python3 -m farm.main_farm main
+python3 -m travel.main_travel go_home
+python3 -m travel.main_travel go road_market
 
 ELAPSED=$(($(date +%s) - START))
 MINUTES=$((ELAPSED / 60))
