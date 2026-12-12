@@ -217,7 +217,7 @@ def main(count=None):
         pyautogui.press('space')
 
         direction = laizy_tracker.check(boxes_rel_sorted)
-        if laizy_tracker.count_lazy > 10:
+        if laizy_tracker.count_lazy > 20:
             print("laizy_tracker.count_lazy go home")
             break
         if direction:
