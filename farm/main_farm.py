@@ -217,13 +217,12 @@ def main(count=None):
         pyautogui.press('space')
 
         direction = laizy_tracker.check(boxes_rel_sorted)
+        if laizy_tracker.count_lazy > 10:
+            print("laizy_tracker.count_lazy go home")
+            break
         if direction:
             my_mouse_move_direct_click(direction)
             continue
-
-        if laizy_tracker.count_lazy > 30:
-            print("laizy_tracker.count_lazy go home")
-            break
 
         if get_box_coordinates(boxes_rel, "busy"):
             print("busy*****")
