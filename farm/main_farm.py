@@ -242,7 +242,7 @@ def main(count=None):
 
         target_xy_previous = target_xy
 
-        call_mount_if_count_huge(count,50)
+        call_mount_if_count_huge(count,250)
 
     # go_home(params['center'])
 
