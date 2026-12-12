@@ -79,7 +79,7 @@ if __name__ == "__main__":
     # model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/app/maps/best.pt"
     model = "/opt/albi/best_farm.pt"
 
-    while cnt < 100:
+    while cnt < 1:
         cnt = cnt + 1
         fn,params = grab_screenshot()
         res = main_yolo(img=fn, imgsz=640, model=model)

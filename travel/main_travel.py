@@ -284,7 +284,8 @@ if __name__ == "__main__":
         # test()
         # test_go_left()
         # go("birchcopse_farm_point1")
-        test_go_south()
+        go("road_stagborne_farm2")
+        # test_go_south()
         pass
 
 
