@@ -232,14 +232,14 @@ def main(count=None):
 
         target_xy = to_result_coordinates(boxes_rel_sorted, 0, params_abs)
 
-        if (boxes_rel_sorted and len(boxes_rel_sorted) > 0 and stuck_or_blocked(target_xy, target_xy_previous)):
+        if (boxes_rel_sorted and  len(boxes_rel_sorted) > 0 and stuck_or_blocked(target_xy, target_xy_previous)):
             unstuck(params_abs,target_xy)
             target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
 
-        target_xy[1] = is_target_behind_menu(target_xy, boxes_rel)
+        # target_xy[1] = is_target_behind_menu(target_xy, boxes_rel)
 
-        my_mouse_move(target_xy,params_abs['xywh'])
-        my_mouse_click()
+        if my_mouse_move(target_xy,params_abs['xywh']):
+            my_mouse_click()
 
         target_xy_previous = target_xy
 
@@ -288,6 +288,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(50  )
+        main(50)
         # test()
     # go_home()

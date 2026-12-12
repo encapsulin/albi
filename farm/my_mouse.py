@@ -31,6 +31,8 @@ def my_mouse_click():
 
 import math
 def my_mouse_move(target_xy_rel, params_abs):
+    if not target_xy_rel:
+        return False
     target_x, target_y = target_xy_rel
 
     # центр окна (координаты относительно окна)
@@ -57,16 +59,20 @@ def my_mouse_move(target_xy_rel, params_abs):
         target_y + params_abs["y"],
         duration=0.5,
     )
+    return True
 
 def my_mouse_xy():
     x,y = pyautogui.position()
     return x,y
 
 from libs.my_config import my_config_read
+from libs.my_screen import calc_center_xywh
 def my_mouse_move_direct_click(direction=None):
     if direction:
         config = my_config_read()
-        params_abs = config["window"]
+        params_abs = {}
+        params_abs['xywh'] = config["window"]
+        params_abs['center'] = calc_center_xywh(config["window"])
         shift = params_abs["xywh"]["h"] / 4
         match direction:
             case "N":
