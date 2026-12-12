@@ -1,12 +1,5 @@
 import random
-
-import cv2
-import numpy as np
-import os
-import time
-from datetime import datetime
 import pyautogui
-from PIL import Image
 
 
 def my_mouse_move_to(result, result_old):
@@ -68,6 +61,31 @@ def my_mouse_move(target_xy_rel, params_abs):
 def my_mouse_xy():
     x,y = pyautogui.position()
     return x,y
+
+from libs.my_config import my_config_read
+def my_mouse_move_direct_click(direction=None):
+    if direction:
+        config = my_config_read()
+        params_abs = config["window"]
+        shift = params_abs["xywh"]["h"] / 4
+        match direction:
+            case "N":
+                x = params_abs["center"][0]
+                y = params_abs["center"][1] - shift - shift / 4
+            case "S":
+                x = params_abs["center"][0]
+                y = params_abs["center"][1] + shift
+            case "W":
+                x = params_abs["center"][0] - shift - shift / 2
+                y = params_abs["center"][1]
+            case "E":
+                x = params_abs["center"][0] + shift + shift / 2
+                y = params_abs["center"][1]
+            case _:
+                x, y = params_abs["center"]
+        pyautogui.moveTo(x, y, 0.5)
+        pyautogui.rightClick()
+        time.sleep(2)
 
 import time
 def test():

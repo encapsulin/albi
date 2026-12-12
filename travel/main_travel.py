@@ -283,8 +283,8 @@ if __name__ == "__main__":
         # go_farm _point2_3()
         # test()
         # test_go_left()
-        # go("birchcopse_farm_point1")
-        test_go_south()
+        go("birchcopse_farm_point1")
+        # test_go_south()
         pass
 
 

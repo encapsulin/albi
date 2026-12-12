@@ -132,6 +132,8 @@ def call_mount_if_count_huge(count, huge=50):
 # boxes_rel_sorted = [{'class': 'res3', 'confidence': 0.68, 'box': [1039, 121, 1294, 499], 'center': (1166, 310)}, {'class': 'menu', 'confidence': 0.9, 'box': [343, 696, 957, 757], 'center': (650, 726)}]
 # params_abs = {'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
 def to_result_coordinates(results_relative, index=0, params_abs= None):
+    if not results_relative:
+        return
     if index >= len(results_relative) :
         index = 0
 
@@ -211,33 +213,17 @@ def main(count=None):
         img,params_abs = grab_screenshot(path_in=screen)  # real screenshot
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=640)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
-        direction = laizy_tracker.check(boxes_rel_sorted)
 
         pyautogui.press('space')
 
-        if not boxes_rel_sorted or len(boxes_rel_sorted) == 0:
-            print(direction)
-            if direction:
-                shift = params_abs["xywh"]["h"]/4
-                match direction:
-                    case "N":
-                        x = params_abs["center"][0]
-                        y = params_abs["center"][1] - shift - shift/4
-                    case "S":
-                        x = params_abs["center"][0]
-                        y = params_abs["center"][1] + shift
-                    case "W":
-                        x = params_abs["center"][0] - shift - shift/2
-                        y = params_abs["center"][1]
-                    case "E":
-                        x = params_abs["center"][0] + shift + shift/2
-                        y = params_abs["center"][1]
-                    case _:
-                        x, y = params_abs["center"]
-                pyautogui.moveTo(x, y, 0.5)
-                pyautogui.rightClick()
-                time.sleep(2)
+        direction = laizy_tracker.check(boxes_rel_sorted)
+        if direction:
+            my_mouse_move_direct_click(direction)
             continue
+
+        if laizy_tracker.count_lazy > 30:
+            print("laizy_tracker.count_lazy go home")
+            break
 
         if get_box_coordinates(boxes_rel, "busy"):
             print("busy*****")
@@ -289,7 +275,6 @@ class LazyTracker:
         if self.count_lazy > 3:
             direction = self.random_find[self.index % len(self.random_find)]
             self.index += 1
-            # self.count_lazy = 0
             return direction
 
         return None
