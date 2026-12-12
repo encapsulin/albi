@@ -118,8 +118,8 @@ def go_market_out(params):
     pyautogui.moveTo(center_abs_x - w / 4 - 50, center_abs_y, 1)
     pyautogui.rightClick()
     time.sleep(1)
-    pyautogui.press('a')
-    time.sleep(5)
+    # pyautogui.press('a')
+    # time.sleep(5)
     return
 
 def test():

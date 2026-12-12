@@ -244,8 +244,6 @@ def main(count=None):
 
         call_mount_if_count_huge(count,250)
 
-    # go_home(params['center'])
-
     print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
 
 def test():
