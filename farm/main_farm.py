@@ -204,7 +204,10 @@ def main(count=None):
         config = my_config_read()
         count = int(config['batch'])
 
-    #pyautogui.press("a")
+    pyautogui.press("a")
+    time.sleep(1)
+    pyautogui.press("space")
+
     screen = None#"/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/farm/log/20261210/12/122133.989529.window.png"
     laizy_tracker = LazyTracker()
     while count > 0:
@@ -216,10 +219,17 @@ def main(count=None):
 
         pyautogui.press('space')
 
-        if get_box_coordinates(boxes_rel, "busy") or get_box_coordinates(boxes_rel, "fight"):
-            print("busy*****")
+        if get_box_coordinates(boxes_rel, "busy") :
+            print("BUSY*****")
             time.sleep(3)
             continue
+
+        count_fight = 10
+        while get_box_coordinates(boxes_rel, "fight") and count_fight > 0:
+            count_fight -= 1
+            print("FIGHT*****")
+            pyautogui.press('space')
+            time.sleep(3)
 
         direction = laizy_tracker.check(boxes_rel_sorted)
         if laizy_tracker.count_lazy > 20:

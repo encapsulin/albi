@@ -6,7 +6,6 @@ if ! flock -n 9; then
     echo "loop is already running. Exiting."
     exit 1
 fi
-echo "loop started..."
 START=$(date +%s)
 
 git pull
