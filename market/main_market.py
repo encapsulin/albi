@@ -119,7 +119,7 @@ def go_market_out(params):
     pyautogui.rightClick()
     time.sleep(2)
     pyautogui.press('a')
-    time.sleep(5)
+    # time.sleep(5)
     return
 
 def test():
