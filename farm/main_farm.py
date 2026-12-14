@@ -202,9 +202,12 @@ def main(count=None):
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=960)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
 
-        if get_box_coordinates(boxes_rel, "btn") :
+        box_btn = get_box_coordinates(boxes_rel, "btn")
+        if box_btn :
             print("BTN*****")
-            time.sleep(3)
+            my_mouse_move(box_btn["center"], params_abs['xywh'])
+            my_mouse_click()
+            time.sleep(5)
             continue
 
         if get_box_coordinates(boxes_rel, "busy") and count_busy < 3:

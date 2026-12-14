@@ -79,7 +79,7 @@ if __name__ == "__main__":
     model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-22/weights/best.pt"
 
     cnt = 0
-    while cnt < 5:
+    while cnt < 3:
         cnt = cnt + 1
 
         fn,params = grab_screenshot()

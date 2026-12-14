@@ -196,7 +196,7 @@ def travel(road):
     for angle,distance in road:
         set_screen_mouse_angle_dist((angle,distance),params)
         pyautogui.rightClick()
-        time.sleep(1.5)
+        time.sleep(1.3)
     pyautogui.press('space')
 
 #     print("go_birchcopse")
