@@ -153,26 +153,8 @@ def stuck_or_blocked(target_xy, target_xy_previous):
     x_old, y_old = target_xy_previous
     return math.hypot(x - x_old, y - y_old) < 15
 
-
-def is_target_behind_menu(target_xy, results):
-    if target_xy is None:
-        return 0
-    target_x, target_y = target_xy
-
-    for detection in results:
-        if detection["class"] != "menu":
-            continue
-
-        x1, menu_y1, x2, menu_y2 = detection["box"]
-
-        if x1 <= target_x <= x2 and menu_y1 <= target_y <= menu_y2:
-            #target_xy[1] = menu_y1 -  50
-            return menu_y1 -  50
-
-    return target_y
-
 from libs.my_screen import find_B
-#window={'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
+# a  window={'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
 # target [1056, 228]
 def unstuck(window,target_xy):
     print(f"unstuck({window},{target_xy})")
@@ -210,6 +192,9 @@ def main(count=None):
 
     screen = None#"/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/farm/log/20261210/12/122133.989529.window.png"
     laizy_tracker = LazyTracker()
+    count_fight = 0
+    count_busy = 0
+
     while count > 0:
         print(f"count:{count}")
         count -= 1
@@ -217,24 +202,26 @@ def main(count=None):
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=960)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
 
-        pyautogui.press('space')
-
         if get_box_coordinates(boxes_rel, "btn") :
             print("BTN*****")
             time.sleep(3)
             continue
 
-        if get_box_coordinates(boxes_rel, "busy") :
+        if get_box_coordinates(boxes_rel, "busy") and count_busy < 3:
+            count_busy += 1
             print("BUSY*****")
+            pyautogui.press('space')
             time.sleep(3)
             continue
 
-        count_fight = 10
-        while get_box_coordinates(boxes_rel, "fight") and count_fight > 0:
-            count_fight -= 1
+        if get_box_coordinates(boxes_rel, "fight") and count_fight <5 :
+            count_fight += 1
             print("FIGHT*****")
             pyautogui.press('space')
             time.sleep(3)
+            continue
+
+        pyautogui.press('space')
 
         direction = laizy_tracker.check(boxes_rel_sorted)
         if laizy_tracker.count_lazy > 20:
@@ -244,18 +231,17 @@ def main(count=None):
             my_mouse_move_direct_click(direction)
             continue
 
-
-
         target_xy = to_result_coordinates(boxes_rel_sorted, 0, params_abs)
 
         if (boxes_rel_sorted and  len(boxes_rel_sorted) > 0 and stuck_or_blocked(target_xy, target_xy_previous)):
             unstuck(params_abs,target_xy)
             target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
 
-        # target_xy[1] = is_target_behind_menu(target_xy, boxes_rel)
 
         if my_mouse_move(target_xy,params_abs['xywh']):
             my_mouse_click()
+            count_fight = 0
+            count_busy = 0
 
         target_xy_previous = target_xy
 
