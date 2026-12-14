@@ -46,9 +46,21 @@ def img_save(img, fn):
 
     if isinstance(img, np.ndarray):
         cv2.imwrite(filepath, img)
+        # cv2.imwrite(filepath+".1.png", img, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+        # cv2.imwrite(filepath+".100.jpg",img, [cv2.IMWRITE_JPEG_QUALITY, 100] )
 
     elif isinstance(img, Image.Image):
         img.save(filepath)
+        # PNG: lossless
+        # img.save(filepath + ".0.png", format="PNG", compress_level=0)
+
+        # JPEG: maximum quality
+        # img.convert("RGB").save(
+        #     filepath + ".100.jpg",
+        #     format="JPEG",
+        #     quality=100,
+        #     subsampling=0
+        # )
 
     else:
         raise TypeError(f"Unsupported image type: {type(img)}")

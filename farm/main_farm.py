@@ -219,6 +219,11 @@ def main(count=None):
 
         pyautogui.press('space')
 
+        if get_box_coordinates(boxes_rel, "btn") :
+            print("BTN*****")
+            time.sleep(3)
+            continue
+
         if get_box_coordinates(boxes_rel, "busy") :
             print("BUSY*****")
             time.sleep(3)
