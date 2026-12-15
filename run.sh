@@ -11,7 +11,7 @@ START=$(date +%s)
 git pull
 
 python3 -m market.main_market main
-python3 -m travel.main_travel go road_stagborne_farm1
+python3 -m travel.main_travel go road_stagborne_fox
 python3 -m farm.main_farm main
 python3 -m travel.main_travel go_home
 python3 -m travel.main_travel go road_market
