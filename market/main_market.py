@@ -88,8 +88,11 @@ def sell_logs():
     boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
     # print(boxes)
     btn_logs = select_class(boxes,"btn_logs")
-    if btn_logs is None:
-        return
+    if btn_logs is None :
+        btn_logs = select_class(boxes, "btn_hide")
+        if btn_logs is None:
+            return
+
     results = find_a_line(boxes, btn_logs['box'])
     btn_sell = select_class(results, "btn_red")
     if btn_sell is None:

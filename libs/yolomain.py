@@ -69,21 +69,21 @@ def main_yolo(img="", model="", imgsz=640):
     if not detections:
         return []
 
-    print("detections:")
-    print(detections)
+    # print("detections:")
+    # print(detections)
     return detections
 
 if __name__ == "__main__":
-    # model = "/opt/albi/best_farm.pt"
+    model = "/opt/albi/best_sell.pt"
     # model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/app/maps/best.pt"
-    model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-23/weights/best.pt"
+    # model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-23/weights/best.pt"
 
     cnt = 0
-    while cnt < 3:
+    while cnt < 5:
         cnt = cnt + 1
 
         # fn,params = grab_screenshot()
-        fn = "/home/user/Pictures/train/farm/153723.888898.window.png"
+        fn = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/market/log/20261215/11/115200.032856.window.png"
 
         res = main_yolo(img=fn, imgsz=960, model=model)
         # res = main_yolo(img=fn, imgsz=960, model=model)
