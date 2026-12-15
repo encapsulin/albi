@@ -29,7 +29,7 @@ def select_class(items, class_name):
 #     return (width // 2, height // 2)
 
 def click_btn_grey(boxes,params):
-    btn = select_class(boxes,"btm_grey")
+    btn = select_class(boxes,"btn_grey")
     if btn is None:
         return
     xy = btn['center']
