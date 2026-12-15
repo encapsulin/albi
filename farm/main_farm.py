@@ -218,7 +218,7 @@ def main(count=None):
             time.sleep(3)
             continue
 
-        if get_box_coordinates(boxes_rel, "fight") and count_fight <5 :
+        while get_box_coordinates(boxes_rel, "fight") and count_fight <50 :
             count_fight += 1
             print("FIGHT*****")
             pyautogui.press('space')

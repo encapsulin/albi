@@ -193,10 +193,15 @@ def travel(road):
     # config = my_config_read()
     # params = {}
     # params['xywh'] = config["window"]
-    for angle,distance in road:
-        set_screen_mouse_angle_dist((angle,distance),params)
-        pyautogui.rightClick()
-        time.sleep(1.75)
+    for angle_distance_key in road:
+        if isinstance(angle_distance_key, str):
+            pyautogui.press(angle_distance_key)
+            time.sleep(1)
+        else:
+            angle, distance = angle_distance_key
+            set_screen_mouse_angle_dist((angle,distance),params)
+            pyautogui.rightClick()
+            time.sleep(1.75)
     pyautogui.press('space')
 
 #     print("go_birchcopse")[(125, 1), (60, 0.9), (45, 0.9),(50 , 0.9),(45 , 0.9),(0,0)#exit from lymhurst
