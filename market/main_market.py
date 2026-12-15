@@ -149,13 +149,12 @@ def detect_move_click(box_selector="", sleep=1):
 def if_login():
     count = 3
     while count > 0:
-        if not detect_move_click("btn_red", 5):
+        if not detect_move_click("btn_red", 6):
             count = 0
     pass
 
 def main():
     img,params = grab_screenshot()
-    if_login()
     go_market_in(params)
     select_sell_section()
     click_repair_if_any()
@@ -172,5 +171,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main()
+        # main()
+        if_login()
         # test()
