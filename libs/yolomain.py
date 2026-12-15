@@ -79,11 +79,11 @@ if __name__ == "__main__":
     # model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-23/weights/best.pt"
 
     cnt = 0
-    while cnt < 5:
+    while cnt < 1:
         cnt = cnt + 1
 
         # fn,params = grab_screenshot()
-        fn = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/market/log/20261215/11/115200.032856.window.png"
+        fn = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/market/log/20261215/13/130856.268112.window.png"
 
         res = main_yolo(img=fn, imgsz=960, model=model)
         # res = main_yolo(img=fn, imgsz=960, model=model)

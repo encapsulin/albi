@@ -292,6 +292,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(50)
+        main(100)
         # test()
     # go_home()
