@@ -1,5 +1,8 @@
 import sys
 from pathlib import Path
+
+
+
 # sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
 if PROJECT_ROOT not in sys.path:
@@ -186,10 +189,6 @@ def main(count=None):
         config = my_config_read()
         count = int(config['batch'])
 
-    pyautogui.press("a")
-    time.sleep(1)
-    pyautogui.press("space")
-
     screen = None#"/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/farm/log/20261210/12/122133.989529.window.png"
     laizy_tracker = LazyTracker()
     count_fight = 0
@@ -218,11 +217,11 @@ def main(count=None):
             time.sleep(3)
             continue
 
-        while get_box_coordinates(boxes_rel, "fight") and count_fight <50 :
+        if get_box_coordinates(boxes_rel, "fight") and count_fight <20 :
             count_fight += 1
             print("FIGHT*****")
             pyautogui.press('space')
-            time.sleep(3)
+            time.sleep(5)
             continue
 
         pyautogui.press('space')
@@ -250,6 +249,8 @@ def main(count=None):
         target_xy_previous = target_xy
 
         call_mount_if_count_huge(count,250)
+
+    pyautogui.press('space')
 
     print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
 
@@ -282,6 +283,8 @@ class LazyTracker:
             return direction
 
         return None
+
+from libs.tele import send_msg
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:

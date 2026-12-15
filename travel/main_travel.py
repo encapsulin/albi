@@ -196,7 +196,7 @@ def travel(road):
     for angle_distance_key in road:
         if isinstance(angle_distance_key, str):
             pyautogui.press(angle_distance_key)
-            time.sleep(1)
+            time.sleep(4)
         else:
             angle, distance = angle_distance_key
             set_screen_mouse_angle_dist((angle,distance),params)
@@ -212,18 +212,6 @@ def travel(road):
 # print("go_farm_point3")  road = [(160, 0.8),(160,  0.8) , (160,  0.8) ,# (160,  0.8),(90, 0.9),(90, 0.9),(10, 0.8),#(80, 0.9),
 # def go_market():#     # road = [(250, 0.6), (245, 0.8), (248, 0.8 ), (315, 0.25), (335, 0.6), (335, 0.6), (0, 0)]
 # def go_market_out():  road = [ (295, 1),(295,1), (295,1),(0, 0),]
-
-
-def go_home(param=None):
-    print("go_home()")
-    center = (1200, 400)
-    pyautogui.moveTo(center[0],center[1],1)
-    pyautogui.rightClick()
-    pyautogui.press('a')
-    time.sleep(5)
-    pyautogui.press('r')
-    time.sleep(20)
-
 
 from libs.my_config import my_config_read
 def go(where):
