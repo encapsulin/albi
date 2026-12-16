@@ -187,16 +187,14 @@ def main(count=None):
 
     if not count:
         config = my_config_read()
-        count = int(config['batch'])
+        count = int(config['time_limit'])
 
     screen = None#"/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/farm/log/20261210/12/122133.989529.window.png"
     laizy_tracker = LazyTracker()
     count_fight = 0
     count_busy = 0
 
-    while count > 0:
-        print(f"count:{count}")
-        count -= 1
+    while time.time() - time_start < count:
         img,params_abs = grab_screenshot(path_in=screen)  # real screenshot
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=960)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
@@ -248,7 +246,10 @@ def main(count=None):
 
         target_xy_previous = target_xy
 
-        call_mount_if_count_huge(count,250)
+        call_mount_if_count_huge(count,300)
+
+        remaining = count - (time.time() - time_start)
+        print(f"Осталось: {remaining:.1f} сек.")
 
     pyautogui.press('space')
 
@@ -295,6 +296,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(20)
+        main(30)
         # test()
     # go_home()

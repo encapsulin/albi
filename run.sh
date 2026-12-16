@@ -3,7 +3,7 @@
 LOCK_FILE="/tmp/loop.sh.lock"
 exec 9>"$LOCK_FILE"
 if ! flock -n 9; then
-    echo "loop is already running. Exiting."
+    echo "App is already running. Exiting."
     exit 1
 fi
 START=$(date +%s)
