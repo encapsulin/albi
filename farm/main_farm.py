@@ -253,7 +253,10 @@ def main(count=None):
 
     pyautogui.press('space')
 
-    print(f"Время: {(time.time() - time_start) / 60:.4f} мин = {time.time() - time_start:.4f} сек.")
+    elapsed = time.time() - time_start
+    minutes = int(elapsed // 60)
+    seconds = elapsed % 60
+    print(f"Время: {minutes}.{seconds:04.1f} мин")
 
 def test():
     boxes_rel_sorted = [{'class': 'res3', 'confidence': 0.68, 'box': [1039, 121, 1294, 499], 'center': (1166, 310)}, {'class': 'menu', 'confidence': 0.9, 'box': [343, 696, 957, 757], 'center': (650, 726)}]
