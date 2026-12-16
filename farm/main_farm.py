@@ -246,7 +246,7 @@ def main(count=None):
 
         target_xy_previous = target_xy
 
-        call_mount_if_count_huge(count,300)
+        # call_mount_if_count_huge(count,300)
 
         remaining = count - (time.time() - time_start)
         print(f"Осталось: {remaining:.1f} сек.")
