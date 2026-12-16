@@ -34,11 +34,8 @@ from libs.my_img import img_save
 def main_yolo(img="", model="", imgsz=640):
     print(f"main_yolo(model={model})")
     # Запускаем предсказание на новом изображении
-
     model = load_model(model)
-
     results = model(img, imgsz=imgsz, conf=0.5, verbose=False, save=False, exist_ok=True)
-
     img_save(results[0].plot(),"predict.png")
 
     detections = []  # Список для хранения объектов в формате JSON-массива
