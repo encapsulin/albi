@@ -206,7 +206,7 @@ def main(count=None):
     count_fight = 0
     count_busy = 0
     count_mount = 0
-    count_stuck = 0
+    count_lazy = 0
 
     while time.time() - time_start < count:
         remaining = count - (time.time() - time_start)
@@ -226,12 +226,20 @@ def main(count=None):
             continue
 
         box_busy = get_box_coordinates(boxes_rel, "busy")
+        if box_busy:
+            count_lazy = 0
+        else:
+            count_lazy += 1
+            print(f"count_lazy = {count_lazy}")
+            if count_lazy >= 10:
+                print("count_lazy >= 10: break")
+                break
+
         if box_busy and count_busy < 3 :
             count_busy += 1
             print("BUSY*****")
             pyautogui.press('space')
             time.sleep(3)
-            count_stuck = 0
             continue
 
         box_fight = get_box_coordinates(boxes_rel, "fight")
@@ -245,9 +253,6 @@ def main(count=None):
         pyautogui.press('space')
 
         direction = laizy_tracker.check(boxes_rel_sorted)
-        if laizy_tracker.count_lazy >= 20:
-            print("laizy_tracker.count_lazy go home")
-            break
         if direction:
             my_mouse_move_direct_click(direction)
             continue
@@ -257,10 +262,6 @@ def main(count=None):
         if (boxes_rel_sorted and len(boxes_rel_sorted) > 0 and stuck_or_blocked(target_xy, target_xy_previous)):
             unstuck(params_abs,target_xy)
             target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
-            count_stuck += 1
-        if count_stuck >= 10:
-            print("count_stuck >= 10: break")
-            break
 
         if my_mouse_move(target_xy,params_abs['xywh']):
             my_mouse_click()

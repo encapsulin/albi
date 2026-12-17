@@ -11,7 +11,7 @@ START=$(date +%s)
 git pull
 
 python3 -m market.main_market main
-python3 -m travel.main_travel go road_stagborne_nut2
+python3 -m travel.main_travel go road_stagborne_nut1
 python3 -m farm.main_farm main
 python3 -m teleport.teleport main
 python3 -m market.main_market if_login
@@ -22,4 +22,4 @@ MINUTES=$((ELAPSED / 60))
 SECS=$((ELAPSED % 60))
 printf "Execution time: %02d:%02d (mm:ss)\n" "$MINUTES" "$SECS"
 
-./libs/tele.py "run.sh complete"
+./libs/tele.py "run.sh complete $(hostname)"
