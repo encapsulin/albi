@@ -188,10 +188,6 @@ def set_screen_mouse_angle_dist(angle_dist, params_screen):
     return mouse_x, mouse_y
 
 def travel(road):
-    #pyautogui.press('space')
-    # config = my_config_read()
-    # params = {}
-    # params['xywh'] = config["window"]
     for angle_distance_key in road:
         img, params = grab_screenshot()
         if isinstance(angle_distance_key, str):
@@ -199,10 +195,17 @@ def travel(road):
             time.sleep(4)
         else:
             angle, distance = angle_distance_key
-            set_screen_mouse_angle_dist((angle,distance),params)
-            pyautogui.rightClick()
-            time.sleep(1.75)
+            count = 1
+            if isinstance(distance, int):
+                count = distance
+                distance = 0.75
+            for i in range(count):
+                set_screen_mouse_angle_dist((angle,distance),params)
+                pyautogui.rightClick()
+                time.sleep(1.75)
     pyautogui.press('space')
+    pyautogui.click()
+    img, params = grab_screenshot()
 
 #     print("go_birchcopse")[(125, 1), (60, 0.9), (45, 0.9),(50 , 0.9),(45 , 0.9),(0,0)#exit from lymhurst
 #     print("go_farm_point1")
