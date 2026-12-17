@@ -89,7 +89,7 @@ def main(param=None):
             count = 30
             x = random.randint(-1, 1)
             y = random.randint(-1, 1)
-            pyautogui.move(x*300 , y*300)
+            pyautogui.move(x*500 , y*500)
             while count > 0:
                 count = count - 1
                 print(f"waiting {count}s before next teleport attempt")
