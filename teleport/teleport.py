@@ -98,7 +98,6 @@ def main(param=None):
 
 
     print("FAILED **********")
-    send_msg("teleport failed")
     return False
 
 if __name__ == "__main__":

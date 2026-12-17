@@ -9,8 +9,12 @@ from libs.my_config import my_config_read
 
 import requests
 
+import os
+
+
 def send_msg(text):
     print(text)
+    print(os.getcwd())
     config = my_config_read()
     token = config["telepy"]["token"]
     chat_id = config["telepy"]["chat_id"]
