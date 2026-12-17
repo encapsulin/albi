@@ -60,10 +60,13 @@ def select_sell_section():
     img,params = grab_screenshot()  # real screenshot
     boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
     btn = select_class(boxes, "btn_sellsection")
+    if not btn:
+        return False
     xy = calc_center(btn['box'])
     pyautogui.moveTo(params['xywh']['x']+xy[0], params['xywh']['y']+xy[1], 1)
     pyautogui.click()
     time.sleep(1)
+    return True
 
 def click_repair_if_any():
     img,params = grab_screenshot()  # real screenshot
@@ -156,11 +159,13 @@ def if_login():
 def main():
     img,params = grab_screenshot()
     go_market_in(params)
-    # if not select_sell_section()
+    if not select_sell_section():
+        sys.exit(1)
     click_repair_if_any()
     while sell_logs():
         pass
     # go_market_out(params)
+    sys.exit(0)
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
