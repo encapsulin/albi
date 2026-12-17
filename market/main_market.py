@@ -156,7 +156,7 @@ def if_login():
 def main():
     img,params = grab_screenshot()
     go_market_in(params)
-    select_sell_section()
+    # if not select_sell_section()
     click_repair_if_any()
     while sell_logs():
         pass

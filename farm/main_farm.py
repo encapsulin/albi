@@ -73,49 +73,49 @@ def get_bottom_center(screen_file, boxes):
 
 from libs.my_config import my_config_read
 
-#boxes=[{'class': 'menu', 'confidence': 0.9, 'box': [341, 695, 965, 757], 'center': (653, 726)}, {'class': 'res3', 'confidence': 0.84, 'box': [1086, 417, 1293, 747], 'center': (1190, 582)}, {'class': 'res3', 'confidence': 0.77, 'box': [787, 239, 1077, 561], 'center': (932, 400)}, {'class': 'res3', 'confidence': 0.69, 'box': [1057, 150, 1293, 440], 'center': (1175, 295)}]
-#params={'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
-def farm_sort_center_filter(boxes_rel, params_abs):
-    if boxes_rel is None or len(boxes_rel) == 0:
-        return None
-
-    config = my_config_read()
-    raw_skip = config.get("farm_skip") or []
-    if isinstance(raw_skip, str):
-        raw_skip = [raw_skip]
-
-    filter_out = set(raw_skip) | {"menu", "busy"}
-
-    # Исключаем указанные классы
-    filtered_boxes = [
-        box for box in boxes_rel
-        if box.get("class") not in filter_out
-    ]
-
-    if not filtered_boxes:
-        return None
-
-    sort_priority = []  # ["res4", "res3", "res2"]
-    prio_map = {cls: idx for idx, cls in enumerate(sort_priority)}
-
-    cx = params_abs["xywh"]["w"] / 2.0
-    cy = params_abs["xywh"]["h"] / 2.0
-
-    sorted_boxes = sorted(
-        filtered_boxes,
-        key=lambda item: (
-            0 if item["class"] in prio_map else 1,
-            prio_map.get(item["class"], 0),
-            math.hypot(
-                (item["box"][0] + item["box"][2]) / 2.0 - cx,
-                item["box"][3] - cy,
-            ),
-        ),
-    )
-
-    print("sorted:")
-    print(sorted_boxes)
-    return sorted_boxes
+# #boxes=[{'class': 'menu', 'confidence': 0.9, 'box': [341, 695, 965, 757], 'center': (653, 726)}, {'class': 'wolf', 'confidence': 0.84, 'box': [1086, 417, 1293, 747], 'center': (1190, 582)}, {'class': 'nut', 'confidence': 0.77, 'box': [787, 239, 1077, 561], 'center': (932, 400)}, {'class': 'res3', 'confidence': 0.69, 'box': [1057, 150, 1293, 440], 'center': (1175, 295)}]
+# #params={'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
+# def farm_sort_center_filter(boxes_rel, params_abs):
+#     if boxes_rel is None or len(boxes_rel) == 0:
+#         return None
+#
+#     config = my_config_read()
+#     raw_skip = config.get("farm_skip") or []
+#     if isinstance(raw_skip, str):
+#         raw_skip = [raw_skip]
+#
+#     filter_out = set(raw_skip) | {"menu", "busy"}
+#
+#     # Исключаем указанные классы
+#     filtered_boxes = [
+#         box for box in boxes_rel
+#         if box.get("class") not in filter_out
+#     ]
+#
+#     if not filtered_boxes:
+#         return None
+#
+#     sort_priority = []  # ["res4", "res3", "res2"]
+#     prio_map = {cls: idx for idx, cls in enumerate(sort_priority)}
+#
+#     cx = params_abs["xywh"]["w"] / 2.0
+#     cy = params_abs["xywh"]["h"] / 2.0
+#
+#     sorted_boxes = sorted(
+#         filtered_boxes,
+#         key=lambda item: (
+#             0 if item["class"] in prio_map else 1,
+#             prio_map.get(item["class"], 0),
+#             math.hypot(
+#                 (item["box"][0] + item["box"][2]) / 2.0 - cx,
+#                 item["box"][3] - cy,
+#             ),
+#         ),
+#     )
+#
+#     print("sorted:")
+#     print(sorted_boxes)
+#     return sorted_boxes
 
 screen_file = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/app/log/2026-11-18/screen_16-15-30.png"
 boxes = [
@@ -188,6 +188,7 @@ def map_distance(box_rel, params_abs):
     return dist
     pass
 
+from libs.my_sort_boxes import *
 def main(count=None):
     time_start = time.time()
 
@@ -212,7 +213,7 @@ def main(count=None):
 
         img,params_abs = grab_screenshot(path_in=screen)  # real screenshot
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=960)
-        boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs)
+        boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs,["birch","busy"],["nut"])
 
         # TODO fix
         box_btn = get_box_coordinates(boxes_rel, "btn")
@@ -278,9 +279,18 @@ def main(count=None):
     print(f"Время: {minutes}.{seconds:04.1f} мин")
 
 def test():
-    boxes_rel_sorted = [{'class': 'res3', 'confidence': 0.68, 'box': [1039, 121, 1294, 499], 'center': (1166, 310)}, {'class': 'menu', 'confidence': 0.9, 'box': [343, 696, 957, 757], 'center': (650, 726)}]
+    # boxes_rel_sorted = [{'class': 'res3', 'confidence': 0.68, 'box': [1039, 121, 1294, 499], 'center': (1166, 310)}, {'class': 'menu', 'confidence': 0.9, 'box': [343, 696, 957, 757], 'center': (650, 726)}]
+    # params_abs = {'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
+    # target_xy = to_result_coordinates(boxes_rel_sorted, 0, params_abs)
+    boxes_rel = [
+        {'class': 'wolf', 'confidence': 0.9, 'box': [341, 695, 965, 757], 'center': (653, 726)},
+        {'class': 'nut', 'confidence': 0.84, 'box': [1086, 417, 1293, 747], 'center': (1190, 582)},
+        {'class': 'wolf', 'confidence': 0.77, 'box': [787, 239, 1077, 561], 'center': (932, 400)},
+        {'class': 'birch', 'confidence': 0.69, 'box': [1057, 150, 1293, 440], 'center': (1175, 295)},
+    ]
     params_abs = {'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
-    target_xy = to_result_coordinates(boxes_rel_sorted, 0, params_abs)
+    boxes_rel_sorted = farm_sort_center_filter(boxes_rel, params_abs,["birch","busy"],["nut"])
+
     pass
 
 class LazyTracker:
@@ -318,6 +328,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        main(300)
-        # test()
+        # main(300)
+        test()
     # go_home()
