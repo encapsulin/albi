@@ -34,7 +34,7 @@ def send_image(image_path, caption=""):
     print(result.json())
 
 def send_image(image_path, caption=""):
-    config = my_config_read()
+    config = my_config_read("./gitignore/config.json")
     token = config["telepy"]["token"]
     chat_id = config["telepy"]["chat_id"]
 
@@ -57,7 +57,7 @@ def send_image(image_path, caption=""):
 def send_msg(text):
     print(text)
     print(os.getcwd())
-    config = my_config_read()
+    config = my_config_read("./gitignore/config.json")
     token = config["telepy"]["token"]
     chat_id = config["telepy"]["chat_id"]
     url_req = "https://api.telegram.org/bot" + token + "/sendMessage?chat_id=" + chat_id + "&text=" + text
