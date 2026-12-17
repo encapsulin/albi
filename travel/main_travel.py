@@ -188,10 +188,10 @@ def set_screen_mouse_angle_dist(angle_dist, params_screen):
     return mouse_x, mouse_y
 
 def travel(road):
-    if isinstance(road, int):
+    if road.isdigit():
         for i in range(100):
             img, params = grab_screenshot()
-            set_screen_mouse_angle_dist((road, 0.75), params)
+            set_screen_mouse_angle_dist((int(road), 0.75), params)
             pyautogui.rightClick()
             time.sleep(1.75)
         return
@@ -242,7 +242,7 @@ if __name__ == "__main__":
             param = sys.argv[2]
         globals()[sys.argv[1]](param)
     else:
-        # go("190")
+        go("315")
         # go("road_farm")
         # go("road_market")
         # go_home()
@@ -251,7 +251,7 @@ if __name__ == "__main__":
         # test_go_left()
         # go("birchcopse_farm_point1")
         # go("road_stagborne_fox")
-        go("road_stagborne_nut1")
+        # go("road_stagborne_nut1")
         # test_go_south()
         pass
 
