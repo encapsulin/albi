@@ -9,8 +9,11 @@ from libs.my_config import my_config_read
 
 import requests
 
-def send_msg(text,token,chat_id):
+def send_msg(text):
     print(text)
+    config = my_config_read()
+    token = config["telepy"]["token"]
+    chat_id = config["telepy"]["chat_id"]
     url_req = "https://api.telegram.org/bot" + token + "/sendMessage?chat_id=" + chat_id + "&text=" + text
     result = requests.get(url_req)
     print(result.json)
@@ -19,5 +22,5 @@ if __name__ == "__main__":
     param = "."
     if len(sys.argv) > 1:
         param = sys.argv[1]
-    config = my_config_read()
-    send_msg(param,config["telepy"]["token"],config["telepy"]["chat_id"])
+
+    send_msg(param)

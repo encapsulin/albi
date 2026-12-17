@@ -65,6 +65,8 @@ def defend_until_safe():
             return True
     return False
 
+from libs.tele import send_msg
+
 def main(param=None):
     print("go_home()")
     pyautogui.moveTo(1200, 400, 1)
@@ -96,6 +98,7 @@ def main(param=None):
 
 
     print("FAILED **********")
+    send_msg("teleport failed")
     return False
 
 if __name__ == "__main__":
