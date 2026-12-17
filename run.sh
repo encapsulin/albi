@@ -31,5 +31,4 @@ SECS=$((ELAPSED % 60))
 printf "Execution time: %02d:%02d (mm:ss)\n" "$MINUTES" "$SECS"
 
 #./libs/tele.py send_image "run.sh complete $(hostname)"
-sleep 1
 ./libs/tele.py send_image "$(hostname)" "/tmp/predict.png"

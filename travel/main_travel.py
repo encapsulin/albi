@@ -213,8 +213,10 @@ def travel(road):
                 set_screen_mouse_angle_dist((angle,distance),params)
                 pyautogui.rightClick()
                 time.sleep(1.75)
-    pyautogui.press('space')
+
     pyautogui.click()
+    pyautogui.press('space')
+    time.sleep(1)
     img, params = grab_screenshot()
 
 #     print("go_birchcopse")[(125, 1), (60, 0.9), (45, 0.9),(50 , 0.9),(45 , 0.9),(0,0)#exit from lymhurst
