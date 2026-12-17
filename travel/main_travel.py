@@ -188,6 +188,14 @@ def set_screen_mouse_angle_dist(angle_dist, params_screen):
     return mouse_x, mouse_y
 
 def travel(road):
+    if isinstance(road, int):
+        for i in range(100):
+            img, params = grab_screenshot()
+            set_screen_mouse_angle_dist((road, 0.75), params)
+            pyautogui.rightClick()
+            time.sleep(1.75)
+        return
+
     for angle_distance_key in road:
         img, params = grab_screenshot()
         if isinstance(angle_distance_key, str):
@@ -199,6 +207,8 @@ def travel(road):
             if isinstance(distance, int):
                 count = distance
                 distance = 0.75
+                if angle == 0:
+                    distance = 0
             for i in range(count):
                 set_screen_mouse_angle_dist((angle,distance),params)
                 pyautogui.rightClick()
@@ -218,35 +228,11 @@ def travel(road):
 
 from libs.my_config import my_config_read
 def go(where):
-    config = my_config_read()
-    road = config[where]
-    travel(road)
-
-def test_go_south():
-    road = [
-          [135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9]
-        , [135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9]
-        , [135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9],[135,0.9]
-    ]
-    travel(road)
-    pass
-
-def test_go_north():
-    road = [
-          [315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9]
-        , [315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9]
-        , [315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9],[315,0.9]
-    ]
-    travel(road)
-    pass
-
-def test_go_left():
-    road = [
-          [270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9]
-        , [270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9]
-        , [270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9],[270,0.9]
-    ]
-    travel(road)
+    if not where.isdigit():
+        config = my_config_read()
+        travel(config[where])
+    else:
+        travel(where)
 
 ##########################
 if __name__ == "__main__":
@@ -256,15 +242,16 @@ if __name__ == "__main__":
             param = sys.argv[2]
         globals()[sys.argv[1]](param)
     else:
+        # go("190")
         # go("road_farm")
-        go("road_market")
+        # go("road_market")
         # go_home()
         # go_farm _point2_3()
         # test()
         # test_go_left()
         # go("birchcopse_farm_point1")
         # go("road_stagborne_fox")
-        # go("road_stagborne_nut2")
+        go("road_stagborne_nut1")
         # test_go_south()
         pass
 
