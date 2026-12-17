@@ -191,7 +191,7 @@ def travel(road):
     if isinstance(road, str) and road.isdigit():
         for i in range(100):
             img, params = grab_screenshot()
-            set_screen_mouse_angle_dist((int(road), 0.75), params)
+            set_screen_mouse_angle_dist((int(road), 0.7), params)
             pyautogui.rightClick()
             time.sleep(1.75)
         return
