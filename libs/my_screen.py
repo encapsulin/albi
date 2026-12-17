@@ -156,7 +156,7 @@ def find_B2(window, txty):
     px = -dy / length * direction
     py = dx / length * direction
 
-    # Смещение на 50 пикселей
+    # Смещение
     b2x = bx + px * 100
     b2y = by + py * 100
 
