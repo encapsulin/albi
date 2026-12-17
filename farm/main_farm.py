@@ -231,6 +231,7 @@ def main(count=None):
             print("BUSY*****")
             pyautogui.press('space')
             time.sleep(3)
+            count_stuck = 0
             continue
 
         box_fight = get_box_coordinates(boxes_rel, "fight")
@@ -257,11 +258,9 @@ def main(count=None):
             unstuck(params_abs,target_xy)
             target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
             count_stuck += 1
-            if count_stuck >= 10:
-                print("count_stuck >= 10: break")
-                break
-        else:
-            count_stuck = 0
+        if count_stuck >= 10:
+            print("count_stuck >= 10: break")
+            break
 
         if my_mouse_move(target_xy,params_abs['xywh']):
             my_mouse_click()
