@@ -135,6 +135,7 @@ import random
 import math
 # {'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
 def find_B2(window, txty):
+
     bx,by = window['center']
     tx,ty = txty
     tx = tx + window['xywh']['x']
@@ -150,6 +151,7 @@ def find_B2(window, txty):
 
     # Случайная сторона перпендикуляра
     direction = random.choice([-1, 1])
+    print(f"find_B2(): {direction} = random.choice([-1, 1])")
     # Перпендикулярный вектор
     px = -dy / length * direction
     py = dx / length * direction

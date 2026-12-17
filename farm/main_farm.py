@@ -164,12 +164,10 @@ def unstuck(window,target_xy):
     print(f"unstuck({window},{target_xy})")
 
     x,y = find_B(window,target_xy)
-    # print(f"({x},{y})")
     pyautogui.moveTo(x,y)
     pyautogui.rightClick()
 
     x,y = find_B2(window,target_xy)
-    # print(f"({x},{y})")
     pyautogui.moveTo(x,y,1)
     pyautogui.rightClick()
 
