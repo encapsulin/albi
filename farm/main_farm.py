@@ -206,6 +206,7 @@ def main(count=None):
     count_busy = 0
     count_mount = 0
     count_lazy = 0
+    count_stuck = 0
 
     while time.time() - time_start < count:
         remaining = count - (time.time() - time_start)
@@ -260,6 +261,10 @@ def main(count=None):
 
         if (boxes_rel_sorted and len(boxes_rel_sorted) > 0 and stuck_or_blocked(target_xy, target_xy_previous)):
             unstuck(params_abs,target_xy)
+            count_stuck += 1
+        else:
+            count_stuck = 0
+        if count_stuck > 1:
             target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
 
         if my_mouse_move(target_xy,params_abs['xywh']):
