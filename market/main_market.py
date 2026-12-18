@@ -15,8 +15,7 @@ if PROJECT_ROOT not in sys.path:
 from libs.my_screen import *
 from libs.yolomain import main_yolo
 
-YOLO_MODEL = "/opt/albi/best-market.pt"
-screen_file = "/home/user/Pictures/Screenshots/market/Screenshot from 2026-12-04 01-05-55.png"
+YOLO_MODEL = "/opt/albi/best_sell.pt"
 
 def calc_center(box):
     x1, y1, x2, y2 = box
@@ -30,7 +29,7 @@ def select_class(items, class_name):
 #     return (width // 2, height // 2)
 
 def click_btn_grey(boxes,params):
-    btn = select_class(boxes,"btm_grey")
+    btn = select_class(boxes,"btn_grey")
     if btn is None:
         return
     xy = btn['center']
@@ -41,6 +40,10 @@ def click_btn_grey(boxes,params):
 
 #params = {'xywh': {'x': 639, 'y': 68, 'w': 1280, 'h': 683}, 'center': (1279, 410)}
 def go_market_in(params):
+    pyautogui.click()
+    time.sleep(1)
+    return
+
     center_xy = params['center']
     w = params['xywh']['w']-10
     h = params['xywh']['h']
@@ -57,10 +60,13 @@ def select_sell_section():
     img,params = grab_screenshot()  # real screenshot
     boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
     btn = select_class(boxes, "btn_sellsection")
+    if not btn:
+        return False
     xy = calc_center(btn['box'])
     pyautogui.moveTo(params['xywh']['x']+xy[0], params['xywh']['y']+xy[1], 1)
     pyautogui.click()
     time.sleep(1)
+    return True
 
 def click_repair_if_any():
     img,params = grab_screenshot()  # real screenshot
@@ -85,8 +91,11 @@ def sell_logs():
     boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
     # print(boxes)
     btn_logs = select_class(boxes,"btn_logs")
-    if btn_logs is None:
-        return
+    if btn_logs is None :
+        btn_logs = select_class(boxes, "btn_hide")
+        if btn_logs is None:
+            return
+
     results = find_a_line(boxes, btn_logs['box'])
     btn_sell = select_class(results, "btn_red")
     if btn_sell is None:
@@ -114,18 +123,10 @@ def go_market_out(params):
 
     pyautogui.moveTo(center_abs_x - w / 4 - 50, center_abs_y, 1)
     pyautogui.rightClick()
-    time.sleep(1)
-
-    count = 0
-    while count <=3:
-        count = count + 1
-        pyautogui.moveTo(center_abs_x-w/4+50,top_y,1)
-        pyautogui.rightClick()
-        time.sleep(1)
-
-#     time.sleep(7)
-#     pyautogui.press('a')
-#     time.sleep(5)
+    time.sleep(2)
+    pyautogui.press('a')
+    # time.sleep(5)
+    return
 
 def test():
     img, params = grab_screenshot()  # real screenshot
@@ -136,14 +137,35 @@ def test():
     #     pass
     go_market_out(params)
 
+def detect_move_click(box_selector="", sleep=1):
+    img, params = grab_screenshot()
+    boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
+    box = select_class(boxes, box_selector)
+    if box:
+        xy = calc_center(box['box'])
+        pyautogui.moveTo(params['xywh']['x'] + xy[0], params['xywh']['y'] + xy[1], 0.5)
+        pyautogui.click()
+        time.sleep(sleep)
+        return True
+    return False
+
+def if_login():
+    count = 3
+    while count > 0:
+        if not detect_move_click("btn_red", 6):
+            count = 0
+    pass
+
 def main():
-    img,params = grab_screenshot()  # real screenshot
-    go_market_in(params)
-    select_sell_section()
+    # img,params = grab_screenshot()
+    # go_market_in(params)
+    if not select_sell_section():
+        sys.exit(1)
     click_repair_if_any()
     while sell_logs():
         pass
-    go_market_out(params)
+    # go_market_out(params)
+    sys.exit(0)
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
@@ -155,4 +177,5 @@ if __name__ == "__main__":
             func()
     else:
         main()
+        # if_login()
         # test()

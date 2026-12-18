@@ -46,9 +46,23 @@ def img_save(img, fn):
 
     if isinstance(img, np.ndarray):
         cv2.imwrite(filepath, img)
+        # cv2.imwrite(filepath+".1.png", img, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+        # cv2.imwrite(filepath+".100.jpg",img, [cv2.IMWRITE_JPEG_QUALITY, 100] )
+        cv2.imwrite("/tmp/predict.png", img)
 
     elif isinstance(img, Image.Image):
         img.save(filepath)
+        img.save("/tmp/predict.png")
+        # PNG: lossless
+        # img.save(filepath + ".0.png", format="PNG", compress_level=0)
+
+        # JPEG: maximum quality
+        # img.convert("RGB").save(
+        #     filepath + ".100.jpg",
+        #     format="JPEG",
+        #     quality=100,
+        #     subsampling=0
+        # )
 
     else:
         raise TypeError(f"Unsupported image type: {type(img)}")
@@ -58,9 +72,9 @@ def img_save(img, fn):
 
 from libs.my_config import my_config_read
 
-def my_img_crop(img):
-    config = my_config_read()
-    rect = config["window"]
+def my_img_crop(img,rect):
+    # config = my_config_read()
+    # rect = config["window"]
 
     x = int(rect["x"])
     y = int(rect["y"])
@@ -72,4 +86,4 @@ def my_img_crop(img):
     else:#PIL.Image.Image (Pillow)
         cropped = img.crop((x, y, x+w, y+h))
 
-    return cropped, rect
+    return cropped

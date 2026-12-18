@@ -1,9 +1,5 @@
 from ultralytics import YOLO
-import time
-import json
-import os
-import cv2
-# from screenlib import grab_screenshot
+from libs.my_screen import grab_screenshot
 
 
 def results_gather(data, coords):
@@ -32,27 +28,15 @@ def calc_center_xywh(box):
     x1, y1, w, h = box
     return (round(x1 + w / 2), round(y1 + h / 2))
 
-from datetime import datetime
+
 from libs.my_img import img_save
 
 def main_yolo(img="", model="", imgsz=640):
     print(f"main_yolo(model={model})")
     # Запускаем предсказание на новом изображении
-
     model = load_model(model)
-
     results = model(img, imgsz=imgsz, conf=0.5, verbose=False, save=False, exist_ok=True)
-
-    # if DEBUG:
-    #     day = datetime.now().strftime("%Y%m%d")
-    #     time = datetime.now().strftime("%H%M%S.%f")
-    #     time_H = datetime.now().strftime("%H")
-    #     output_path = f"log/{day}/{time_H}/{time}.predict.jpg"
-    #     os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    #     result_img = results[0].plot()
-    #     cv2.imwrite(output_path, result_img)
-    #     print(f"Predict: {output_path}")
-    img_save(results[0].plot(),"predict.jpg")
+    img_save(results[0].plot(),"predict.png")
 
     detections = []  # Список для хранения объектов в формате JSON-массива
 
@@ -69,7 +53,7 @@ def main_yolo(img="", model="", imgsz=640):
             # Превращаем координаты в целые числа для box [x1, y1, x2, y2]
             box_coords = [int(round(v)) for v in [x1, y1, x2, y2]]
 
-            print(f"Класс: {class_name}, Уверенность: {conf:.2f}, координаты: x1={box_coords[0]} y1={box_coords[1]} x2={box_coords[2]} y2={box_coords[3]}")
+            print(f"{class_name}, {conf:.2f}, x1={box_coords[0]} y1={box_coords[1]} x2={box_coords[2]} y2={box_coords[3]}")
 
             # Формируем объект и добавляем в общий список
             detections.append({
@@ -82,21 +66,24 @@ def main_yolo(img="", model="", imgsz=640):
     if not detections:
         return []
 
-    print("detections:")
-    print(detections)
+    # print("detections:")
+    # print(detections)
     return detections
 
 if __name__ == "__main__":
-    cnt = 0
-    fn = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/screen/birch/223400.097241.screen.jpg"
+    model = "/opt/albi/best_sell.pt"
     # model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/app/maps/best.pt"
-    model = "/tmp/best.pt"
+    # model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-23/weights/best.pt"
 
+    cnt = 0
     while cnt < 1:
         cnt = cnt + 1
-        #fn = grab_screenshot()
-        # res = main_yolo(fn=fn, imgsz=640, model=model)
+
+        # fn,params = grab_screenshot()
+        fn = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/market/log/20261215/13/130856.268112.window.png"
+
         res = main_yolo(img=fn, imgsz=960, model=model)
+        # res = main_yolo(img=fn, imgsz=960, model=model)
         # res = main(fn="",imgsz=960,model=model_maps)
         print(res)
 
