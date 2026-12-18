@@ -117,6 +117,7 @@ def find_B(window, x2y2):
     bx = x - 100 * dx / length
     by = y - 100 * dy / length
 
+    print(f"find_B1:({bx},{by})")
     return bx, by
 
 import random
@@ -148,11 +149,12 @@ def find_B2(window, txty):
     b2x = bx + px * 100
     b2y = by + py * 100
 
+    print(f"find_B2:({b2x},{b2y})")
     return b2x, b2y
 
 def find_B3(window, target_xy):
     x,y = target_xy[0]+ window['xywh']['x'],target_xy[1]+ window['xywh']['y']
-    print(f"({x},{y})")
+    print(f"find_B3:({x},{y})")
     return x,y
 
 def test():
