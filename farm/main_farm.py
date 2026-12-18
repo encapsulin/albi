@@ -232,7 +232,7 @@ def main(count=None):
             count_lazy += 1
             print(f"count_lazy = {count_lazy}")
             if count_lazy >= 20:
-                print("count_lazy >= 15: break")
+                print("count_lazy >= 20: break")
                 break
 
         if box_busy and count_busy < 3 :
