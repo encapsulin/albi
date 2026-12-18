@@ -63,18 +63,6 @@ def grab_screenshot(path_in="",params=None):
     return img, params
 
 
-# Map: {'box': [781, 261, 1762, 970], 'center': [1271, 615], 'width': 980, 'height': 708}
-# Diamond corners [top, right, bottom, left]: [[1271  261]
-#  [1762  615]
-#  [1271  970]
-#  [ 781  615]]
-map_corners = [
-    [1271, 261],
-    [1762, 615],
-    [1271, 970],
-    [781, 615]]
-
-
 import numpy
 from libs.my_img import img_crop,img_save
 from libs.my_config import my_config_read
@@ -174,5 +162,14 @@ def test():
     img = my_screen_capture()
 
 if __name__ == "__main__":
-    test()
-    pass
+    print(sys.argv) #['libs/my_screen.py', 'my_screen_capture']
+    if len(sys.argv) > 1:
+        argv_fn = sys.argv[1]
+        if len(sys.argv) > 2:
+            argv_param = sys.argv[2]
+            globals()[argv_fn](argv_param)
+        else:
+            globals()[argv_fn]()
+    else:
+        test()
+        pass

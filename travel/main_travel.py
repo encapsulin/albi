@@ -216,8 +216,8 @@ def travel(road):
 
     pyautogui.click()
     pyautogui.press('space')
-    time.sleep(2)
-    img, params = grab_screenshot()
+    # time.sleep(2)
+    # img, params = grab_screenshot()
 
 #     print("go_birchcopse")[(125, 1), (60, 0.9), (45, 0.9),(50 , 0.9),(45 , 0.9),(0,0)#exit from lymhurst
 #     print("go_farm_point1")
