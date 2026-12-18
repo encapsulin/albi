@@ -157,8 +157,8 @@ def if_login():
     pass
 
 def main():
-    img,params = grab_screenshot()
-    go_market_in(params)
+    # img,params = grab_screenshot()
+    # go_market_in(params)
     if not select_sell_section():
         sys.exit(1)
     click_repair_if_any()
