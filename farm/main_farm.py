@@ -264,7 +264,7 @@ def main(count=None):
             count_stuck += 1
         else:
             count_stuck = 0
-        if count_stuck > 1:
+        if count_stuck > 1 and len(boxes_rel_sorted) > 1:
             target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
 
         if my_mouse_move(target_xy,params_abs['xywh']):
