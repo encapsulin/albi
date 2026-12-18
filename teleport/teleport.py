@@ -11,7 +11,7 @@ from market.main_market import select_class
 
 MODEL_PATH = "/opt/albi/best_farm.pt"
 HOME_ATTEMPTS = 3        # максимум попыток телепорта
-TELEPORT_TIME = 15       # busy должен быть на экране не менее стольких секунд
+TELEPORT_TIME = 11       # busy должен быть на экране не менее стольких секунд
 BUSY_GRACE = 5           # сколько ещё ждать появления busy, если его не видно
 FIGHT_CHECKS = 15        # максимум проверок в режиме защиты
 
