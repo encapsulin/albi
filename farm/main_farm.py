@@ -231,7 +231,7 @@ def main(count=None):
         else:
             count_lazy += 1
             print(f"count_lazy = {count_lazy}")
-            if count_lazy >= 15:
+            if count_lazy >= 20:
                 print("count_lazy >= 15: break")
                 break
 
