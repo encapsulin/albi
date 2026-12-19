@@ -128,6 +128,12 @@ def main(param=None):
 
     for attempt in range(1, HOME_ATTEMPTS + 1):
         print(f"teleport attempt {attempt}/{HOME_ATTEMPTS}")
+
+        x = random.randint(-1, 1)
+        y = random.randint(-1, 1)
+        pyautogui.click(x * 500, y * 500)
+        time.sleep(2)
+
         t0 = start_teleport()
 
         result = wait_teleport(t0)
@@ -143,9 +149,6 @@ def main(param=None):
 
         if attempt < HOME_ATTEMPTS:
             count = 30
-            x = random.randint(-1, 1)
-            y = random.randint(-1, 1)
-            pyautogui.click(x * 500, y * 500)
             while count > 0:
                 count = count - 1
                 print(f"waiting {count}s before next teleport attempt")
