@@ -231,8 +231,8 @@ def main(count=None):
         else:
             count_lazy += 1
             print(f"count_lazy = {count_lazy}")
-            if count_lazy >= 25:
-                print("count_lazy >= 25: break")
+            if count_lazy >= 15:
+                print("count_lazy >= 15: break")
                 break
 
         if box_busy and count_busy < 3 :
@@ -243,8 +243,9 @@ def main(count=None):
             continue
 
         box_fight = get_box_coordinates(boxes_rel, "fight")
-        if box_fight and count_fight <20 and  map_distance(box_fight,params_abs)< 150:
+        if box_fight and count_fight <20 and map_distance(box_fight,params_abs)< 150:
             count_fight += 1
+            count_lazy = 0
             print("FIGHT*****")
             pyautogui.press('space')
             time.sleep(5)
