@@ -131,7 +131,7 @@ def main(param=None):
 
         x = random.randint(-1, 1)
         y = random.randint(-1, 1)
-        pyautogui.move(x * 500, y * 500)
+        pyautogui.move(x * 200, y * 200)
         pyautogui.click()
         time.sleep(2)
 
