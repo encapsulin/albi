@@ -155,7 +155,7 @@ def stuck_or_blocked(target_xy, target_xy_previous):
 
     x, y = target_xy
     x_old, y_old = target_xy_previous
-    return math.hypot(x - x_old, y - y_old) < 15
+    return math.hypot(x - x_old, y - y_old) < 20
 
 from libs.my_screen import find_B
 # a  window={'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
