@@ -230,11 +230,11 @@ def travel(road):
 
 from libs.my_config import my_config_read
 def go(where):
-    if not where.isdigit():
+    if where.isdigit():
+        travel(where)
+    else:
         config = my_config_read()
         travel(config[where])
-    else:
-        travel(where)
 
 ##########################
 if __name__ == "__main__":
@@ -245,14 +245,14 @@ if __name__ == "__main__":
         globals()[sys.argv[1]](param)
     else:
         # go("315")
-        go("road_market")
+        # go("road_market")
         # go_home()
         # go_farm _point2_3()
         # test()
         # test_go_left()
-        # go("birchcopse_farm_point1")
+        go("road_farm")
         # go("road_stagborne_fox")
-        go("road_stagborne_nut2")
+        # go("road_stagborne_nut2")
         # test_go_south()
         pass
 
