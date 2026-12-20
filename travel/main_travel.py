@@ -245,15 +245,11 @@ if __name__ == "__main__":
         globals()[sys.argv[1]](param)
     else:
         # go("315")
-        # go("road_market")
         # go_home()
-        # go_farm _point2_3()
-        # test()
-        # test_go_left()
+        go("road_market")
         go("road_farm")
-        # go("road_stagborne_fox")
-        # go("road_stagborne_nut2")
-        # test_go_south()
+        # go("road_redlake")
+        # test()
         pass
 
 
