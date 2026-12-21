@@ -36,6 +36,9 @@ import time
 from travel.main_travel import set_screen_mouse_angle_dist
 import pyautogui
 import random
+from libs.yolomain import main_yolo
+from libs.my_img import img_save
+
 def main():
     img, prev_img = None, None
     angle = 0
@@ -50,7 +53,12 @@ def main():
         set_screen_mouse_angle_dist((angle, 1), params)
         pyautogui.rightClick()
 
+        boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=960)
+        if get_box_coordinates(boxes_rel, "pine"):
+            img_save(img, 'pine.png')
+
         time.sleep(2)
+
     pass
 
 ##########################
