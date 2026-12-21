@@ -38,8 +38,9 @@ import pyautogui
 import random
 from libs.yolomain import main_yolo
 from libs.my_img import img_save
+from libs.get_box_coordinates import get_box_coordinates
 
-def main():
+def main(what="nut"):
     img, prev_img = None, None
     angle = 0
     while True:
@@ -54,9 +55,10 @@ def main():
         pyautogui.rightClick()
 
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=960)
-        if get_box_coordinates(boxes_rel, "pine"):
-            img_save(img, 'pine.png')
+        if get_box_coordinates(boxes_rel, what):
+            img_save(img, f"{what}.png")
 
+        pyautogui.press("space")
         time.sleep(2)
 
     pass

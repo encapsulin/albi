@@ -6,3 +6,5 @@ while [ "$count" -gt 0 ]; do
     count=$((count - 1))
     echo "=== Run $count ==="
 done
+
+./libs/tele.py send_msg "$(hostname) loop done"
