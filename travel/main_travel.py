@@ -160,7 +160,7 @@ def set_screen_mouse_angle_dist(angle_dist, params_screen):
     angle, distance = angle_dist
 
     # Convert normalized distance to pixels
-    distance_px = distance * (height / 2)
+    distance_px = distance * (height / 2 - height*0.1)
 
     # Convert angle to radians (0 = North, clockwise)
     rad = math.radians(angle % 360)
