@@ -46,7 +46,7 @@ def main(what="nut"):
     while True:
         prev_img = img
         img, params = grab_screenshot()
-        r = estimate_world_shift(prev_img,img)
+        r = estimate_world_shift(prev_img,img,center_mask_radius=200)
         print(r)
 
         if r is not None and r[0] < 0.05:
