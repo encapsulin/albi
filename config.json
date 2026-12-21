@@ -8,7 +8,7 @@
   "time_limit": 1500,
   "farm_skip": ["birch"],
   "road_market": [
-     [350,0.3],[320,2],[225,1],[315,1],[340,4],"a"
+     [350,0.3],[320,2],[225,1],[315,1],[340,5],"a"
   ],
     "road_farm": "@ref:road_stagborne_nut1",
     "road_redlake": [
