@@ -32,7 +32,7 @@ def calc_center_xywh(box):
 from libs.my_img import img_save
 
 def main_yolo(img="", model="", imgsz=640):
-    print(f"main_yolo(model={model})")
+    print(f"main_yolo({model})")
     # Запускаем предсказание на новом изображении
     model = load_model(model)
     results = model(img, imgsz=imgsz, conf=0.5, verbose=False, save=False, exist_ok=True)
@@ -71,16 +71,14 @@ def main_yolo(img="", model="", imgsz=640):
     return detections
 
 if __name__ == "__main__":
-    model = "/opt/albi/best_sell.pt"
-    # model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/app/maps/best.pt"
-    # model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-23/weights/best.pt"
+    model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-31/weights/best.pt"
 
     cnt = 0
     while cnt < 1:
         cnt = cnt + 1
 
         # fn,params = grab_screenshot()
-        fn = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/git/market/log/20261215/13/130856.268112.window.png"
+        fn = "/home/user/Pictures/train/data/export/obj_train_data/090048.382669.window.png"
 
         res = main_yolo(img=fn, imgsz=960, model=model)
         # res = main_yolo(img=fn, imgsz=960, model=model)

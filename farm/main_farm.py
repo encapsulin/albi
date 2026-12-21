@@ -155,7 +155,7 @@ def stuck_or_blocked(target_xy, target_xy_previous):
 
     x, y = target_xy
     x_old, y_old = target_xy_previous
-    return math.hypot(x - x_old, y - y_old) < 15
+    return math.hypot(x - x_old, y - y_old) < 20
 
 from libs.my_screen import find_B
 # a  window={'xywh': {'x': 626, 'y': 20, 'w': 1308, 'h': 786}, 'center': (1280, 413)}
@@ -206,6 +206,7 @@ def main(count=None):
     count_busy = 0
     count_mount = 0
     count_lazy = 0
+    count_stuck = 0
 
     while time.time() - time_start < count:
         remaining = count - (time.time() - time_start)
@@ -213,7 +214,7 @@ def main(count=None):
 
         img,params_abs = grab_screenshot(path_in=screen)  # real screenshot
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=960)
-        boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs,["birch","busy"],["nut"])
+        boxes_rel_sorted =  farm_sort_center_filter(boxes_rel,params_abs,["birch","busy"],["nut?"])
 
         # TODO fix
         box_btn = get_box_coordinates(boxes_rel, "btn")
@@ -230,8 +231,8 @@ def main(count=None):
         else:
             count_lazy += 1
             print(f"count_lazy = {count_lazy}")
-            if count_lazy >= 15:
-                print("count_lazy >= 15: break")
+            if count_lazy >= 16:
+                print("count_lazy >= 16: break")
                 break
 
         if box_busy and count_busy < 3 :
@@ -242,8 +243,9 @@ def main(count=None):
             continue
 
         box_fight = get_box_coordinates(boxes_rel, "fight")
-        if box_fight and count_fight <20 and  map_distance(box_fight,params_abs)< 150:
+        if box_fight and count_fight <20 and map_distance(box_fight,params_abs)< 150:
             count_fight += 1
+            count_lazy = 0
             print("FIGHT*****")
             pyautogui.press('space')
             time.sleep(5)
@@ -260,6 +262,10 @@ def main(count=None):
 
         if (boxes_rel_sorted and len(boxes_rel_sorted) > 0 and stuck_or_blocked(target_xy, target_xy_previous)):
             unstuck(params_abs,target_xy)
+            count_stuck += 1
+        else:
+            count_stuck = 0
+        if count_stuck > 1 and len(boxes_rel_sorted) > 1:
             target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
 
         if my_mouse_move(target_xy,params_abs['xywh']):

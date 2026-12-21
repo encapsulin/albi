@@ -1,5 +1,8 @@
 from pathlib import Path
 import sys
+
+import pyautogui
+
 PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
@@ -125,6 +128,13 @@ def main(param=None):
 
     for attempt in range(1, HOME_ATTEMPTS + 1):
         print(f"teleport attempt {attempt}/{HOME_ATTEMPTS}")
+
+        x = random.randint(-1, 1)
+        y = random.randint(-1, 1)
+        pyautogui.move(x * 200, y * 200)
+        pyautogui.click()
+        time.sleep(2)
+
         t0 = start_teleport()
 
         result = wait_teleport(t0)
@@ -140,9 +150,6 @@ def main(param=None):
 
         if attempt < HOME_ATTEMPTS:
             count = 30
-            x = random.randint(-1, 1)
-            y = random.randint(-1, 1)
-            pyautogui.move(x * 500, y * 500)
             while count > 0:
                 count = count - 1
                 print(f"waiting {count}s before next teleport attempt")

@@ -15,7 +15,7 @@ if PROJECT_ROOT not in sys.path:
 from libs.my_screen import *
 from libs.yolomain import main_yolo
 
-YOLO_MODEL = "/opt/albi/best_sell.pt"
+
 
 def calc_center(box):
     x1, y1, x2, y2 = box
@@ -55,7 +55,7 @@ def go_market_in(params):
     pyautogui.moveTo(center_xy[0]+w/4,center_xy[1],1)
     pyautogui.click()
     time.sleep(2)
-
+YOLO_MODEL = "/opt/albi/best_sell.pt"
 def select_sell_section():
     img,params = grab_screenshot()  # real screenshot
     boxes = main_yolo(img=img, model=YOLO_MODEL, imgsz=960)
