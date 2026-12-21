@@ -303,7 +303,7 @@ class LazyTracker:
     def __init__(self):
         self.count_lazy = 0
         self.random_find = ["N", "S", "S", "N", "W", "E", "E", "W"]
-        self.index = random.randrange(len(self.random_find))
+        self.index = random.randint(0, len(self.random_find) - 1)
 
     def check(self, results=None):
         reset = True
