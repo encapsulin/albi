@@ -43,7 +43,7 @@ def main_yolo(img="", model="", imgsz=640):
     # Вывод информации об обнаруженных объектах в консоль
     for r in results:
         boxes = r.boxes  # Блоки с координатами
-        print(f"Найдено объектов: {len(boxes)}")
+        # print(f"Найдено объектов: {len(boxes)}")
         for box in boxes:
             cls_id = int(box.cls[0])  # ID класса
             conf = float(box.conf[0])  # Уверенность модели (confidence)

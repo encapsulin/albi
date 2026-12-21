@@ -10,17 +10,6 @@ from travel.maplib import *
 
 from libs.get_box_coordinates import *
 
-# result = [
-#     {'class': 'map', 'confidence': 0.93, 'box': [761, 78, 1756, 765]},
-#     {'class': 'pointer', 'confidence': 0.69, 'box': [1273, 386, 1295, 404]}
-# ]
-
-
-# def map_get_screenpx_for_direction_mapgrid1_mapgrid21(pointer_coordinates_mapgrid,new_coordinates_mapgrid,map_corners):
-#     ang = map_angle_from_to(pointer_coordinates_mapgrid, new_coordinates_mapgrid)
-#     point_map = map_calc_ray_from_grid([50,50],ang,map_corners)
-#     return map_to_px(point_map, map_corners)
-
 import random
 
 def map_random(map_corners):
@@ -86,30 +75,30 @@ def map_get_all_details():
     print(result["pointer"])
     return result
 
-def map_travel2(road):
-    checkpoint = road[0]
-    while checkpoint is not None:
-        map_details = map_get_all_details()
-        if map_details["pointer"] is None:
-            time.sleep(0.1)
-            continue
-
-        checkpoint = map_find_next_checkpoint(road, map_details["pointer"]["xy"])
-        if not checkpoint:
-            return
-
-        ang = map_angle_from_to( map_details["pointer"]["xy"], checkpoint)
-        mouse_map = map_calc_ray_from_grid(ang)
-
-        if map_distance(map_details["pointer"]["xy"], checkpoint) <= 3:
-            p = map_details["pointer"]["xy"]
-            e = map_calc_ray_from_grid(ang)
-            mouse_map = ((p[0] + e[0]) / 2, (p[1] + e[1]) / 2)
-
-        mouse_px = map_to_px(mouse_map, map_details["map"]["corners"])
-        print(f"Mouse:{mouse_map};{mouse_px}")
-        pyautogui.moveTo(mouse_px[0],mouse_px[1],1)
-        pyautogui.click()
+# def map_travel2(road):
+#     checkpoint = road[0]
+#     while checkpoint is not None:
+#         map_details = map_get_all_details()
+#         if map_details["pointer"] is None:
+#             time.sleep(0.1)
+#             continue
+#
+#         checkpoint = map_find_next_checkpoint(road, map_details["pointer"]["xy"])
+#         if not checkpoint:
+#             return
+#
+#         ang = map_angle_from_to( map_details["pointer"]["xy"], checkpoint)
+#         mouse_map = map_calc_ray_from_grid(ang)
+#
+#         if map_distance(map_details["pointer"]["xy"], checkpoint) <= 3:
+#             p = map_details["pointer"]["xy"]
+#             e = map_calc_ray_from_grid(ang)
+#             mouse_map = ((p[0] + e[0]) / 2, (p[1] + e[1]) / 2)
+#
+#         mouse_px = map_to_px(mouse_map, map_details["map"]["corners"])
+#         print(f"Mouse:{mouse_map};{mouse_px}")
+#         pyautogui.moveTo(mouse_px[0],mouse_px[1],1)
+#         pyautogui.click()
 
 def get_screen_center(img):
     height, width = img.shape[:2]
@@ -123,26 +112,26 @@ def get_mouse_angle(center_x, center_y, mouse_x, mouse_y):
     # print(angle, flush=True)
     return angle
 
-def get_screen_mouse_angle_dist():
-    img = grab_screenshot()
-    center_x, center_y = get_screen_center(img)
-
-    mouse_x, mouse_y = pyautogui.position()
-
-    angle = get_mouse_angle(
-        center_x, center_y,
-        mouse_x, mouse_y
-    )
-
-    distance = math.hypot(
-        mouse_x - center_x,
-        mouse_y - center_y
-    ) / center_y
-
-    distance = round(distance, 3)
-
-    print(f"({angle}, {distance}),", flush=True)
-    return (angle, distance)
+# def get_screen_mouse_angle_dist():
+#     img = grab_screenshot()
+#     center_x, center_y = get_screen_center(img)
+#
+#     mouse_x, mouse_y = pyautogui.position()
+#
+#     angle = get_mouse_angle(
+#         center_x, center_y,
+#         mouse_x, mouse_y
+#     )
+#
+#     distance = math.hypot(
+#         mouse_x - center_x,
+#         mouse_y - center_y
+#     ) / center_y
+#
+#     distance = round(distance, 3)
+#
+#     print(f"({angle}, {distance}),", flush=True)
+#     return (angle, distance)
 
 def set_screen_mouse_angle_dist(angle_dist, params_screen):
     if angle_dist is None:
@@ -160,7 +149,7 @@ def set_screen_mouse_angle_dist(angle_dist, params_screen):
     angle, distance = angle_dist
 
     # Convert normalized distance to pixels
-    distance_px = distance * (height / 2 - height*0.1)
+    distance_px = distance * (height / 2 - height*0.08)
 
     # Convert angle to radians (0 = North, clockwise)
     rad = math.radians(angle % 360)
@@ -191,7 +180,7 @@ def travel(road):
     if isinstance(road, str) and road.isdigit():
         for i in range(100):
             img, params = grab_screenshot()
-            set_screen_mouse_angle_dist((int(road), 0.7), params)
+            set_screen_mouse_angle_dist((int(road), 0.75), params)
             pyautogui.rightClick()
             time.sleep(1.75)
         return
@@ -246,8 +235,8 @@ if __name__ == "__main__":
     else:
         # go("315")
         # go_home()
-        go("road_market")
-        # go("road_farm")
+        # go("road_market")
+        go("road_farm")
         # go("road_redlake")
         # test()
         pass

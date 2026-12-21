@@ -214,7 +214,7 @@ def main(count=None):
 
         img,params_abs = grab_screenshot(path_in=screen)  # real screenshot
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=960)
-        boxes_rel_sorted =  farm_sort_center_filter(boxes_rel,params_abs,["birch","busy"],["nut?"])
+        boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs,["birch","busy"],["nut?"])
 
         # TODO fix
         box_btn = get_box_coordinates(boxes_rel, "btn")
@@ -302,8 +302,8 @@ def test():
 class LazyTracker:
     def __init__(self):
         self.count_lazy = 0
-        self.index = 0
         self.random_find = ["N", "S", "S", "N", "W", "E", "E", "W"]
+        self.index = random.randint(0, len(self.random_find) - 1)
 
     def check(self, results=None):
         reset = True
