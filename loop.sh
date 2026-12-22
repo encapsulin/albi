@@ -1,6 +1,20 @@
 #!/bin/sh
 
-count=3
+count=${1:-2}
+case $count in
+    ''|*[!0-9]*)
+        echo "Usage: $0 [non-negative integer count]" >&2
+        exit 2
+        ;;
+esac
+
+while [ "${count#0}" != "$count" ]; do
+    count=${count#0}
+done
+if [ -z "$count" ]; then
+    count=0
+fi
+
 while [ "$count" -gt 0 ]; do
     ./run.sh
     count=$((count - 1))
