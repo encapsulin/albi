@@ -30,7 +30,7 @@ def calc_center_xywh(box):
 
 from libs.my_img import *
 
-def grab_screenshot(path_in="",params=None):
+def grab_screenshot(path_in="",params=None,crop=True):
     print(f"grab_screenshot()")
     """
     Возвращает изображение BGR (как у cv2.imread).
@@ -51,12 +51,14 @@ def grab_screenshot(path_in="",params=None):
     if params is None:
         # img, xywh = cut_window(img)
         config = my_config_read()
-        img = my_img_crop(img,config["window"])
+        if crop:
+            img = my_img_crop(img,config["window"])
         params = {}
         params['xywh'] = config["window"]
         params['center'] = calc_center_xywh(config["window"])
     else:
-        img = img_crop(img,params)
+        if crop:
+            img = img_crop(img,params)
 
     img_save(img,'window.png')
 
@@ -156,6 +158,28 @@ def find_B3(window, target_xy):
     x,y = target_xy[0]+ window['xywh']['x'],target_xy[1]+ window['xywh']['y']
     print(f"find_B3:({x},{y})")
     return x,y
+
+import mss
+import mss.tools
+
+def screen_capture_xywh(xywh):
+
+    x,y,w,h = xywh
+
+    # Define the region box around the mouse
+    monitor = {
+        "top": x,
+        "left": y,
+        "width": w,
+        "height": h
+    }
+
+    # with_cursor=True captures the live system cursor
+    sct_img = None
+    with mss.MSS(with_cursor=False) as sct:
+        sct_img = sct.grab(monitor)
+        mss.tools.to_png(sct_img.rgb, sct_img.size)
+    return sct_img
 
 def test():
     # params = {"center":(1200,400)}

@@ -10,6 +10,7 @@ if PROJECT_ROOT not in sys.path:
 
 import pyautogui
 import math
+import random
 from farm.my_mouse import *
 from libs.my_screen import *
 from libs.yolomain import main_yolo
@@ -191,6 +192,7 @@ def map_distance(box_rel, params_abs):
 from libs.my_sort_boxes import *
 def main(count=None):
     time_start = time.time()
+    time_fight = None
 
     target_xy = None
     target_xy_previous = None
@@ -212,11 +214,12 @@ def main(count=None):
         remaining = count - (time.time() - time_start)
         print(f"Осталось: {remaining:.1f} сек.")
 
+        pyautogui.press('space')
+
         img,params_abs = grab_screenshot(path_in=screen)  # real screenshot
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=960)
-        boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs,["birch","busy"],["nut?"])
+        boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs,["birch","busy","fox"],["nut?"])
 
-        # TODO fix
         box_btn = get_box_coordinates(boxes_rel, "btn")
         if box_btn :
             print("BTN*****")
@@ -230,9 +233,9 @@ def main(count=None):
             count_lazy = 0
         else:
             count_lazy += 1
-            print(f"count_lazy = {count_lazy}")
-            if count_lazy >= 16:
-                print("count_lazy >= 16: break")
+            print(f"count_lazy =  {count_lazy}")
+            if count_lazy > 20 and laizy_tracker.search_target != "rnd":
+                print("count_lazy>20: break")
                 break
 
         if box_busy and count_busy < 3 :
@@ -243,15 +246,16 @@ def main(count=None):
             continue
 
         box_fight = get_box_coordinates(boxes_rel, "fight")
-        if box_fight and count_fight <20 and map_distance(box_fight,params_abs)< 150:
+        if box_fight and count_fight < 20 and map_distance(box_fight,params_abs) < 150:
             count_fight += 1
             count_lazy = 0
             print("FIGHT*****")
             pyautogui.press('space')
-            time.sleep(5)
+            time_fight = time.time()
+            time.sleep(10)
             continue
-
-        pyautogui.press('space')
+        # if time_fight is not None and time.time() - time_fight < 10  :#and boxes_rel[0]["class"]=="wolf":
+        #     continue
 
         direction = laizy_tracker.check(boxes_rel_sorted)
         if direction:
@@ -304,6 +308,11 @@ class LazyTracker:
         self.count_lazy = 0
         self.random_find = ["N", "S", "S", "N", "W", "E", "E", "W"]
         self.index = random.randint(0, len(self.random_find) - 1)
+        self.search_target = my_config_read().get("search_target", "sequence")
+        if self.search_target not in {"dir", "rnd"}:
+            raise ValueError(
+                "config 'search_target' must be either 'dir' or 'rnd'"
+            )
 
     def check(self, results=None):
         reset = True
@@ -317,8 +326,11 @@ class LazyTracker:
         self.count_lazy += 1
 
         if self.count_lazy > 1:
+            if self.search_target == "rnd":
+                self.index = random.randint(0, len(self.random_find) - 1)
+            else:
+                self.index += 1
             direction = self.random_find[self.index % len(self.random_find)]
-            self.index += 1
             return direction
 
         return None
@@ -334,6 +346,6 @@ if __name__ == "__main__":
         else:
             func()
     else:
-        # main(300)
-        test()
+        main(3000)
+        # test()
     # go_home()

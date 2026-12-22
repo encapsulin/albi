@@ -40,10 +40,17 @@ from libs.yolomain import main_yolo
 from libs.my_img import img_save
 from libs.get_box_coordinates import get_box_coordinates
 
+class ScanTracker:
+    def __init__(self):
+        self.angle =  0
+
 def main(what="nut"):
     img, prev_img = None, None
-    angle = 0
-    while True:
+    # angle = 0
+    count = 1
+    while count >0:
+        count -= 1
+
         prev_img = img
         img, params = grab_screenshot()
         r = estimate_world_shift(prev_img,img,center_mask_radius=200)
@@ -72,5 +79,6 @@ if __name__ == "__main__":
             param = sys.argv[2]
         globals()[sys.argv[1]](param)
     else:
-        main()
+        scanner = ScanTracker()
+        scanner.main()
         pass
