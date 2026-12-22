@@ -246,7 +246,7 @@ def main(count=None):
             continue
 
         box_fight = get_box_coordinates(boxes_rel, "fight")
-        if box_fight and count_fight <20 and map_distance(box_fight,params_abs)< 150:
+        if box_fight and count_fight < 20 and map_distance(box_fight,params_abs) < 150:
             count_fight += 1
             count_lazy = 0
             print("FIGHT*****")

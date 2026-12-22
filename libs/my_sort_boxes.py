@@ -75,12 +75,12 @@ def farm_sort_center_filter(boxes_rel, params_abs, raw_skip=None, priority=None)
     wolf_count = sum(1 for b in filtered if b.get("class") == "wolf")
     nut_count = sum(1 for b in filtered if b.get("class") == "nut")
 
-    if wolf_count != nut_count:
-        rare_first = ["wolf", "nut"] if wolf_count < nut_count else ["nut", "wolf"]
-        # Убираем старые позиции wolf/nut, чтобы задать новый порядок между ними
-        remaining = [cls for cls in base_priority if cls not in ("wolf", "nut")]
-        ordered = rare_first + remaining
-        prio_map = {cls: idx for idx, cls in enumerate(ordered)}
+    # if wolf_count != nut_count:
+    #     rare_first = ["wolf", "nut"] if wolf_count < nut_count else ["nut", "wolf"]
+    #     # Убираем старые позиции wolf/nut, чтобы задать новый порядок между ними
+    #     remaining = [cls for cls in base_priority if cls not in ("wolf", "nut")]
+    #     ordered = rare_first + remaining
+    #     prio_map = {cls: idx for idx, cls in enumerate(ordered)}
 
     # Центр окна в координатах скриншота (совпадает с center - (x, y) из params_abs)
     cx = params_abs["xywh"]["w"] / 2.0
