@@ -254,7 +254,7 @@ def main(count=None):
             time_fight = time.time()
             time.sleep(5)
             continue
-        if (time.time() - time_fight < 10) :#and boxes_rel[0]["class"]=="wolf":
+        if time_fight is not None and time.time() - time_fight < 10  :#and boxes_rel[0]["class"]=="wolf":
             continue
 
         direction = laizy_tracker.check(boxes_rel_sorted)
