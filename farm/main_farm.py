@@ -214,6 +214,8 @@ def main(count=None):
         remaining = count - (time.time() - time_start)
         print(f"Осталось: {remaining:.1f} сек.")
 
+        pyautogui.press('space')
+
         img,params_abs = grab_screenshot(path_in=screen)  # real screenshot
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=960)
         boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs,["birch","busy"],["nut?"])
@@ -255,7 +257,6 @@ def main(count=None):
         if (time.time() - time_fight < 10) and boxes_rel[0]["class"]=="wolf":
             continue
 
-        pyautogui.press('space')
 
         direction = laizy_tracker.check(boxes_rel_sorted)
         if direction:
