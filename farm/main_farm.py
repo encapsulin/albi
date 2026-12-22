@@ -252,10 +252,10 @@ def main(count=None):
             print("FIGHT*****")
             pyautogui.press('space')
             time_fight = time.time()
-            time.sleep(5)
+            time.sleep(10)
             continue
-        if time_fight is not None and time.time() - time_fight < 10  :#and boxes_rel[0]["class"]=="wolf":
-            continue
+        # if time_fight is not None and time.time() - time_fight < 10  :#and boxes_rel[0]["class"]=="wolf":
+        #     continue
 
         direction = laizy_tracker.check(boxes_rel_sorted)
         if direction:
