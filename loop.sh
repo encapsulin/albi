@@ -1,6 +1,6 @@
 #!/bin/sh
 
-count=2
+count=3
 while [ "$count" -gt 0 ]; do
     ./run.sh
     count=$((count - 1))
