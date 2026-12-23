@@ -15,6 +15,8 @@ if [ -z "$count" ]; then
     count=0
 fi
 
+./libs/tele.py send_msg "$(hostname) loop start"
+
 while [ "$count" -gt 0 ]; do
     ./run.sh
     count=$((count - 1))
