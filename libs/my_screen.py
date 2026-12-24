@@ -30,7 +30,7 @@ def calc_center_xywh(box):
 
 from libs.my_img import *
 
-def grab_screenshot(path_in="",params=None):
+def grab_screenshot(path_in="",params=None,crop=True):
     print(f"grab_screenshot()")
     """
     Возвращает изображение BGR (как у cv2.imread).
@@ -51,12 +51,14 @@ def grab_screenshot(path_in="",params=None):
     if params is None:
         # img, xywh = cut_window(img)
         config = my_config_read()
-        img = my_img_crop(img,config["window"])
+        if crop:
+            img = my_img_crop(img,config["window"])
         params = {}
         params['xywh'] = config["window"]
         params['center'] = calc_center_xywh(config["window"])
     else:
-        img = img_crop(img,params)
+        if crop:
+            img = img_crop(img,params)
 
     img_save(img,'window.png')
 
