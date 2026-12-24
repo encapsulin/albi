@@ -1,6 +1,6 @@
 {
     "window": {"x": 480, "y": 30, "w": 1440, "h": 940},
-  "time_limit": 1300,
+  "time_limit": 100,
   "search_target": "dir",
   "farm_skip": ["birch"],
   "road_market": [
