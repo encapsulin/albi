@@ -1,7 +1,9 @@
+import pyautogui
+
 from libs.my_screen import grab_screenshot
 from libs.yolomain import main_yolo
-from libs.fn_mouse import fn_mouse_move_click
-from libs.fn_boxes import fn_boxes_sort_vert
+from libs.fn_mouse import *
+from libs.fn_boxes import *
 from market.fn_select_class import *
 from market.fn_find_a_line import *
 import time
@@ -48,8 +50,16 @@ class Market:
 
     def infoOpen(self):
         print("infoOpen()")
+        pyautogui.press("i")
 
     def undress(self):
+        boxes = self.boxes()
+        boxes = select_class_items(boxes,"btn_item")
+        boxes = fn_boxes_sort_vert_horiz(boxes)
+        boxes = boxes[:-2]
+        for box in boxes:
+            fn_mouse_move_click(box["center"],delay=1,LR="R")
+
         print("undress()")
 
     def marketOpen(self):
@@ -65,10 +75,10 @@ class Market:
         print("infoClose()")
 
     def main(self):
-        market.sellAll()
-        market.marketClose()
+        # market.sellAll()
+        # market.marketClose()
         # market.infoOpen()
-        # market.undress()
+        market.undress()
         # market.marketOpen()
         # market.repairAll()
         # market.dress()
