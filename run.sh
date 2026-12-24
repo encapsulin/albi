@@ -10,7 +10,7 @@ START=$(date +%s)
 
 git pull
 
-python3 -m market.main_market main
+python3 -m market.main_market2 main
 if [ $? -eq 0 ]; then
     echo "Function returned True"
 else

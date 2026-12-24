@@ -50,3 +50,29 @@ def get_box_coordinates(result, key):
             }
 
     return None
+#boxes = [{'class': 'btn_item', 'confidence': 0.93, 'box': [1810, 483, 1880, 550], 'center': (1845, 516)}, {'class': 'btn_item', 'confidence': 0.91, 'box': [1718, 260, 1789, 327], 'center': (1754, 294)}, {'class': 'btn_item', 'confidence': 0.91, 'box': [1678, 485, 1745, 551], 'center': (1712, 518)}, {'class': 'btn_item', 'confidence': 0.91, 'box': [1608, 484, 1678, 551], 'center': (1643, 518)}, {'class': 'btn_item', 'confidence': 0.9, 'box': [1674, 550, 1744, 619], 'center': (1709, 584)}, {'class': 'btn_item', 'confidence': 0.89, 'box': [1746, 484, 1812, 549], 'center': (1779, 516)}, {'class': 'btn_item', 'confidence': 0.89, 'box': [1608, 552, 1676, 618], 'center': (1642, 585)}, {'class': 'btn_item', 'confidence': 0.88, 'box': [1814, 551, 1880, 620], 'center': (1847, 586)}, {'class': 'btn_item', 'confidence': 0.88, 'box': [1744, 550, 1813, 619], 'center': (1778, 584)}]
+#отфильтровать только самые верхние/левые/правые/нижние TLRB Top/Left/Right/Bottom
+# край, по которому сравниваем (меньшее значение = ближе к краю)
+
+
+def fn_boxes_filter_(boxes, TLRB=None, tol=0):
+    if not boxes or not TLRB:
+        return []
+
+    EDGE_KEY = {
+        "T": lambda b: b["box"][1],  # верхний край: min y1
+        "L": lambda b: b["box"][0],  # левый край:   min x1
+        "R": lambda b: -b["box"][2],  # правый край:  max x2
+        "B": lambda b: -b["box"][3],  # нижний край:  max y2
+    }
+    chosen = set()
+    for side in TLRB.upper():
+        if side not in EDGE_KEY:
+            raise ValueError(f"Неизвестная сторона: {side!r}, допустимы T, L, R, B")
+        key = EDGE_KEY[side]
+        best = min(key(b) for b in boxes)
+        for i, b in enumerate(boxes):
+            if key(b) <= best + tol:       # все боксы на крайней линии (с допуском tol)
+                chosen.add(i)
+
+    return [boxes[i] for i in sorted(chosen)]

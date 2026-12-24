@@ -13,14 +13,6 @@ def main(*param):
     market = Market()
     market.main()
 
-    # market.sellAll()
-    # market.marketClose()
-    # market.infoOpen()
-    # market.undress()
-    # market.marketOpen()
-    # market.repairAll()
-    # market.dress()
-    # market.infoClose()
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:

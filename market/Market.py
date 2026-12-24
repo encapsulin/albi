@@ -1,10 +1,15 @@
-from libs.my_screen import grab_screenshot
+import re
+import time
+
+from libs.my_screen import *
 from libs.my_config import my_config_read
 from libs.yolomain import main_yolo
 from libs.fn_mouse import *
 from libs.fn_boxes import *
 from market.fn_select_class import *
 from market.fn_find_a_line import *
+import cv2
+from rapidocr_onnxruntime import RapidOCR
 
 
 class Market:
@@ -12,19 +17,19 @@ class Market:
         self.YOLO_MODEL = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-38/weights/best.pt"
 
     def main(self):
-        self.marketOpen()
-        self.sellAll()
-        self.marketClose()
+        # self.marketOpen()
+        # self.sellAll()
+        # self.marketClose()
+        #
+        # self.inventoryOpen()
+        # self.undress()
+        # self.inventoryClose()
 
-        self.inventoryOpen()
-        self.undress()
-        self.inventoryClose()
+        # self.marketOpen()
+        # self.repairAll()
+        # self.marketClose()
 
-        self.marketOpen()
-        self.repairAll()
-        self.marketClose()
-
-        self.inventoryOpen()
+        # self.inventoryOpen()
         self.dress()
         self.inventoryClose()
 
@@ -90,16 +95,24 @@ class Market:
         y = window["y"] + window["h"] / 4
         fn_mouse_move_click((x,y))
 
+        # boxes = self.boxes()
+        # box_sell = select_class_item(boxes,"btn_sellsection")
+        # fn_mouse_move_click(box_sell["center"],delay=1)
+
+
     def repairAll(self):
         print("repairAll()")
         boxes = self.boxes("btn_grey")
         boxes = fn_boxes_sort_vert(boxes)
-        box = boxes[-2] #предпоследняя кнопка Repair All, перед Chat
+        boxes = fn_boxes_filter_(boxes,TLRB="R")
+        box = boxes[-1]
         fn_mouse_move_click(box["center"], delay=1, LR="L")
+        time.sleep(2)
 
         #confirm
         boxes = self.boxes("btn_grey")
-        box = boxes[0]  # предпоследняя кнопка Repair All, перед Chat
+        boxes = fn_boxes_filter_(boxes,TLRB="T")
+        box = boxes[0]
         fn_mouse_move_click(box["center"], delay=1, LR="L")
 
     def dress(self):
@@ -113,6 +126,18 @@ class Market:
     def inventoryClose(self):
         print("infoClose()")
         pyautogui.press("i")
+
+
+    def image_to_string(self, img):
+        ocr = RapidOCR()
+        _last_hash = None
+        _last_text = ""
+        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        h = hash(gray.tobytes())
+        if h != _last_hash:
+            result, _ = ocr(gray)
+            _last_text = " ".join(item[1] for item in result) if result else ""
+            _last_hash = h
 
 if __name__ == "__main__":
     Market().main()

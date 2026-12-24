@@ -159,6 +159,28 @@ def find_B3(window, target_xy):
     print(f"find_B3:({x},{y})")
     return x,y
 
+import mss
+import mss.tools
+
+def screen_capture_xywh(xywh):
+
+    x,y,w,h = xywh
+
+    # Define the region box around the mouse
+    monitor = {
+        "top": x,
+        "left": y,
+        "width": w,
+        "height": h
+    }
+
+    # with_cursor=True captures the live system cursor
+    sct_img = None
+    with mss.MSS(with_cursor=False) as sct:
+        sct_img = sct.grab(monitor)
+        mss.tools.to_png(sct_img.rgb, sct_img.size)
+    return sct_img
+
 def test():
     # params = {"center":(1200,400)}
     # target_xy = (1300,400)
