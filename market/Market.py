@@ -39,22 +39,12 @@ class Market:
             boxes = self.boxes()
             fn_mouse_move_click(select_class_item(boxes, "btn_red")["center"],delay=1)
 
-
-
         pass
 
     def marketClose(self):
         print("marketClose()")
-        img, params = grab_screenshot()  # real screenshot
-        boxes = main_yolo(img=img, model=self.YOLO_MODEL, imgsz=960)
-        btn = select_class(boxes, "btn_sellsection")
-        if not btn:
-            return False
-        # xy = calc_center(btn['box'])
-        # pyautogui.moveTo(params['xywh']['x'] + xy[0], params['xywh']['y'] + xy[1], 1)
-        # pyautogui.click()
-        # time.sleep(1)
-        return True
+        boxes = self.boxes()
+        fn_mouse_move_click(select_class_item(boxes, "btn_x")["center"], delay=1)
 
     def infoOpen(self):
         print("infoOpen()")
@@ -76,7 +66,7 @@ class Market:
 
     def main(self):
         market.sellAll()
-        # market.marketClose()
+        market.marketClose()
         # market.infoOpen()
         # market.undress()
         # market.marketOpen()
