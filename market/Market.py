@@ -53,6 +53,7 @@ class Market:
         pyautogui.press("i")
 
     def undress(self):
+        print("undress()")
         boxes = self.boxes()
         boxes = select_class_items(boxes,"btn_item")
         boxes = fn_boxes_sort_vert_horiz(boxes)
@@ -60,7 +61,7 @@ class Market:
         for box in boxes:
             fn_mouse_move_click(box["center"],delay=1,LR="R")
 
-        print("undress()")
+
 
     def marketOpen(self):
         print("marketOpen()")
@@ -70,18 +71,24 @@ class Market:
 
     def dress(self):
         print("dress()")
+        boxes = self.boxes()
+        boxes = select_class_items(boxes,"btn_item")
+        boxes = fn_boxes_sort_vert_horiz(boxes)
+        boxes = boxes[2:]
+        for box in boxes:
+            fn_mouse_move_click(box["center"],delay=1,LR="R")
 
     def infoClose(self):
         print("infoClose()")
 
     def main(self):
-        # market.sellAll()
-        # market.marketClose()
-        # market.infoOpen()
+        market.sellAll()
+        market.marketClose()
+        market.infoOpen()
         market.undress()
-        # market.marketOpen()
+        market.marketOpen()
         # market.repairAll()
-        # market.dress()
+        market.dress()
         # market.infoClose()
 
 if __name__ == "__main__":

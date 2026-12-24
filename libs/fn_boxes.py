@@ -3,16 +3,22 @@ def fn_boxes_sort_vert(boxes):
         return []
     return sorted(boxes, key=lambda box: box["center"][1])
 
+#boxes = [{'class': 'btn_item', 'confidence': 0.93, 'box': [1810, 483, 1880, 550], 'center': (1845, 516)}, {'class': 'btn_item', 'confidence': 0.91, 'box': [1718, 260, 1789, 327], 'center': (1754, 294)}, {'class': 'btn_item', 'confidence': 0.91, 'box': [1678, 485, 1745, 551], 'center': (1712, 518)}, {'class': 'btn_item', 'confidence': 0.91, 'box': [1608, 484, 1678, 551], 'center': (1643, 518)}, {'class': 'btn_item', 'confidence': 0.9, 'box': [1674, 550, 1744, 619], 'center': (1709, 584)}, {'class': 'btn_item', 'confidence': 0.89, 'box': [1746, 484, 1812, 549], 'center': (1779, 516)}, {'class': 'btn_item', 'confidence': 0.89, 'box': [1608, 552, 1676, 618], 'center': (1642, 585)}, {'class': 'btn_item', 'confidence': 0.88, 'box': [1814, 551, 1880, 620], 'center': (1847, 586)}, {'class': 'btn_item', 'confidence': 0.88, 'box': [1744, 550, 1813, 619], 'center': (1778, 584)}]
+# сортировать боксы сверху вниз, слева направо (если центры боксов на одной горизонтальной линии в пределах высоты боксов
 def fn_boxes_sort_vert_horiz(boxes):
     if not boxes:
         return []
 
     rows = []
     for box in fn_boxes_sort_vert(boxes):
-        _, y1, _, y2 = box["box"]
+        cy = box["center"][1]
+        h = box["box"][3] - box["box"][1]
+
         for row in rows:
-            _, row_y1, _, row_y2 = row[0]["box"]
-            if y1 <= row_y2 and y2 >= row_y1:
+            ref = row[0]                       # самый верхний бокс строки
+            ref_cy = ref["center"][1]
+            ref_h = ref["box"][3] - ref["box"][1]
+            if abs(cy - ref_cy) <= min(h, ref_h) / 2:
                 row.append(box)
                 break
         else:

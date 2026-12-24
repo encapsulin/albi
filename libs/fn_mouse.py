@@ -9,8 +9,13 @@ def fn_mouse_move(xy, delay=0.5):
     pass
 
 def fn_mouse_click(LR="L"):
-    pyautogui.click()
-    pass
+    print("fn_mouse_click()")
+    if LR == "L":
+        pyautogui.click()
+    elif LR == "R":
+        pyautogui.rightClick()
+    else:
+        raise ValueError("LR must be 'L' or 'R'")
 
 def fn_mouse_move_click(xy, delay=0.5,LR="L"):
     x,y = xy
