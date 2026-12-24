@@ -117,8 +117,8 @@ class Market:
         boxes = self.boxes("btn_grey")
         window = my_config_read()["window"]
         boxes = fn_boxes_sort_(boxes,TLRBC="C",window_center=box_center_xywh(window))
-        box = boxes[0]
-        fn_mouse_move_click(box["center"], delay=1, LR="L")
+        if len(boxes) > 0:
+            fn_mouse_move_click(boxes[0]["center"], delay=1, LR="L")
 
     def dress(self):
         print("dress()")
@@ -134,4 +134,4 @@ class Market:
 
 
 if __name__ == "__main__":
-    Market().repairAll()
+    Market().main()
