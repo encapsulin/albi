@@ -9,30 +9,37 @@ import time
 class Market:
     def __init__(self):
         self.market_list = []
+
+    def boxes(self):
+        img, params = grab_screenshot(crop=False)
         self.YOLO_MODEL = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-38/weights/best.pt"
+        boxes = main_yolo(img=img, model=self.YOLO_MODEL, imgsz=960)
+        return boxes
 
     def sellAll(self):
         print("sellAll()")
-        img, params = grab_screenshot(crop=False)
-        boxes = main_yolo(img=img, model=self.YOLO_MODEL, imgsz=960)
+        boxes = self.boxes()
         fn_mouse_move_click(select_class_item(boxes, "btn_sellsection")["center"],delay=1)
 
-        somethingToSell = True
-        count = 5
-        while somethingToSell and count > 0:
+        count = 1
+        while count > 0:
             count -= 1
-            boxes = main_yolo(img=img, model=self.YOLO_MODEL, imgsz=960)
+            boxes = self.boxes()
             boxes = fn_boxes_sort_vert(boxes)
             boxes_item = select_class_items(boxes, "btn_item")
 
             if len(boxes_item) <=2:
-                somethingToSell = False
                 break
-
+            # sell
             box_item = boxes_item[2]
-            boxes_line = find_a_line(boxes,box_item)
-            print(boxes_line)
-            fn_mouse_move_click(select_class_item(boxes_line, "btn_red")["center"],delay=1)
+            boxes = find_a_line(boxes,box_item)
+            print(boxes)
+            fn_mouse_move_click(select_class_item(boxes, "btn_red")["center"],delay=1)
+            #confirm
+            boxes = self.boxes()
+            fn_mouse_move_click(select_class_item(boxes, "btn_red")["center"],delay=1)
+
+
 
         pass
 
