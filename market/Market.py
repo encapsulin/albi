@@ -1,27 +1,45 @@
-import pyautogui
-
 from libs.my_screen import grab_screenshot
+from libs.my_config import my_config_read
 from libs.yolomain import main_yolo
 from libs.fn_mouse import *
 from libs.fn_boxes import *
 from market.fn_select_class import *
 from market.fn_find_a_line import *
-import time
+
 
 class Market:
     def __init__(self):
         self.market_list = []
 
-    def boxes(self):
+    def main(self):
+        market.marketOpen()
+        market.sellAll()
+        market.marketClose()
+
+        market.infoOpen()
+        market.undress()
+        market.infoClose()
+
+        market.marketOpen()
+        market.repairAll()
+        market.marketClose()
+
+        market.infoOpen()
+        market.dress()
+        market.infoClose()
+
+    def boxes(self, class_name=None):
         img, params = grab_screenshot(crop=False)
         self.YOLO_MODEL = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-38/weights/best.pt"
         boxes = main_yolo(img=img, model=self.YOLO_MODEL, imgsz=960)
+        if class_name is not None:
+            boxes = select_class_items(boxes, class_name)
         return boxes
 
     def sellAll(self):
         print("sellAll()")
-        boxes = self.boxes()
-        fn_mouse_move_click(select_class_item(boxes, "btn_sellsection")["center"],delay=1)
+        boxes = self.boxes("btn_sellsection")
+        fn_mouse_move_click(boxes[0]["center"],delay=1)
 
         count = 1
         while count > 0:
@@ -45,34 +63,44 @@ class Market:
 
     def marketClose(self):
         print("marketClose()")
-        boxes = self.boxes()
-        fn_mouse_move_click(select_class_item(boxes, "btn_x")["center"], delay=1)
+        boxes = self.boxes("btn_x")
+        fn_mouse_move_click(boxes[0]["center"], delay=1)
 
     def infoOpen(self):
         print("infoOpen()")
         pyautogui.press("i")
+        time.sleep(1)
 
     def undress(self):
         print("undress()")
-        boxes = self.boxes()
-        boxes = select_class_items(boxes,"btn_item")
+        boxes = self.boxes("btn_item")
         boxes = fn_boxes_sort_vert_horiz(boxes)
         boxes = boxes[:-2]
         for box in boxes:
             fn_mouse_move_click(box["center"],delay=1,LR="R")
 
-
-
     def marketOpen(self):
         print("marketOpen()")
+        window = my_config_read()["window"]
+        x = window["x"] + window["w"] / 2
+        y = window["y"] + window["h"] / 4
+        fn_mouse_move_click((x,y))
 
     def repairAll(self):
         print("repairAll()")
+        boxes = self.boxes("btn_grey")
+        boxes = fn_boxes_sort_vert(boxes)
+        box = boxes[-2] #предпоследняя кнопка Repair All, перед Chat
+        fn_mouse_move_click(box["center"], delay=1, LR="L")
+
+        #confirm
+        boxes = self.boxes("btn_grey")
+        box = boxes[0]  # предпоследняя кнопка Repair All, перед Chat
+        fn_mouse_move_click(box["center"], delay=1, LR="L")
 
     def dress(self):
         print("dress()")
-        boxes = self.boxes()
-        boxes = select_class_items(boxes,"btn_item")
+        boxes = self.boxes("btn_item")
         boxes = fn_boxes_sort_vert_horiz(boxes)
         boxes = boxes[2:]
         for box in boxes:
@@ -80,16 +108,7 @@ class Market:
 
     def infoClose(self):
         print("infoClose()")
-
-    def main(self):
-        market.sellAll()
-        market.marketClose()
-        market.infoOpen()
-        market.undress()
-        market.marketOpen()
-        # market.repairAll()
-        market.dress()
-        # market.infoClose()
+        pyautogui.press("i")
 
 if __name__ == "__main__":
     market = Market()
