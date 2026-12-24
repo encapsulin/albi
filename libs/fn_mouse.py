@@ -18,6 +18,8 @@ def fn_mouse_click(LR="L"):
         raise ValueError("LR must be 'L' or 'R'")
 
 def fn_mouse_move_click(xy, delay=0.5,LR="L"):
+    if xy is None:
+        return
     x,y = xy
     fn_mouse_move((x,y),delay)
     fn_mouse_click(LR)

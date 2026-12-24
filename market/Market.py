@@ -9,28 +9,30 @@ from market.fn_find_a_line import *
 
 class Market:
     def __init__(self):
-        self.market_list = []
+        self.YOLO_MODEL = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-38/weights/best.pt"
 
     def main(self):
-        market.marketOpen()
-        market.sellAll()
-        market.marketClose()
+        self.marketOpen()
+        self.sellAll()
+        self.marketClose()
 
-        market.infoOpen()
-        market.undress()
-        market.infoClose()
+        self.inventoryOpen()
+        self.undress()
+        self.inventoryClose()
 
-        market.marketOpen()
-        market.repairAll()
-        market.marketClose()
+        self.marketOpen()
+        self.repairAll()
+        self.marketClose()
 
-        market.infoOpen()
-        market.dress()
-        market.infoClose()
+        self.inventoryOpen()
+        self.dress()
+        self.inventoryClose()
+
+
+
 
     def boxes(self, class_name=None):
         img, params = grab_screenshot(crop=False)
-        self.YOLO_MODEL = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-38/weights/best.pt"
         boxes = main_yolo(img=img, model=self.YOLO_MODEL, imgsz=960)
         if class_name is not None:
             boxes = select_class_items(boxes, class_name)
@@ -38,10 +40,11 @@ class Market:
 
     def sellAll(self):
         print("sellAll()")
-        boxes = self.boxes("btn_sellsection")
-        fn_mouse_move_click(boxes[0]["center"],delay=1)
+        boxes = self.boxes()
+        box_sell = select_class_item(boxes,"btn_sellsection")
+        fn_mouse_move_click(box_sell["center"],delay=1)
 
-        count = 1
+        count = 5
         while count > 0:
             count -= 1
             boxes = self.boxes()
@@ -53,11 +56,12 @@ class Market:
             # sell
             box_item = boxes_item[2]
             boxes = find_a_line(boxes,box_item)
-            print(boxes)
-            fn_mouse_move_click(select_class_item(boxes, "btn_red")["center"],delay=1)
-            #confirm
-            boxes = self.boxes()
-            fn_mouse_move_click(select_class_item(boxes, "btn_red")["center"],delay=1)
+            box = select_class_item(boxes, "btn_red")
+            if box:
+                fn_mouse_move_click(box["center"],delay=1)
+                #confirm
+                boxes = self.boxes()
+                fn_mouse_move_click(select_class_item(boxes, "btn_red")["center"],delay=1)
 
         pass
 
@@ -66,7 +70,7 @@ class Market:
         boxes = self.boxes("btn_x")
         fn_mouse_move_click(boxes[0]["center"], delay=1)
 
-    def infoOpen(self):
+    def inventoryOpen(self):
         print("infoOpen()")
         pyautogui.press("i")
         time.sleep(1)
@@ -77,7 +81,7 @@ class Market:
         boxes = fn_boxes_sort_vert_horiz(boxes)
         boxes = boxes[:-2]
         for box in boxes:
-            fn_mouse_move_click(box["center"],delay=1,LR="R")
+            fn_mouse_move_click(box["center"],delay=0.1,LR="R")
 
     def marketOpen(self):
         print("marketOpen()")
@@ -104,12 +108,11 @@ class Market:
         boxes = fn_boxes_sort_vert_horiz(boxes)
         boxes = boxes[2:]
         for box in boxes:
-            fn_mouse_move_click(box["center"],delay=1,LR="R")
+            fn_mouse_move_click(box["center"],delay=0.1,LR="R")
 
-    def infoClose(self):
+    def inventoryClose(self):
         print("infoClose()")
         pyautogui.press("i")
 
 if __name__ == "__main__":
-    market = Market()
-    market.main()
+    Market().main()
