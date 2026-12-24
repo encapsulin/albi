@@ -113,3 +113,8 @@ def fn_boxes_filter_(boxes, TLRB=None, tol=0):
                 chosen.add(i)
 
     return [boxes[i] for i in sorted(chosen)]
+
+def box_center_xywh(box):
+    x = box["x"] + box["w"] / 2
+    y = box["y"] + box["h"] / 2
+    return (x,y)

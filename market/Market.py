@@ -1,6 +1,8 @@
 import re
 import time
 
+import pyautogui
+
 from libs.my_screen import *
 from libs.my_config import my_config_read
 from libs.yolomain import main_yolo
@@ -45,6 +47,8 @@ class Market:
 
     def sellAll(self):
         print("sellAll()")
+        # pyautogui.press("a")
+
         boxes = self.boxes()
         box_sell = select_class_item(boxes,"btn_sellsection")
         fn_mouse_move_click(box_sell["center"],delay=1)
@@ -111,7 +115,8 @@ class Market:
 
         #confirm
         boxes = self.boxes("btn_grey")
-        boxes = fn_boxes_sort_(boxes,TLRBC="C")
+        window = my_config_read()["window"]
+        boxes = fn_boxes_sort_(boxes,TLRBC="C",window_center=box_center_xywh(window))
         box = boxes[0]
         fn_mouse_move_click(box["center"], delay=1, LR="L")
 
@@ -128,16 +133,5 @@ class Market:
         pyautogui.press("i")
 
 
-    def image_to_string(self, img):
-        ocr = RapidOCR()
-        _last_hash = None
-        _last_text = ""
-        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        h = hash(gray.tobytes())
-        if h != _last_hash:
-            result, _ = ocr(gray)
-            _last_text = " ".join(item[1] for item in result) if result else ""
-            _last_hash = h
-
 if __name__ == "__main__":
-    Market().main()
+    Market().repairAll()
