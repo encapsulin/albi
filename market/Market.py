@@ -17,19 +17,19 @@ class Market:
         self.YOLO_MODEL = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-38/weights/best.pt"
 
     def main(self):
-        # self.marketOpen()
-        # self.sellAll()
-        # self.marketClose()
-        #
-        # self.inventoryOpen()
-        # self.undress()
-        # self.inventoryClose()
+        self.marketOpen()
+        self.sellAll()
+        self.marketClose()
 
-        # self.marketOpen()
-        # self.repairAll()
-        # self.marketClose()
+        self.inventoryOpen()
+        self.undress()
+        self.inventoryClose()
 
-        # self.inventoryOpen()
+        self.marketOpen()
+        self.repairAll()
+        self.marketClose()
+
+        self.inventoryOpen()
         self.dress()
         self.inventoryClose()
 
