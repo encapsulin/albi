@@ -33,4 +33,3 @@ printf "Execution time: %02d:%02d (mm:ss)\n" "$MINUTES" "$SECS"
 #./libs/tele.py send_image "run.sh complete $(hostname)"
 sleep 2
 python3 libs/my_screen.py my_screen_capture
-./libs/tele.py send_image "$(hostname)" "/tmp/predict.png"
