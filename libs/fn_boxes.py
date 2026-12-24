@@ -4,6 +4,43 @@ def fn_boxes_sort_vert(boxes):
     return sorted(boxes, key=lambda box: box["center"][1])
 
 #boxes = [{'class': 'btn_item', 'confidence': 0.93, 'box': [1810, 483, 1880, 550], 'center': (1845, 516)}, {'class': 'btn_item', 'confidence': 0.91, 'box': [1718, 260, 1789, 327], 'center': (1754, 294)}, {'class': 'btn_item', 'confidence': 0.91, 'box': [1678, 485, 1745, 551], 'center': (1712, 518)}, {'class': 'btn_item', 'confidence': 0.91, 'box': [1608, 484, 1678, 551], 'center': (1643, 518)}, {'class': 'btn_item', 'confidence': 0.9, 'box': [1674, 550, 1744, 619], 'center': (1709, 584)}, {'class': 'btn_item', 'confidence': 0.89, 'box': [1746, 484, 1812, 549], 'center': (1779, 516)}, {'class': 'btn_item', 'confidence': 0.89, 'box': [1608, 552, 1676, 618], 'center': (1642, 585)}, {'class': 'btn_item', 'confidence': 0.88, 'box': [1814, 551, 1880, 620], 'center': (1847, 586)}, {'class': 'btn_item', 'confidence': 0.88, 'box': [1744, 550, 1813, 619], 'center': (1778, 584)}]
+import math
+
+def fn_boxes_sort_(boxes, TLRBC, window_center=None):
+    """
+    T — сверху вниз (по y1)
+    L — слева направо (по x1)
+    R — справа налево (по x2, крайний правый первым)
+    B — снизу вверх (по y2, крайний нижний первым)
+    C — по расстоянию центра бокса до центра окна (ближе первым)
+    Порядок букв = приоритет ключей.
+    """
+    if not boxes or not TLRBC:
+        return list(boxes or [])
+
+    sides = TLRBC.upper()
+    for s in sides:
+        if s not in "TLRBC":
+            raise ValueError(f"Неизвестная сторона: {s!r}, допустимы T, L, R, B, C")
+    if "C" in sides and window_center is None:
+        raise ValueError("для сортировки по C нужен window_center=(cx, cy)")
+
+    def key_for(side, b):
+        x1, y1, x2, y2 = b["box"]
+        if side == "T":
+            return y1
+        if side == "L":
+            return x1
+        if side == "R":
+            return -x2
+        if side == "B":
+            return -y2
+        # side == "C"
+        cx, cy = b["center"]
+        wx, wy = window_center
+        return math.hypot(cx - wx, cy - wy)
+
+    return sorted(boxes, key=lambda b: tuple(key_for(s, b) for s in sides))
 # сортировать боксы сверху вниз, слева направо (если центры боксов на одной горизонтальной линии в пределах высоты боксов
 def fn_boxes_sort_vert_horiz(boxes):
     if not boxes:

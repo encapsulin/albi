@@ -111,7 +111,7 @@ class Market:
 
         #confirm
         boxes = self.boxes("btn_grey")
-        boxes = fn_boxes_filter_(boxes,TLRB="T")
+        boxes = fn_boxes_sort_(boxes,TLRBC="C")
         box = boxes[0]
         fn_mouse_move_click(box["center"], delay=1, LR="L")
 
