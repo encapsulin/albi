@@ -276,7 +276,7 @@ def main(count=None):
             target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
 
         if my_mouse_move(target_xy,params_abs['xywh']):
-            fn_mouse_click()
+            fn_mouse_click(delay=2)
             pyautogui.press('space')
             count_fight = 0
             count_busy = 0
