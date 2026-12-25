@@ -8,7 +8,7 @@ from market.fn_find_a_line import *
 
 class Market:
     def __init__(self):
-        self.YOLO_MODEL = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-38/weights/best.pt"
+        self.YOLO_MODEL = "/opt/albi/best_base.pt"
 
     def main(self):
         # raise Exception("Something went wrong")
@@ -49,10 +49,10 @@ class Market:
                     fn_mouse_move_click(box_x["center"])
                 time.sleep(5)
 
+                self.marketOpen()
+
         if not box_sell and count < 1:
             raise Exception("Exception: btn_sellsection not found")
-
-
 
     def boxes(self, class_name=None):
         img, params = grab_screenshot(crop=False)
