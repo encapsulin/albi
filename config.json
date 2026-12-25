@@ -4,7 +4,7 @@
   "search_target": "dir",
   "farm_skip": ["birch"],
   "road_market": [
-     [350,0.3],[320,2],[225,1],[315,1],[335,6],"a"
+     [355,0.3],[320,2],[225,1],[315,1],[335,7],"a"
   ],
     "road_farm": "@ref:road_stagborne_nut1",
     "road_redlake": [

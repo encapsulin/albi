@@ -151,4 +151,5 @@ class Market:
 
 
 if __name__ == "__main__":
-    Market().main()
+    Market().checkStartOk()
+    # Market().main()
