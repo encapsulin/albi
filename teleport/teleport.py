@@ -146,6 +146,7 @@ def main(param=None):
         result = wait_teleport(t0)
         print(f"teleport result: {result}")
         if result == "done":
+            time.sleep(2)
             return True
 
         print(f"teleport interrupted ({result})")
