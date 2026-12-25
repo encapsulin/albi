@@ -152,7 +152,7 @@ def travel(road):
         for i in range(100):
             img, params = grab_screenshot()
             set_screen_mouse_angle_dist((int(road), 0.75), params)
-            pyautogui.rightClick()
+            fn_mouse_click(LR="R")
             time.sleep(1.75)
         return
 
@@ -171,10 +171,10 @@ def travel(road):
                     distance = 0
             for i in range(count):
                 set_screen_mouse_angle_dist((angle,distance),params)
-                fn_mouse_click()
+                fn_mouse_click(LR="R")
                 time.sleep(1.75)
 
-    fn_mouse_click()
+    fn_mouse_click(LR="L")
     pyautogui.press('space')
     # time.sleep(2)
     # img, params = grab_screenshot()
