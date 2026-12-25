@@ -216,7 +216,7 @@ def main(count=None):
         remaining = count - (time.time() - time_start)
         print(f"Осталось: {remaining:.1f} сек.")
 
-        pyautogui.press('space')
+        # pyautogui.press('space')
 
         img,params_abs = grab_screenshot(path_in=screen)  # real screenshot
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=960)
@@ -276,6 +276,7 @@ def main(count=None):
 
         if my_mouse_move(target_xy,params_abs['xywh']):
             fn_mouse_click()
+            pyautogui.press('space')
             count_fight = 0
             count_busy = 0
 
