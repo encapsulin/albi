@@ -10,7 +10,8 @@ if PROJECT_ROOT not in sys.path:
 from farm.my_mouse import *
 from libs.my_screen import *
 from libs.yolomain import main_yolo
-from market.main_market import select_class
+# from market.main_market import select_class
+from libs.fn_select_class import select_class_item
 
 MODEL_PATH = "/opt/albi/best_farm.pt"
 HOME_ATTEMPTS = 3        # максимум попыток телепорта
@@ -56,7 +57,7 @@ def detect(*class_names):
     """Делает скриншот и возвращает список bool: найден ли каждый класс."""
     img, params_abs = grab_screenshot()
     boxes_rel = main_yolo(img=img, model=MODEL_PATH, imgsz=960)
-    return [bool(select_class(boxes_rel, name)) for name in class_names]
+    return [bool(select_class_item(boxes_rel, name)) for name in class_names]
 
 
 def start_teleport():
@@ -119,20 +120,21 @@ def defend_until_safe():
             return True
     return False
 
-
+from libs.fn_mouse import *
 def main(param=None):
     install_timestamps()
     print("go_home()")
-    pyautogui.moveTo(1200, 400, 1)
-    pyautogui.rightClick()
+    window = my_config_read()["window"]
+    x = window["x"] + window["w"] / 2
+    y = window["y"] + window["h"] / 2
+    fn_mouse_move_click((x, y), LR="R")
 
     for attempt in range(1, HOME_ATTEMPTS + 1):
         print(f"teleport attempt {attempt}/{HOME_ATTEMPTS}")
 
         x = random.randint(-1, 1)
         y = random.randint(-1, 1)
-        pyautogui.move(x * 200, y * 200)
-        pyautogui.click()
+        fn_mouse_move_click((x * 200, y * 200), LR = "R")
         time.sleep(2)
 
         t0 = start_teleport()

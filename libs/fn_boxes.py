@@ -118,3 +118,7 @@ def box_center_xywh(box):
     x = box["x"] + box["w"] / 2
     y = box["y"] + box["h"] / 2
     return (x,y)
+
+def box_calc_center(box):
+    x1, y1, x2, y2 = box
+    return (round((x1 + x2) / 2), round((y1 + y2) / 2))

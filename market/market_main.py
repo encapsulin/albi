@@ -12,7 +12,10 @@ def main(*param):
     print(f"main: param {len(param)}")
     market = Market()
     market.main()
+    sys.exit(0)
 
+def is_market_ok():
+    Market().checkStartOk()
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:

@@ -190,6 +190,8 @@ def map_distance(box_rel, params_abs):
     pass
 
 from libs.my_sort_boxes import *
+from libs.fn_mouse import *
+
 def main(count=None):
     time_start = time.time()
     time_fight = None
@@ -224,7 +226,7 @@ def main(count=None):
         if box_btn :
             print("BTN*****")
             my_mouse_move(box_btn["center"], params_abs['xywh'])
-            my_mouse_click()
+            fn_mouse_click()
             time.sleep(5)
             continue
 
@@ -273,7 +275,7 @@ def main(count=None):
             target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
 
         if my_mouse_move(target_xy,params_abs['xywh']):
-            my_mouse_click()
+            fn_mouse_click()
             count_fight = 0
             count_busy = 0
 

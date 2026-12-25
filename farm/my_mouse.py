@@ -1,13 +1,5 @@
-import random
-import pyautogui
-
-
-def my_mouse_click():
-    print("my_mouse_click()", flush=True)
-    pyautogui.click()
-    time.sleep(2)
-
 import math
+from libs.fn_mouse import *
 def my_mouse_move(target_xy_rel, params_abs):
     if not target_xy_rel:
         return False
@@ -32,16 +24,8 @@ def my_mouse_move(target_xy_rel, params_abs):
     target_x = cx + dx
     target_y = cy + dy
 
-    pyautogui.moveTo(
-        target_x + params_abs["x"],
-        target_y + params_abs["y"],
-        duration=0.5,
-    )
+    fn_mouse_move((target_x + params_abs["x"],target_y + params_abs["y"]))
     return True
-
-def my_mouse_xy():
-    x,y = pyautogui.position()
-    return x,y
 
 from libs.my_config import my_config_read
 from libs.my_screen import calc_center_xywh
@@ -67,15 +51,13 @@ def my_mouse_move_direct_click(direction=None):
                 y = params_abs["center"][1]
             case _:
                 x, y = params_abs["center"]
-        pyautogui.moveTo(x, y, 0.5)
-        pyautogui.rightClick()
+
+        fn_mouse_move_click((x, y),LR="R")
         time.sleep(2)
 
 import time
 def test():
-    while True:
-        pyautogui.rightClick()
-        time.sleep(2)
+    pass
 
 if __name__ == "__main__":
     test()

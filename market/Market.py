@@ -1,17 +1,9 @@
-import re
-import time
-
-import pyautogui
-
 from libs.my_screen import *
-from libs.my_config import my_config_read
 from libs.yolomain import main_yolo
 from libs.fn_mouse import *
 from libs.fn_boxes import *
-from market.fn_select_class import *
+from libs.fn_select_class import *
 from market.fn_find_a_line import *
-import cv2
-from rapidocr_onnxruntime import RapidOCR
 
 
 class Market:
@@ -19,6 +11,8 @@ class Market:
         self.YOLO_MODEL = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-38/weights/best.pt"
 
     def main(self):
+        # raise Exception("Something went wrong")
+
         self.marketOpen()
         self.sellAll()
         self.marketClose()
@@ -35,6 +29,28 @@ class Market:
         self.dress()
         self.inventoryClose()
 
+        # sys.exit(0)
+
+    def checkStartOk(self):
+        print("---checkStartOk()")
+        box_sell = None
+        count = 3
+        while count > 0 and not box_sell:
+            count -= 1
+            boxes = self.boxes()
+            box_sell = select_class_item(boxes, "btn_sellsection")
+
+            if not box_sell:
+                box_red = select_class_item(boxes, "btn_red")
+                box_x = select_class_item(boxes, "btn_x")
+                if box_red:
+                    fn_mouse_move_click(box_red["center"])
+                elif box_x:
+                    fn_mouse_move_click(box_x["center"])
+                time.sleep(5)
+
+        if not box_sell and count < 1:
+            raise Exception("Exception: btn_sellsection not found")
 
 
 
@@ -46,7 +62,7 @@ class Market:
         return boxes
 
     def sellAll(self):
-        print("sellAll()")
+        print("---sellAll()")
         # pyautogui.press("a")
 
         boxes = self.boxes()
@@ -75,17 +91,18 @@ class Market:
         pass
 
     def marketClose(self):
-        print("marketClose()")
+        print("---marketClose()")
         boxes = self.boxes("btn_x")
-        fn_mouse_move_click(boxes[0]["center"], delay=1)
+        fn_mouse_move_click(boxes[0]["center"], delay=0.5)
 
     def inventoryOpen(self):
-        print("infoOpen()")
+        print("---infoOpen()")
+        time.sleep(1)
         pyautogui.press("i")
         time.sleep(1)
 
     def undress(self):
-        print("undress()")
+        print("---undress()")
         boxes = self.boxes("btn_item")
         boxes = fn_boxes_sort_vert_horiz(boxes)
         boxes = boxes[:-2]
@@ -93,35 +110,35 @@ class Market:
             fn_mouse_move_click(box["center"],delay=0.1,LR="R")
 
     def marketOpen(self):
-        print("marketOpen()")
+        print("---marketOpen()")
         window = my_config_read()["window"]
         x = window["x"] + window["w"] / 2
         y = window["y"] + window["h"] / 4
-        fn_mouse_move_click((x,y))
-
-        # boxes = self.boxes()
-        # box_sell = select_class_item(boxes,"btn_sellsection")
-        # fn_mouse_move_click(box_sell["center"],delay=1)
-
+        fn_mouse_move_click((x, y), LR="L")
 
     def repairAll(self):
-        print("repairAll()")
-        boxes = self.boxes("btn_grey")
-        boxes = fn_boxes_sort_vert(boxes)
-        boxes = fn_boxes_filter_(boxes,TLRB="R")
-        box = boxes[-1]
-        fn_mouse_move_click(box["center"], delay=1, LR="L")
-        time.sleep(2)
+        print("---repairAll()")
+        try:
 
-        #confirm
-        boxes = self.boxes("btn_grey")
-        window = my_config_read()["window"]
-        boxes = fn_boxes_sort_(boxes,TLRBC="C",window_center=box_center_xywh(window))
-        if len(boxes) > 0:
-            fn_mouse_move_click(boxes[0]["center"], delay=1, LR="L")
+            boxes = self.boxes("btn_grey")
+            boxes = fn_boxes_sort_vert(boxes)
+            boxes = fn_boxes_filter_(boxes,TLRB="R")
+            box = boxes[-1]
+            fn_mouse_move_click(box["center"], delay=1, LR="L")
+            time.sleep(2)
+
+            #confirm
+            boxes = self.boxes("btn_grey")
+            window = my_config_read()["window"]
+            boxes = fn_boxes_sort_(boxes,TLRBC="C",window_center=box_center_xywh(window))
+            if len(boxes) > 0:
+                fn_mouse_move_click(boxes[0]["center"], delay=1, LR="L")
+
+        except Exception as e:
+            print(f"***Exception: {e}")
 
     def dress(self):
-        print("dress()")
+        print("---dress()")
         boxes = self.boxes("btn_item")
         boxes = fn_boxes_sort_vert_horiz(boxes)
         boxes = boxes[2:]
@@ -129,7 +146,7 @@ class Market:
             fn_mouse_move_click(box["center"],delay=0.1,LR="R")
 
     def inventoryClose(self):
-        print("infoClose()")
+        print("---infoClose()")
         pyautogui.press("i")
 
 
