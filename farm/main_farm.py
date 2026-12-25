@@ -148,7 +148,7 @@ def to_result_coordinates(results_relative, index=0, params_abs= None):
     x, y, x2, y2 = results_relative[index]['box']
     target = [int((x + x2) / 2), int(y2) - 30]
 
-    return target # no click here anymore
+    return target
 
 def stuck_or_blocked(target_xy, target_xy_previous):
     if target_xy is None or target_xy_previous is None:
@@ -263,7 +263,7 @@ def main(count=None):
         if direction:
             my_mouse_move_direct_click(direction)
             continue
-
+        #relative coords for bottom center
         target_xy = to_result_coordinates(boxes_rel_sorted, 0, params_abs)
 
         if (boxes_rel_sorted and len(boxes_rel_sorted) > 0 and stuck_or_blocked(target_xy, target_xy_previous)):

@@ -28,7 +28,7 @@ def coords_in_window(x, y):
     print(f"*** NOT coords_in_window({x},{y})")
     return False
 
-def fn_mouse_click(LR="L"):
+def fn_mouse_click(LR="L",delay=2):
     print("fn_mouse_click()")
     x,y = pyautogui.position()
     print(f"pyautogui.position(): ({x},{y})")
@@ -38,6 +38,7 @@ def fn_mouse_click(LR="L"):
         pyautogui.rightClick()
     else:
         raise ValueError("LR must be 'L' or 'R'")
+    time.sleep(delay)
 
 def fn_mouse_move_click(xy, delay=0.5,LR="L"):
     if xy is None:
