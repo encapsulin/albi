@@ -171,7 +171,7 @@ def travel(road):
                     distance = 0
             for i in range(count):
                 set_screen_mouse_angle_dist((angle,distance),params)
-                fn_mouse_click(LR="R",delay=1.75)
+                fn_mouse_click(LR="R",delay=1.7)
                 # time.sleep(1.75)
 
     fn_mouse_click(LR="L")

@@ -24,4 +24,4 @@ while [ "$count" -gt 0 ]; do
 done
 
 #./libs/tele.py send_msg "$(hostname) loop done"
-./libs/tele.py send_image "$(hostname) loop done"
+./libs/tele.py send_image "$(hostname) loop done" "/tmp/predict.png"

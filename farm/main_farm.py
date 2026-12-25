@@ -253,6 +253,8 @@ def main(count=None):
             count_lazy = 0
             print("FIGHT*****")
             pyautogui.press('space')
+            time.sleep(1)
+            # pyautogui.press('e')
             time_fight = time.time()
             time.sleep(10)
             continue
