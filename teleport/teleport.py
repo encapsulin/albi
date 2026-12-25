@@ -101,9 +101,13 @@ def wait_teleport(t0):
                 return "done"
             print(f"busy disappeared after {elapsed:.1f}s "
                   f"(< {TELEPORT_TIME}s): teleport interrupted")
+            pyautogui.press('a')
+            pyautogui.press('space')
             return "interrupted"
         elif elapsed >= TELEPORT_TIME + BUSY_GRACE:
             print("busy was never seen: teleport not confirmed")
+            pyautogui.press('a')
+            pyautogui.press('space')
             return "interrupted"
 
         time.sleep(1)
