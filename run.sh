@@ -15,7 +15,7 @@ if [ $? -eq 0 ]; then
     echo "Market OK"
 else
     echo "***Market FAIL"
-    ./libs/tele.py send_image "market fail $(hostname)"
+    ./libs/tele.py send_msg "market fail $(hostname)"
     python3 -m teleport.teleport main
     python3 -m travel.main_travel go road_market
 fi
@@ -34,3 +34,4 @@ printf "Execution time: %02d:%02d (mm:ss)\n" "$MINUTES" "$SECS"
 
 sleep 2
 python3 libs/my_screen.py my_screen_capture
+./libs/tele.py send_image "run finish $(hostname)"
