@@ -29,7 +29,7 @@ def coords_in_window(x, y):
     return False
 
 def fn_mouse_click(LR="L",delay=0.5):
-    print("fn_mouse_click()")
+    print("fn_mouse_click()",end="")
     x,y = pyautogui.position()
     print(f"pyautogui.position(): ({x},{y})")
     if LR == "L":
