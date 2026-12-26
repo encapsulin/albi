@@ -236,8 +236,8 @@ def main(count=None):
         else:
             count_lazy += 1
             print(f"count_lazy =  {count_lazy}")
-            if count_lazy > 20 and laizy_tracker.search_target != "rnd":
-                print("count_lazy>20: break")
+            if count_lazy > 15 and laizy_tracker.search_target != "rnd":
+                print("count_lazy>15: break")
                 break
 
         if box_busy and count_busy < 3 :
