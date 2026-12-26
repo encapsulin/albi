@@ -12,29 +12,8 @@ import requests
 import os
 import sys
 
-def send_image(image_path, caption=""):
+def send_img(image_path, caption=""):
     config = my_config_read()
-    token = config["telepy"]["token"]
-    chat_id = config["telepy"]["chat_id"]
-
-    url = f"https://api.telegram.org/bot{token}/sendPhoto"
-
-    with open(image_path, "rb") as photo:
-        files = {
-            "photo": photo
-        }
-
-        data = {
-            "chat_id": chat_id,
-            "caption": caption
-        }
-
-        result = requests.post(url, data=data, files=files)
-
-    print(result.json())
-
-def send_image(image_path, caption=""):
-    config = my_config_read("./gitignore/config.json")
     token = config["telepy"]["token"]
     chat_id = config["telepy"]["chat_id"]
 
@@ -66,8 +45,8 @@ def send_msg(text):
 
 if __name__ == "__main__":
     param_app = "send_msg"
-    param_text = ""
-    param_img = ""
+    param_text = "."
+    param_img = "/tmp/predict.png"
 
     if len(sys.argv) > 1:
         param_app = sys.argv[1]
@@ -79,10 +58,10 @@ if __name__ == "__main__":
     if param_app == "send_msg":
         send_msg(param_text)
 
-    elif param_app == "send_image":
-        send_image(param_img, param_text)
+    elif param_app == "send_img":
+        send_img(param_img, param_text)
 
     else:
         # send_msg(text)
-        send_image(param_img, param_text)
+        send_img(param_img, param_text)
         pass

@@ -32,6 +32,6 @@ SECS=$((ELAPSED % 60))
 printf "Execution time: %02d:%02d (mm:ss)\n" "$MINUTES" "$SECS"
 
 
-sleep 2
-python3 libs/my_screen.py my_screen_capture
-./libs/tele.py send_image "run finish $(hostname)"
+#sleep 2
+#python3 libs/my_screen.py my_screen_capture
+#./libs/tele.py send_image "run finish $(hostname)"
