@@ -28,4 +28,4 @@ done
 sleep 2
 python3 libs/my_screen.py my_screen_capture
 sleep 2
-./libs/tele.py send_image "loop finish $(hostname)"
+./libs/tele.py send_img "loop finish $(hostname)"
