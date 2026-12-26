@@ -270,8 +270,8 @@ def main(count=None):
 
         if (boxes_rel_sorted and len(boxes_rel_sorted) > 0 and stuck_or_blocked(target_xy, target_xy_previous)):
             count_stuck += 1
-            if count_stuck > 1:
-                unstuck(params_abs, target_xy)
+            # if count_stuck > 1:
+            unstuck(params_abs, target_xy)
         else:
             count_stuck = 0
         if count_stuck > 2 and len(boxes_rel_sorted) > 1:
