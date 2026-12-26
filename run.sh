@@ -15,7 +15,12 @@ if [ $? -eq 0 ]; then
     echo "Market OK"
 else
     echo "***Market FAIL"
-    ./libs/tele.py send_msg "market fail $(hostname)"
+#    ./libs/tele.py send_msg "market fail $(hostname)"
+    sleep 1
+    python3 libs/my_screen.py my_screen_capture
+    sleep 1
+    ./libs/tele.py send_image "market fail $(hostname)"
+
     python3 -m teleport.teleport main
     python3 -m travel.main_travel go road_market
 fi
