@@ -82,7 +82,7 @@ class Market:
             if len(boxes_item) <=2:
                 break
             # sell
-            box_item = boxes_item[2]
+            box_item = boxes_item[0]
             boxes = find_a_line(boxes,box_item)
             box = select_class_item(boxes, "btn_red")
             if box:
@@ -108,7 +108,7 @@ class Market:
         print("---undress()")
         boxes = self.boxes("btn_item")
         boxes = fn_boxes_sort_vert_horiz(boxes)
-        boxes = boxes[:-2]
+        # boxes = boxes[:-2]
         for box in boxes:
             fn_mouse_move_click(box["center"],delay=0.1,LR="R")
 
@@ -144,7 +144,7 @@ class Market:
         print("---dress()")
         boxes = self.boxes("btn_item")
         boxes = fn_boxes_sort_vert_horiz(boxes)
-        boxes = boxes[2:]
+        # boxes = boxes[2:]
         for box in boxes:
             fn_mouse_move_click(box["center"],delay=0.1,LR="R")
 
