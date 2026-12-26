@@ -43,10 +43,13 @@ class Market:
             if not box_sell:
                 box_red = select_class_item(boxes, "btn_red")
                 box_x = select_class_item(boxes, "btn_x")
+                box_grey = select_class_item(boxes, "btn_grey")
                 if box_red:
                     fn_mouse_move_click(box_red["center"])
                 elif box_x:
                     fn_mouse_move_click(box_x["center"])
+                elif box_grey:
+                    fn_mouse_move_click(box_grey["center"])
                 time.sleep(5)
 
                 self.marketOpen()
