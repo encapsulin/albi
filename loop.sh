@@ -15,7 +15,11 @@ if [ -z "$count" ]; then
     count=1
 fi
 
-./libs/tele.py send_msg "$(hostname) loop start"
+#./libs/tele.py send_msg "$(hostname) loop start"
+
+python3 libs/my_screen.py my_screen_capture
+sleep 1
+./libs/tele.py send_img "$(hostname) loop start "
 
 while [ "$count" -gt 0 ]; do
     ./run.sh
@@ -27,5 +31,5 @@ done
 #./libs/tele.py send_image "$(hostname) loop done" "/tmp/predict.png"
 sleep 2
 python3 libs/my_screen.py my_screen_capture
-sleep 2
+sleep 1
 ./libs/tele.py send_img "loop finish $(hostname)"
