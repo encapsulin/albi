@@ -254,7 +254,7 @@ def main(count=None):
             print("FIGHT*****")
             pyautogui.press('space')
             time.sleep(1)
-            # pyautogui.press('e')
+            pyautogui.press('e')
             time_fight = time.time()
             time.sleep(10)
             continue
