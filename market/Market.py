@@ -50,7 +50,7 @@ class Market:
                     fn_mouse_move_click(box_x["center"])
                 if box_grey:
                     fn_mouse_move_click(box_grey["center"])
-                time.sleep(5)
+                time.sleep(10)
 
                 self.marketOpen()
 
