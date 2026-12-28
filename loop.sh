@@ -16,7 +16,7 @@ if [ -z "$count" ]; then
 fi
 
 #./libs/tele.py send_msg "$(hostname) loop start"
-sleep 1
+sleep 2
 python3 libs/my_screen.py my_screen_capture
 sleep 1
 ./libs/tele.py send_img "$(hostname) loop start "
