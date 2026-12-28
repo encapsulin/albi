@@ -28,7 +28,6 @@ while [ "$count" -gt 0 ]; do
 done
 
 #./libs/tele.py send_msg "$(hostname) loop done"
-#./libs/tele.py send_image "$(hostname) loop done" "/tmp/predict.png"
 sleep 1
 python3 libs/my_screen.py my_screen_capture
 sleep 1

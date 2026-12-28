@@ -18,7 +18,7 @@ class Market:
         self.marketClose()
 
         self.inventoryOpen()
-        self.undress()
+        self.un_dress()
         self.inventoryClose()
 
         self.marketOpen()
@@ -26,7 +26,7 @@ class Market:
         self.marketClose()
 
         self.inventoryOpen()
-        self.dress()
+        self.un_dress()
         self.inventoryClose()
 
         # sys.exit(0)
@@ -104,13 +104,14 @@ class Market:
         pyautogui.press("i")
         time.sleep(1)
 
-    def undress(self):
-        print("---undress()")
-        boxes = self.boxes("btn_item")
-        boxes = fn_boxes_sort_vert_horiz(boxes)
-        # boxes = boxes[:-2]
-        for box in boxes:
-            fn_mouse_move_click(box["center"],delay=0.1,LR="R")
+    def un_dress(self):
+        print("---un/dress()")
+        boxes = None
+        while not boxes:
+            boxes = self.boxes("btn_item")
+            boxes = fn_boxes_sort_vert_horiz(boxes)
+            for box in boxes:
+                fn_mouse_move_click(box["center"],delay=0.1,LR="R")
 
     def marketOpen(self):
         print("---marketOpen()")
@@ -142,11 +143,13 @@ class Market:
 
     def dress(self):
         print("---dress()")
-        boxes = self.boxes("btn_item")
-        boxes = fn_boxes_sort_vert_horiz(boxes)
-        # boxes = boxes[2:]
-        for box in boxes:
-            fn_mouse_move_click(box["center"],delay=0.1,LR="R")
+        boxes = None
+        while not boxes:
+            boxes = self.boxes("btn_item")
+            boxes = fn_boxes_sort_vert_horiz(boxes)
+            # boxes = boxes[2:]
+            for box in boxes:
+                fn_mouse_move_click(box["center"],delay=0.1,LR="R")
 
     def inventoryClose(self):
         print("---infoClose()")
