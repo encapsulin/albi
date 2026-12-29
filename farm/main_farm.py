@@ -130,8 +130,8 @@ def call_mount_if_count_huge(count, huge=1000, huge1 = 100):
         time.sleep(5)
         pyautogui.press('a')
         time.sleep(1)
-        return 0
-    return count
+
+    return count + 1
 
     # pyautogui.press('space')
 
@@ -309,7 +309,7 @@ def main(count=None):
 
         target_xy_previous = target_xy
 
-        count_mount = call_mount_if_count_huge(count_mount+1,1000, 100)
+        count_mount = call_mount_if_count_huge(count_mount,1000, 100)
 
     pyautogui.press('space')
 
