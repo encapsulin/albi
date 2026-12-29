@@ -249,17 +249,28 @@ def main(count=None):
 
         box_fight = get_box_coordinates(boxes_rel, "fight")
         if box_fight and count_fight < 20 and map_distance(box_fight,params_abs) < 150:
+            print("FIGHT*****")
+
             count_fight += 1
             count_lazy = 0
-            print("FIGHT*****")
+
             pyautogui.press('space')
             time.sleep(1)
+
             pyautogui.press('e')
-            time_fight = time.time()
-            time.sleep(10)
+
+            time.sleep(5)
+
             pyautogui.press('space')
             time.sleep(1)
-            pyautogui.press('r')
+
+            if not time_fight:
+                time_fight = time.time()
+            if time.time() - time_fight > 10:
+                pyautogui.press('r')
+        else:
+            time_fight = None
+
             continue
         # if time_fight is not None and time.time() - time_fight < 10  :#and boxes_rel[0]["class"]=="wolf":
         #     continue
