@@ -256,11 +256,9 @@ def main(count=None):
 
             pyautogui.press('space')
             time.sleep(1)
-
             pyautogui.press('e')
 
-            time.sleep(5)
-
+            time.sleep(9)
             pyautogui.press('space')
             time.sleep(1)
 
