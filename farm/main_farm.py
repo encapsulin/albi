@@ -258,7 +258,7 @@ def main(count=None):
             time.sleep(1)
             pyautogui.press('e')
 
-            time.sleep(8)
+            time.sleep(6)
             pyautogui.press('space')
             time.sleep(1)
 
@@ -266,10 +266,12 @@ def main(count=None):
                 time_fight = time.time()
             if time.time() - time_fight > 10:
                 pyautogui.press('r')
+
+            continue
+
         else:
             time_fight = None
 
-            continue
         # if time_fight is not None and time.time() - time_fight < 10  :#and boxes_rel[0]["class"]=="wolf":
         #     continue
 
