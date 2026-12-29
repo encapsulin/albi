@@ -309,7 +309,7 @@ def main(count=None):
 
         target_xy_previous = target_xy
 
-        count_mount = call_mount_if_count_huge(count_mount+1,1000, 60)
+        count_mount = call_mount_if_count_huge(count_mount+1,1000, 160)
 
     pyautogui.press('space')
 
