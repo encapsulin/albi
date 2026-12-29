@@ -124,8 +124,8 @@ boxes = [
     {'class': 'nut', 'confidence': 0.95, 'box': [711, 71, 951, 440]}
 ]
 
-def call_mount_if_count_huge(count, huge=1000, huge1 = 60):
-    if count > huge and count % huge1 == 0:
+def call_mount_if_count_huge(count, huge=1000, huge1 = 100):
+    if count >= huge and count % huge1 == 0:
         pyautogui.press('a')
         time.sleep(5)
         pyautogui.press('a')
@@ -309,7 +309,7 @@ def main(count=None):
 
         target_xy_previous = target_xy
 
-        count_mount = call_mount_if_count_huge(count_mount+1,1000, 160)
+        count_mount = call_mount_if_count_huge(count_mount+1,1000, 100)
 
     pyautogui.press('space')
 
