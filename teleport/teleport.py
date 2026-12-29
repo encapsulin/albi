@@ -129,16 +129,16 @@ def main(param=None):
     install_timestamps()
     print("go_home()")
     window = my_config_read()["window"]
-    x = window["x"] + window["w"] / 2
-    y = window["y"] + window["h"] / 2
-    fn_mouse_move_click((x, y), LR="R")
+    center_x = window["x"] + window["w"] / 2
+    center_y = window["y"] + window["h"] / 2
+    fn_mouse_move_click((center_x, center_y), LR="R")
 
     for attempt in range(1, HOME_ATTEMPTS + 1):
         print(f"teleport attempt {attempt}/{HOME_ATTEMPTS}")
 
         x = random.randint(-1, 1)
         y = random.randint(-1, 1)
-        fn_mouse_move_click((x * 200, y * 200), LR = "R")
+        fn_mouse_move_click((center_x + x * 200, center_y + y * 200), LR = "R")
         time.sleep(2)
 
         t0 = start_teleport()
