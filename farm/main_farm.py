@@ -297,7 +297,7 @@ def main(count=None):
             count_stuck += 1
             if len(boxes_rel_sorted) > 1:
                 target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
-            elif len(boxes_rel_sorted) > 0 and count_stuck > 1:
+            elif len(boxes_rel_sorted) > 0 and count_stuck > 2:
                 unstuck(params_abs, target_xy)
         else:
             count_stuck = 0
