@@ -43,6 +43,7 @@ def fn_mouse_click(LR="L",delay=0.5):
 def fn_mouse_move_click(xy, delay=0.5,LR="L"):
     if xy is None:
         fn_mouse_click(LR)
+        return
 
     x,y = xy
     if not fn_mouse_move((x,y),delay):
