@@ -257,15 +257,17 @@ def main(count=None):
 
             pyautogui.press('space')
             time.sleep(1)
+            pyautogui.press('q')
+            time.sleep(2)
             pyautogui.press('e')
-            time.sleep(1)
+            time.sleep(2)
 
             if not time_fight:
                 time_fight = time.time()
             if time.time() - time_fight > 10:
                 pyautogui.press('r')
 
-            time.sleep(9)
+            time.sleep(5)
             pyautogui.press('space')
 
             continue
