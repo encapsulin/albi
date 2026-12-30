@@ -80,7 +80,7 @@ class Market:
             boxes = fn_boxes_sort_vert(boxes)
             boxes_item = select_class_items(boxes, "btn_item")
 
-            if len(boxes_item) <=2:
+            if len(boxes_item) <=3:
                 break
             # sell
             box_item = boxes_item[0]
