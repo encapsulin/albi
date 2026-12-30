@@ -4,11 +4,11 @@
   "search_target": "dir",
   "farm_skip": ["birch"],
 
-  "road_farm_old": "@ref:road_stagborne_nut1",
-  "road_market_old": "@ref:road_market_forestcross",
+  "road_farm": "@ref:road_stagborne_nut1",
+  "road_market": "@ref:road_market_forestcross",
 
-  "road_farm": "@ref:road_birchcopse_pine",
-  "road_market": "@ref:road_lymhurst_market",
+  "road_farm_": "@ref:road_birchcopse_pine",
+  "road_market_": "@ref:road_lymhurst_market",
 
   "road_market_forestcross": [
      [355,0.3],[320,2],[225,1],[315,1],[340,5],"a"
