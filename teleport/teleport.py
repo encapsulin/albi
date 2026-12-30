@@ -128,10 +128,18 @@ from libs.fn_mouse import *
 def main(param=None):
     install_timestamps()
     print("go_home()")
+    pyautogui.press("a")
+    time.sleep(3)
+
     window = my_config_read()["window"]
     center_x = window["x"] + window["w"] / 2
     center_y = window["y"] + window["h"] / 2
     fn_mouse_move_click((center_x, center_y), LR="R")
+
+    time.sleep(2)
+    pyautogui.press("a")
+    time.sleep(1   )
+    pyautogui.press("space")
 
     for attempt in range(1, HOME_ATTEMPTS + 1):
         print(f"teleport attempt {attempt}/{HOME_ATTEMPTS}")

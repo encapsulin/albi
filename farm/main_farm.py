@@ -295,11 +295,10 @@ def main(count=None):
         ########################
         if (boxes_rel_sorted and stuck_or_blocked(target_xy, target_xy_previous)):
             count_stuck += 1
-            if count_stuck > 2:
-                if len(boxes_rel_sorted) > 1:
-                    target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
-                elif len(boxes_rel_sorted) > 0:
-                    unstuck(params_abs, target_xy)
+            if count_stuck > 1 and len(boxes_rel_sorted) > count_stuck-1:
+                target_xy = to_result_coordinates(boxes_rel_sorted, 1, params_abs)
+            else:
+                unstuck(params_abs, target_xy)
         else:
             count_stuck = 0
         ############################

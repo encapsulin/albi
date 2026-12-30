@@ -5,6 +5,7 @@ from libs.fn_boxes import *
 from libs.fn_select_class import *
 from market.fn_find_a_line import *
 
+from travel.main_travel import travel
 
 class Market:
     def __init__(self):
@@ -113,12 +114,18 @@ class Market:
             for box in boxes:
                 fn_mouse_move_click(box["center"],delay=0.1,LR="R")
 
+    # def marketOpen(self):
+    #     print("---marketOpen()")
+    #     window = my_config_read()["window"]
+    #     x = window["x"] + window["w"] / 2
+    #     y = window["y"] + window["h"] / 4
+    #     fn_mouse_move_click((x, y), LR="L")
+
     def marketOpen(self):
         print("---marketOpen()")
-        window = my_config_read()["window"]
-        x = window["x"] + window["w"] / 2
-        y = window["y"] + window["h"] / 4
-        fn_mouse_move_click((x, y), LR="L")
+        market = my_config_read()["market_coords"]
+        travel(market)
+        fn_mouse_move_click(None, LR="L")
 
     def repairAll(self):
         print("---repairAll()")

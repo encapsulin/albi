@@ -12,7 +12,7 @@ while [ "${count#0}" != "$count" ]; do
     count=${count#0}
 done
 if [ -z "$count" ]; then
-    count=1
+    count=2
 fi
 
 #./libs/tele.py send_msg "$(hostname) loop start"
