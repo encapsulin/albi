@@ -18,7 +18,6 @@ def my_screen_capture():
     img = cv2.cvtColor(np.array(shot), cv2.COLOR_BGRA2BGR)
     # cv2.imwrite("log/screen.png", img)
     img_save(img, 'screen.png')
-    #(1080, 1920, 3)
     return img
 
 def calc_center_x1y1x2y2(box):
