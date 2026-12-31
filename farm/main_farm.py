@@ -221,7 +221,7 @@ def main(count=None):
 
         img,params_abs = grab_screenshot(path_in=screen)  # real screenshot
         boxes_rel = main_yolo(img=img, model="/opt/albi/best_farm.pt", imgsz=960)
-        boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs,["T2limestone","T2birch","busy","T2fox","T4travertine"],["nut?"])
+        boxes_rel_sorted = farm_sort_center_filter(boxes_rel,params_abs,["T2limestone","T2birch","T2fox","T4travertine","busy"],["nut?"])
 
         box_btn = get_box_coordinates(boxes_rel, "btn")
         if box_btn :
