@@ -1,5 +1,8 @@
 import math
 
+from libs.my_config import my_config_read
+
+
 def _as_list(value):
     if value is None:
         return []
@@ -46,7 +49,7 @@ def farm_sort_center_filter1(boxes_rel, params_abs, raw_skip=None, priority=None
     print(r)
     return r
 
-def farm_sort_center_filter(boxes_rel, params_abs, raw_skip=None, priority=None):
+def farm_sort_center_filter(boxes_rel, params_abs, priority=None):
     """
     Фильтрует и сортирует найденные объекты.
 
@@ -62,7 +65,8 @@ def farm_sort_center_filter(boxes_rel, params_abs, raw_skip=None, priority=None)
     if not boxes_rel:
         return None
 
-    skip = set(_as_list(raw_skip))
+    farm_skip = my_config_read()["farm_skip"]
+    skip = set(_as_list(farm_skip))
     filtered = [b for b in boxes_rel if b.get("class") not in skip]
     if not filtered:
         return None

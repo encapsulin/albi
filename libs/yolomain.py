@@ -71,14 +71,14 @@ def main_yolo(img="", model="", imgsz=640):
     return detections
 
 if __name__ == "__main__":
-    model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-40/weights/best.pt"
+    model = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/runs/detect/train-42/weights/best.pt"
 
     cnt = 0
     while cnt < 1:
         cnt = cnt + 1
 
         # fn,params = grab_screenshot()
-        fn = "/home/user/Desktop/dev/workspace.py/PythonProject3/find/yolo/data/images/val/143846eval.png"
+        fn = "/home/user/Pictures/train/farm/out/obj_train_data/Screenshot from 2027-01-01 11-27-53.png"
 
         res = main_yolo(img=fn, imgsz=960, model=model)
         # res = main_yolo(img=fn, imgsz=960, model=model)
