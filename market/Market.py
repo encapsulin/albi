@@ -73,7 +73,7 @@ class Market:
         box_sell = select_class_item(boxes,"btn_sellsection")
         fn_mouse_move_click(box_sell["center"],delay=1)
 
-        count = 5
+        count = 10
         while count > 0:
             count -= 1
             boxes = self.boxes()
