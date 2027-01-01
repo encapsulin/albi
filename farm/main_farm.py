@@ -251,9 +251,9 @@ def main(count=None):
             pyautogui.press('space')
             time.sleep(1)
             pyautogui.press('q')
-            time.sleep(2)
+            time.sleep(1)
             pyautogui.press('e')
-            time.sleep(2)
+            time.sleep(1)
 
             if not time_fight:
                 time_fight = time.time()
