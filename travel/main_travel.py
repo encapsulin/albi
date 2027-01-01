@@ -1,11 +1,13 @@
 import time
 from pathlib import Path
 import sys
+
 PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 import pyautogui
+import numpy as np
 from travel.maplib import *
 
 from libs.get_box_coordinates import *
@@ -147,6 +149,8 @@ def set_screen_mouse_angle_dist(angle_dist, params_screen):
 
     return mouse_x, mouse_y
 
+from libs.wait_for_screen_reload import *
+
 def travel(road):
     if isinstance(road, str) and road.isdigit():
         for i in range(100):
@@ -159,8 +163,13 @@ def travel(road):
     for angle_distance_key in road:
         img, params = grab_screenshot()
         if isinstance(angle_distance_key, str):
-            pyautogui.press(angle_distance_key)
-            time.sleep(4)
+            if angle_distance_key == "wait":
+                wait_for_screen_reload()
+            else:
+                pyautogui.press(angle_distance_key)
+
+            time.sleep(1)
+
         else:
             angle, distance = angle_distance_key
             count = 1
@@ -174,19 +183,10 @@ def travel(road):
                 fn_mouse_click(LR="R",delay=1.7)
                 # time.sleep(1.75)
 
-    fn_mouse_click(LR="L")
+    # fn_mouse_click(LR="L")
     pyautogui.press('space')
     # time.sleep(2)
     # img, params = grab_screenshot()
-
-#     print("go_birchcopse")[(125, 1), (60, 0.9), (45, 0.9),(50 , 0.9),(45 , 0.9),(0,0)#exit from lymhurst
-#     print("go_farm_point1")
-#         (51, 0.8),(62, 0.8),(55, 0.8),(60, 0.8 ),(80, 0.75),(135, 0.9),(135,  0.9) , (135,  0.9),(140,  0.9),(140,  0.9),(140 , 0.9)
-#     print("go_farm_point2") road = [(165, 0.8),(165, 0.8),(165, 0.8),(165, 0.8),(165, 0.8),(140, 0.8),(140, 0.8),(150, 0.5)]
-# road = [(140,0.7),(150,0.7),(160 ,0.7),#(140 ,0.7)#(225,0.8),#(225,0.8)#,(225,0.8)]
-# print("go_farm_point3")  road = [(160, 0.8),(160,  0.8) , (160,  0.8) ,# (160,  0.8),(90, 0.9),(90, 0.9),(10, 0.8),#(80, 0.9),
-# def go_market():#     # road = [(250, 0.6), (245, 0.8), (248, 0.8 ), (315, 0.25), (335, 0.6), (335, 0.6), (0, 0)]
-# def go_market_out():  road = [ (295, 1),(295,1), (295,1),(0, 0),]
 
 from libs.my_config import my_config_read
 def go(where):
@@ -206,9 +206,11 @@ if __name__ == "__main__":
     else:
         # go("315")
         # go_home()
-
-        go("road_farm")
-        # go("road_market")
+        count = 1
+        while count > 0:
+            count -= 1
+            # go("road_farm")
+            go("road_market")
 
         # test()
         pass

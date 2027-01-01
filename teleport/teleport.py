@@ -67,6 +67,7 @@ def start_teleport():
     pyautogui.press('r')
     return time.monotonic()
 
+from libs.wait_for_screen_reload import *
 
 def wait_teleport(t0):
     """
@@ -94,21 +95,26 @@ def wait_teleport(t0):
 
         if busy:
             busy_seen = True
-            if elapsed >= TELEPORT_TIME:
-                return "done"
+            # if elapsed >= TELEPORT_TIME:
+            #     return "done"
         elif busy_seen:
-            if elapsed >= TELEPORT_TIME:
-                return "done"
+            # if elapsed >= TELEPORT_TIME:
+            r = wait_for_screen_reload()
+            return f"done {r}"
+
             print(f"busy disappeared after {elapsed:.1f}s "
                   f"(< {TELEPORT_TIME}s): teleport interrupted")
             pyautogui.press('a')
             pyautogui.press('space')
+
             return "interrupted"
         elif elapsed >= TELEPORT_TIME + BUSY_GRACE:
             print("busy was never seen: teleport not confirmed")
             pyautogui.press('a')
             pyautogui.press('space')
             return "interrupted"
+        # elif check_for_black_state(True):
+        #     wait_for_screen_reload()
 
         time.sleep(1)
 
@@ -138,7 +144,7 @@ def main(param=None):
 
     time.sleep(2)
     pyautogui.press("a")
-    time.sleep(1   )
+    time.sleep(1)
     pyautogui.press("space")
 
     for attempt in range(1, HOME_ATTEMPTS + 1):
