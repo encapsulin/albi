@@ -108,7 +108,7 @@ class Market:
     def un_dress(self):
         print("---un/dress()")
         boxes = None
-        count = 11
+        count = 15
         while not boxes and count > 0:
             count -= 1
             boxes = self.boxes("btn_item")
