@@ -72,8 +72,10 @@
     [90,2],[47,4],"wait",
     [60,6],[307,25]
   ],
-    "road_birchcopse_l_": [
-    [60,6],[305,27]
+    "road_birchcopse_l2_": [
+    [270,1.1],[310,3],"wait",[135,1.1],
+    [50,5],"wait",
+    [62,9],[340,25]
   ],
   "market_coords_forestcross": [[350,0.9]],
   "market_coords_lymhurst": [[90,1]]
