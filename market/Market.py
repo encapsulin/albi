@@ -108,7 +108,9 @@ class Market:
     def un_dress(self):
         print("---un/dress()")
         boxes = None
-        while not boxes:
+        count = 11
+        while not boxes and count > 0:
+            count -= 1
             boxes = self.boxes("btn_item")
             boxes = fn_boxes_sort_vert_horiz(boxes)
             for box in boxes:
