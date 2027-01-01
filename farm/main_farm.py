@@ -241,13 +241,6 @@ def main(count=None):
                 print("count_lazy>=20: break")
                 break
 
-        if box_busy and count_busy < 3 :
-            count_busy += 1
-            print("BUSY*****")
-            pyautogui.press('space')
-            time.sleep(3)
-            continue
-
         box_fight = get_box_coordinates(boxes_rel, "fight")
         if box_fight and count_fight < 20 and map_distance(box_fight,params_abs) < 150:
             print("FIGHT*****")
@@ -275,8 +268,12 @@ def main(count=None):
         else:
             time_fight = None
 
-        # if time_fight is not None and time.time() - time_fight < 10  :#and boxes_rel[0]["class"]=="wolf":
-        #     continue
+        if box_busy and count_busy < 3 :
+            count_busy += 1
+            print("BUSY*****")
+            pyautogui.press('space')
+            time.sleep(3)
+            continue
 
         direction = laizy_tracker.check(boxes_rel_sorted)
         if direction:
