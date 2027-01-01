@@ -165,6 +165,8 @@ def travel(road):
         if isinstance(angle_distance_key, str):
             if angle_distance_key == "wait":
                 wait_for_screen_reload()
+            elif angle_distance_key == "click":
+                fn_mouse_click(LR="L")
             else:
                 pyautogui.press(angle_distance_key)
 

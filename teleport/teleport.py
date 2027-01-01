@@ -99,8 +99,8 @@ def wait_teleport(t0):
             #     return "done"
         elif busy_seen:
             # if elapsed >= TELEPORT_TIME:
-            r = wait_for_screen_reload()
-            return f"done {r}"
+            if wait_for_screen_reload():
+                return "done"
 
             print(f"busy disappeared after {elapsed:.1f}s "
                   f"(< {TELEPORT_TIME}s): teleport interrupted")
