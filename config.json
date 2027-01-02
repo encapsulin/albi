@@ -7,7 +7,7 @@
   "road_farm_": "@ref:road_stagborne_nut1",
   "road_market_": "@ref:road_market_forestcross",
 
-  "road_farm": "@ref:road_birchcopse_r",
+  "road_farm": "@ref:road_birchcopse_l",
   "road_market": "@ref:road_lymhurst_market",
   "market_coords": "@ref:market_coords_lymhurst",
 
@@ -58,6 +58,11 @@
     [270,1.1],[312,3],"wait",[135,1.1],
     [50,5],"wait",
     [62,9],[152,14],[137,5],[180,1],[225,3]
+  ],
+    "road_birchcopse_r_": [
+    [270,1.1],[312,3],"wait",[135,1.1],
+    [50,5],"wait",
+    [62,9],[152,14],[137,5],[45,3]
   ],
   "road_birchcopse_l": [
     [270,1.1],[312,3],"wait",[135,1.1],
