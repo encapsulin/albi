@@ -2,7 +2,7 @@
   "window": {"x": 480, "y": 30, "w": 1440, "h": 940},
   "time_limit": 1000,
   "search_target": "dir",
-  "farm_skip": ["T2limestone","T2birch","T2fox","T4travertine","busy"],
+  "farm_skip": ["T2limestone","T2birch","T2fox","busy"],
 
   "road_farm_": "@ref:road_stagborne_nut1",
   "road_market_": "@ref:road_market_forestcross",
